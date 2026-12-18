@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="統測英文知識王" />
+  <title>統測英文知識王 • 2027 衝刺 80 分</title>
+  <style>
+    :root {
+      --bg-top: #e0f2fe;
+      --bg-bottom: #f0f9ff;
+      --card: #ffffff;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --primary-light: #e0f2fe;
+      --accent: #fbbf24;
+      --accent-dark: #d97706;
+      --success: #34d399;
+      --success-dark: #059669;
+      --danger: #fb7185;
+      --danger-dark: #e11d48;
+      --word-color: #334155;
+      --text: #475569;
+      --muted: #94a3b8;
+      --border: #bae6fd;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 14px 18px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 3px solid #bae6fd;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.14);
+    }
+
+    .header-top {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .countdown-pill {
+      background: #fef3c7;
+      color: var(--accent-dark);
+      border: 2px solid #fde68a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .voice-bar {
+      max-width: 680px;
+      margin: 10px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f0f9ff;
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #bae6fd;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .speed-group { display: flex; gap: 4px; }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--primary-dark);
+      color: white;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px 6px;
+      max-width: 680px;
+      margin: 0 auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      border-radius: 16px;
+      background: white;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .tab-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: white;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 8px 16px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .progress-dashboard {
+      background: white;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: #f0f9ff;
+      border-radius: 14px;
+      padding: 8px 4px;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--word-color);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 2px solid #e0f2fe;
+      border-bottom: 5px solid #bae6fd;
+    }
+
+    .card.learned {
+      border-color: #a7f3d0;
+      border-bottom-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+
+    .word-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .word-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--word-color);
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .phonetic {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-right: 4px;
+      margin-top: 6px;
+    }
+    .badge-pos { background: #e0f2fe; color: var(--primary-dark); }
+    .badge-year { background: #fef3c7; color: var(--accent-dark); }
+
+    .btn-3d {
+      border: 2px solid var(--primary-dark);
+      border-bottom-width: 4px;
+      background: var(--primary);
+      color: white;
+      border-radius: 14px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-3d:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+    .btn-learned {
+      background: white;
+      color: var(--success-dark);
+      border-color: var(--success);
+    }
+    .btn-learned.done {
+      background: var(--success);
+      border-color: var(--success-dark);
+      color: white;
+    }
+
+    .meaning {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--word-color);
+      margin: 10px 0 8px;
+    }
+
+    .verb-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.86rem;
+    }
+
+    .example-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed #e0f2fe;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .mnemonic {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      background: #f0f9ff;
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .block-area {
+      min-height: 54px;
+      background: #f8fafc;
+      border: 2px dashed #7dd3fc;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .word-chip {
+      background: white;
+      border: 2px solid #38bdf8;
+      border-bottom-width: 4px;
+      color: var(--word-color);
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-overlay.show { display: flex; }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px;
+      padding: 20px;
+      border: 3px solid #bae6fd;
+    }
+
+    .clue-token {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 2px 7px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      border-bottom: 3px solid #eab308;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      background: white;
+      color: var(--word-color);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-option.correct {
+      background: #dcfce7;
+      border-color: #059669;
+      color: #065f46;
+    }
+    .quiz-option.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #9f1239;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">🍞 統測英文知識王</div>
+      <div class="countdown-pill" id="countdown">倒數計算中...</div>
+    </div>
+    <div class="voice-bar">
+      <span style="color:#0284c7; font-weight:800;">🎙️ 語速：<span id="voice-name" style="font-weight:600; color:#64748b;">偵測真人語音中</span></span>
+      <div class="speed-group">
+        <button class="speed-btn" onclick="setSpeed(0.65, this)">0.65x 慢速</button>
+        <button class="speed-btn active" onclick="setSpeed(0.78, this)">0.78x 推薦</button>
+        <button class="speed-btn" onclick="setSpeed(0.95, this)">0.95x 原速</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('vocab', this)">📚 單字與三態</button>
+    <button class="tab-btn" onclick="switchTab('grammar', this)">🔍 文法破案</button>
+    <button class="tab-btn" onclick="switchTab('reading', this)">📖 文章閱讀</button>
+    <button class="tab-btn" onclick="switchTab('reorder', this)">🧩 句子重組</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">🎮 闖關測驗</button>
+  </div>
+
+  <div class="container">
+    <div id="vocab" class="section active">
+      <div class="progress-dashboard">
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">全部單字</div>
+          </div>
+          <div class="stat-box" style="background:#dcfce7;">
+            <div class="stat-num" id="stat-learned" style="color:#059669;">0</div>
+            <div class="stat-label">已完成學習</div>
+          </div>
+          <div class="stat-box" style="background:#fef3c7;">
+            <div class="stat-num" id="stat-left" style="color:#d97706;">0</div>
+            <div class="stat-label">尚未學習</div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div id="vocab-list"></div>
+    </div>
+
+    <div id="grammar" class="section">
+      <div id="grammar-list"></div>
+    </div>
+
+    <div id="reading" class="section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="color:#0284c7; font-size:1.05rem;">114 統測精選：技藝奧運台灣之光</strong>
+          <button class="btn-3d" onclick="speak(readingText)">🔊 朗讀文章</button>
+        </div>
+        <p id="reading-en" style="line-height:1.8; margin-top:12px; color:#334155;"></p>
+        <button class="btn-3d" style="background:#fef3c7; border-color:#d97706; color:#b45309; width:100%;" onclick="toggleZh()">👀 顯示 / 隱藏中文翻譯</button>
+        <p id="reading-zh" style="display:none; background:#f0f9ff; padding:12px; border-radius:12px; margin-top:10px; font-size:0.9rem; line-height:1.6;">
+          台灣在 2024 年 9 月由法國主辦的第 47 屆國際技能競賽中贏得了 43 個獎項，包括兩面金牌。約有 1,400 名學生在超過 60 個技能類別中競爭，例如機器人、木工和冷凍空調。台灣選手蔡昀融與陳思源分別在家具木工及冷凍空調獲得最高獎項。
+        </p>
+      </div>
+    </div>
+
+    <div id="reorder" class="section">
+      <div id="reorder-list"></div>
+    </div>
+
+    <div id="quiz" class="section">
+      <div id="quiz-container"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal" onclick="closeModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 id="modal-title" style="margin:0 0 8px; color:#0284c7;"></h3>
+      <p id="modal-rule" style="font-size:0.95rem; line-height:1.55;"></p>
+      <div id="modal-tip" style="background:#fef3c7; padding:10px; border-radius:12px; margin:10px 0; font-size:0.9rem;"></div>
+      <button class="btn-3d" style="width:100%;" onclick="closeModal()">懂了！繼續闖關 🚀</button>
+    </div>
+  </div>
+
+  <script>
+    let currentRate = 0.78;
+    let selectedVoice = null;
+
+    function loadBestVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoices = voices.filter(v => v.lang.startsWith("en-US") || v.lang.startsWith("en-GB"));
+      const preferred = ["Samantha", "Ava", "Allison", "Google US English", "Aria", "Jenny", "Natural", "Enhanced"];
+      for (const name of preferred) {
+        const match = enVoices.find(v => v.name.includes(name));
+        if (match) { selectedVoice = match; break; }
+      }
+      if (!selectedVoice && enVoices.length) selectedVoice = enVoices[0];
+      if (selectedVoice) {
+        document.getElementById("voice-name").textContent = selectedVoice.name.replace("Microsoft ", "").slice(0, 18);
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      loadBestVoice();
+      window.speechSynthesis.onvoiceschanged = loadBestVoice;
+    }
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function speak(text, customRate = null) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = customRate || currentRate;
+      utter.pitch = 1.02;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakForms(base, past, pp) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const words = [base, past, pp];
+      words.forEach((w, idx) => {
+        setTimeout(() => {
+          const u = new SpeechSynthesisUtterance(w);
+          u.lang = "en-US";
+          if (selectedVoice) u.voice = selectedVoice;
+          u.rate = Math.max(0.6, currentRate - 0.1);
+          window.speechSynthesis.speak(u);
+        }, idx * 950);
+      });
+    }
+
+    const vocabData = [
+      { id: "v_abandon", word: "abandon", phonetic: "/əˈbændən/", pos: ["v."], meaning: "放棄；拋棄", forms: ["abandon", "abandoned", "abandoned"], years: [114], en: "My sister decided to abandon her old habits.", zh: "我姊姊決定改掉她的舊習慣。", tip: "a(不) + band(綁) → 不再綁住 → 放棄" },
+      { id: "v_sell", word: "sell", phonetic: "/sɛl/", pos: ["v."], meaning: "賣；出售", forms: ["sell", "sold", "sold"], years: [114], en: "All tickets were sold out in five minutes.", zh: "所有門票五分鐘內售完。", tip: "被動售完固定用 be sold out！" },
+      { id: "v_conquer", word: "conquer", phonetic: "/ˈkɑŋkɚ/", pos: ["v."], meaning: "征服；克服", forms: ["conquer", "conquered", "conquered"], years: [113], en: "May has to conquer her fear of flying.", zh: "梅必須克服搭機恐懼。", tip: "諧音「康可」→ 克服恐懼康復可飛。" },
+      { id: "v_pursue", word: "pursue", phonetic: "/pɚˈsu/", pos: ["v."], meaning: "追逐；追求", forms: ["pursue", "pursued", "pursued"], years: [111], en: "The police pursued the bank robber.", zh: "警方追捕這名銀行搶匪。", tip: "字尾有 e 直接加 -d 即可。" },
+      { id: "v_burst", word: "burst", phonetic: "/bɝst/", pos: ["v.", "n."], meaning: "爆裂；突然發作", forms: ["burst", "burst", "burst"], years: [112], en: "The balloon will burst with a loud bang.", zh: "氣球會碰一聲爆裂。", tip: "AAA 三態不變陷阱，別加 -ed！" },
+      { id: "v_approach", word: "approach", phonetic: "/əˈprotʃ/", pos: ["v.", "n."], meaning: "接近；方法", forms: ["approach", "approached", "approached"], years: [112], en: "Boats should approach the whales from behind.", zh: "船隻應從後方接近鯨魚。", tip: "及物動詞直接接受詞，不加 to。" },
+      { id: "w_apparently", word: "apparently", phonetic: "/əˈpærəntlɪ/", pos: ["adv."], meaning: "明顯地；顯然地", forms: null, years: [114], en: "Apparently, she forgot her name.", zh: "顯然地，她忘記名字了。", tip: "同義字常考 obviously。" },
+      { id: "w_extensively", word: "extensively", phonetic: "/ɪkˈstɛnsɪvlɪ/", pos: ["adv."], meaning: "廣泛地；徹底地", forms: null, years: [111], en: "I have looked through the records extensively.", zh: "我已徹底翻閱紀錄。", tip: "同義字常考 thoroughly。" }
+    ];
+
+    const learnedSet = new Set(JSON.parse(localStorage.getItem("learned_vocab") || "[]"));
+
+    function renderVocab() {
+      const total = vocabData.length;
+      const learned = vocabData.filter(v => learnedSet.has(v.id)).length;
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-learned").textContent = learned;
+      document.getElementById("stat-left").textContent = total - learned;
+      document.getElementById("progress-fill").style.width = `${Math.round((learned / total) * 100)}%`;
+
+      const list = document.getElementById("vocab-list");
+      list.innerHTML = "";
+      vocabData.forEach(item => {
+        const isDone = learnedSet.has(item.id);
+        const card = document.createElement("div");
+        card.className = `card ${isDone ? "learned" : ""}`;
+        const verbHtml = item.forms ? `
+          <div class="verb-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong>三態：${item.forms.join(" → ")}</strong>
+              <button class="btn-3d" style="background:#fbbf24; border-color:#d97706; padding:4px 10px;" onclick="speakForms('${item.forms[0]}','${item.forms[1]}','${item.forms[2]}')">🔊 慢速唸三態</button>
+            </div>
+          </div>
+        ` : "";
+
+        card.innerHTML = `
+          <div class="word-header">
+            <div>
+              <h2 class="word-title">${item.word}</h2>
+              <div class="phonetic">${item.phonetic}</div>
+              <div>
+                ${item.pos.map(p => `<span class="badge badge-pos">${p}</span>`).join("")}
+                ${item.years.map(y => `<span class="badge badge-year">${y}年統測</span>`).join("")}
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-3d" onclick="speak('${item.word}')">🔊 聽發音</button>
+              <button class="btn-3d btn-learned ${isDone ? "done" : ""}" onclick="toggleLearned('${item.id}')">${isDone ? "✓ 已學" : "標記已學"}</button>
+            </div>
+          </div>
+          <div class="meaning">${item.meaning}</div>
+          ${verbHtml}
+          <div class="example-box">
+            <div>${item.en} <button class="speed-btn active" style="margin-left:4px;" onclick="speak('${item.en.replace(/'/g,"\'")}')">唸例句</button></div>
+            <div style="color:#64748b; font-size:0.84rem; margin-top:2px;">${item.zh}</div>
+          </div>
+          <div class="mnemonic">💡 ${item.tip}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleLearned(id) {
+      if (learnedSet.has(id)) learnedSet.delete(id);
+      else learnedSet.add(id);
+      localStorage.setItem("learned_vocab", JSON.stringify([...learnedSet]));
+      renderVocab();
+    }
+
+    const grammarData = [
+      { id: "g1", title: "分詞構句與被動陷阱", sentence: "Encouraged by his father, Tsai tried woodworking.", clue: "Encouraged by", rule: "主詞 Tsai 被爸爸鼓勵，屬於被動關係，句首分詞必須用過去分詞 (p.p.)。", tip: "破案線索：空格後有 by，9 成以上直接選 V-ed / p.p.！" },
+      { id: "g2", title: "假設語氣 as if", sentence: "The tower rises into the sky, as if a dancer were lifting both hands.", clue: "were lifting", rule: "與現在事實相反的比喻，be 動詞一律用 were。", tip: "單數名詞配 were 才是統測正確陷阱！" }
+    ];
+
+    const gList = document.getElementById("grammar-list");
+    grammarData.forEach(g => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const html = g.sentence.replace(g.clue, `<span class="clue-token" onclick="openModal('${g.id}')">${g.clue} 🔍</span>`);
+      card.innerHTML = `<strong style="color:#0284c7;">${g.title}</strong><p style="font-size:1.05rem; line-height:1.7;">${html}</p><button class="btn-3d" style="width:100%;" onclick="speak('${g.sentence}')">🔊 慢速朗讀句子</button>`;
+      gList.appendChild(card);
+    });
+
+    function openModal(id) {
+      const g = grammarData.find(x => x.id === id);
+      document.getElementById("modal-title").textContent = "🔍 " + g.title;
+      document.getElementById("modal-rule").textContent = g.rule;
+      document.getElementById("modal-tip").textContent = g.tip;
+      document.getElementById("modal").classList.add("show");
+    }
+    function closeModal() { document.getElementById("modal").classList.remove("show"); }
+
+    const readingText = "Taiwan won 43 awards, including two golds, at the 47th WorldSkills Competition hosted by France in September 2024. About 1,400 students competed in over 60 skill categories such as robotics, carpentry, and refrigeration and air conditioning.";
+    document.getElementById("reading-en").textContent = readingText;
+    function toggleZh() {
+      const el = document.getElementById("reading-zh");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    const reorderParts = ["work on", "to see that", "It is good", "solving pollution problems", "more people"];
+    const answerOrder = "It is good to see that more people work on solving pollution problems.";
+    let chosenParts = [];
+
+    function renderReorder() {
+      const container = document.getElementById("reorder-list");
+      container.innerHTML = `
+        <div class="card">
+          <strong style="color:#0284c7;">113 統測非選重組挑戰</strong>
+          <div style="font-size:0.84rem; color:#64748b; margin-top:4px;">點擊下方積木排成正確句子：</div>
+          <div class="block-area" id="chosen-area">${chosenParts.map((p,i) => `<span class="word-chip" style="background:#e0f2fe;" onclick="removePart(${i})">${p}</span>`).join("")}</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            ${reorderParts.filter(p => !chosenParts.includes(p)).map(p => `<span class="word-chip" onclick="addPart('${p}')">${p}</span>`).join("")}
+          </div>
+          <button class="btn-3d" style="width:100%;" onclick="checkReorder()">檢查答案 & 朗讀</button>
+        </div>
+      `;
+    }
+    function addPart(p) { chosenParts.push(p); renderReorder(); }
+    function removePart(i) { chosenParts.splice(i, 1); renderReorder(); }
+    function checkReorder() {
+      const userStr = chosenParts.join(" ") + ".";
+      if (userStr === answerOrder) {
+        alert("太棒了！完全正確 🎉");
+        speak(answerOrder);
+      } else {
+        alert("還差一點點，再試試看喔！提示：It is good 開頭");
+      }
+    }
+
+    const quizQuestions = [
+      { q: "114 統測：All tickets for the concert were ______ out in five minutes.", options: ["sell", "sold", "selling", "sells"], ans: 1, exp: "be sold out（售完）為被動語態，sell 的過去分詞是 sold。" },
+      { q: "113 統測：May has to ______ her fear of flying if she wants to travel by airplane.", options: ["abandon", "conquer", "pursue", "burst"], ans: 1, exp: "conquer her fear of flying = 克服搭機恐懼。" },
+      { q: "112 統測：If you keep blowing air into the balloon, it will ______ with a loud bang.", options: ["approach", "pursue", "burst", "sell"], ans: 2, exp: "burst 是 AAA 三態不變動詞，意為「爆裂」。" }
+    ];
+
+    function renderQuiz() {
+      const c = document.getElementById("quiz-container");
+      c.innerHTML = quizQuestions.map((item, qi) => `
+        <div class="card">
+          <strong style="color:#0284c7;">第 ${qi + 1} 題</strong>
+          <p style="font-size:1.02rem; font-weight:700; color:#334155;">${item.q}</p>
+          ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerQuiz(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+          <div id="quiz-exp-${qi}" style="display:none; margin-top:8px; background:#f0f9ff; padding:10px; border-radius:10px; font-size:0.86rem;"></div>
+        </div>
+      `).join("");
+    }
+
+    function answerQuiz(btn, qi, oi) {
+      const q = quizQuestions[qi];
+      const exp = document.getElementById(`quiz-exp-${qi}`);
+      if (oi === q.ans) {
+        btn.classList.add("correct");
+        exp.textContent = "🎉 答對了！" + q.exp;
+      } else {
+        btn.classList.add("wrong");
+        exp.textContent = "💡 再看一下：" + q.exp;
+      }
+      exp.style.display = "block";
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    const diff = Math.max(0, Math.ceil((new Date("2027-04-25T00:00:00+08:00") - new Date()) / 86400000));
+    document.getElementById("countdown").textContent = `倒數 ${diff} 天`;
+
+    renderVocab();
+    renderReorder();
+    renderQuiz();
+  </script>
+</body>
+</html>
