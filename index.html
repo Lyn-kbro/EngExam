@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="統測英文知識王" />
   <title>統測英文知識王 • 2027 衝刺 80 分</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-top: #e0f2fe;
@@ -28,10 +31,13 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    button, input, textarea, select {
+      font-family: inherit;
+    }
 
     body {
       margin: 0;
-      font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      font-family: "Fredoka", "Zen Maru Gothic", "SF Pro Rounded", "jf-openhuninn-2.0", "GenJyuuGothic", -apple-system, BlinkMacSystemFont, sans-serif;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       color: var(--text);
       min-height: 100vh;
@@ -395,9 +401,364 @@
       border-color: #e11d48;
       color: #9f1239;
     }
+
+    .search-bar-wrap {
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 16px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      background: white;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--word-color);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary-dark);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      color: #475569;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: none;
+    }
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+    }
+    .page-info {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .btn-3d:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .learned-pill-tag {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sub-tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      background: white;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .sub-tab-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .sub-tab-btn.active {
+      background: var(--success);
+      border-color: var(--success-dark);
+      color: white;
+    }
+    .sub-tab-btn.active-all {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: white;
+    }
+
+    .sub-tab-btn.active-wrong {
+      background: var(--danger);
+      border-color: var(--danger-dark);
+      color: white;
+    }
+    .game-modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 26px;
+      padding: 22px 20px;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 14px 36px rgba(2, 132, 199, 0.25);
+      text-align: center;
+    }
+    .game-progress {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #e0f2fe;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .game-word {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--word-color);
+      margin: 6px 0 4px;
+    }
+    .game-phonetic {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .game-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--word-color);
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .game-input:focus {
+      border-color: var(--primary-dark);
+    }
+    .game-feedback {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 10px 0;
+      display: none;
+    }
+    .game-feedback.ok {
+      background: #dcfce7;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+    .game-feedback.no {
+      background: #ffe4e6;
+      color: #9f1239;
+      border: 1.5px solid #fda4af;
+    }
+    .wrong-pill-tag {
+      display: inline-block;
+      background: #e11d48;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .lock-card {
+      background: white;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 3px solid #7dd3fc;
+      box-shadow: 0 16px 36px rgba(2, 132, 199, 0.18);
+    }
+    .lock-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--word-color);
+      outline: none;
+      margin: 14px 0 8px;
+    }
+    .lock-input:focus {
+      border-color: var(--primary-dark);
+    }
+    .lock-error {
+      color: var(--danger-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .reading-highlight {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-weight: 800;
+      box-shadow: 0 0 0 2px #fde047;
+      transition: all 0.25s ease;
+    }
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .skill-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      background: #f8fafc;
+      color: var(--word-color);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s;
+    }
+    .skill-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .skill-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .skill-explain-box {
+      display: none;
+      margin-top: 10px;
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #78350f;
+    }
+    .skill-explain-box.show {
+      display: block;
+    }
+
+    .mistake-card {
+      border-color: #fda4af;
+      border-bottom-color: #fb7185;
+      background: #fff1f2;
+    }
+    .mistake-card.corrected {
+      border-color: #6ee7b7;
+      border-bottom-color: #34d399;
+      background: #f0fdf4;
+    }
+    .corrected-pill-tag {
+      display: inline-block;
+      background: #059669;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .unit-tag {
+      display: inline-block;
+      background: #0284c7;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-right: 6px;
+    }
+    .filter-pill-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #bae6fd;
+      background: white;
+      color: #0284c7;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: #0284c7;
+      color: white;
+      border-color: #0369a1;
+    }
   </style>
 </head>
 <body>
+  <!-- 密碼鎖定畫面 -->
+  <div id="app-lock-screen" class="lock-overlay">
+    <div class="lock-card">
+      <div style="font-size:2.4rem; margin-bottom:6px;">🔐</div>
+      <h2 style="margin:0; color:#0284c7; font-size:1.35rem; font-weight:900;">統測英文知識王</h2>
+      <p style="color:#64748b; font-size:0.88rem; margin:8px 0 4px;">請輸入通關密碼以解鎖使用</p>
+      <input type="password" id="lock-password-input" class="lock-input" placeholder="請輸入密碼..." onkeydown="if(event.key==='Enter') checkAppPassword()" />
+      <div id="lock-error-msg" class="lock-error"></div>
+      <button class="btn-3d" style="width:100%; padding:11px; font-size:1rem;" onclick="checkAppPassword()">解鎖進入 🚀</button>
+    </div>
+  </div>
 
   <header>
     <div class="header-top">
@@ -407,9 +768,9 @@
     <div class="voice-bar">
       <span style="color:#0284c7; font-weight:800;">🎙️ 語速：<span id="voice-name" style="font-weight:600; color:#64748b;">偵測真人語音中</span></span>
       <div class="speed-group">
-        <button class="speed-btn" onclick="setSpeed(0.65, this)">0.65x 慢速</button>
-        <button class="speed-btn active" onclick="setSpeed(0.78, this)">0.78x 推薦</button>
-        <button class="speed-btn" onclick="setSpeed(0.95, this)">0.95x 原速</button>
+        <button class="speed-btn" onclick="setSpeed(0.55, this)">0.55x 超慢</button>
+        <button class="speed-btn active" onclick="setSpeed(0.68, this)">0.68x 溫柔推薦</button>
+        <button class="speed-btn" onclick="setSpeed(0.85, this)">0.85x 稍快</button>
       </div>
     </div>
   </header>
@@ -417,9 +778,11 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('vocab', this)">📚 單字與三態</button>
     <button class="tab-btn" onclick="switchTab('grammar', this)">🔍 文法破案</button>
+    <button class="tab-btn" onclick="switchTab('cloze', this)">📝 克漏字</button>
     <button class="tab-btn" onclick="switchTab('reading', this)">📖 文章閱讀</button>
     <button class="tab-btn" onclick="switchTab('reorder', this)">🧩 句子重組</button>
     <button class="tab-btn" onclick="switchTab('quiz', this)">🎮 闖關測驗</button>
+    <button class="tab-btn" onclick="switchTab('mistakes', this); renderMistakes();">❌ 錯題總覽 (<span id="nav-mistake-count">0</span>)</button>
   </div>
 
   <div class="container">
@@ -441,33 +804,82 @@
         </div>
         <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
+      <div class="sub-tabs">
+        <button id="subtab-all" class="sub-tab-btn active-all" onclick="setVocabMode('all')">📚 全部 (<span id="subtab-count-all">0</span>)</button>
+        <button id="subtab-review" class="sub-tab-btn" onclick="setVocabMode('review')">⭐ 複習區 (<span id="subtab-count-review">0</span>)</button>
+        <button id="subtab-wrong" class="sub-tab-btn" onclick="setVocabMode('wrong')">❌ 錯題區 (<span id="subtab-count-wrong">0</span>)</button>
+      </div>
+      <div class="search-bar-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="vocab-search" class="search-input" placeholder="輸入英文單字或中文搜尋..." oninput="onSearchInput()" />
+        <button id="clear-search-btn" class="clear-search-btn" onclick="clearSearch()">✕</button>
+      </div>
+      <div id="pagination-top" class="pagination-bar"></div>
       <div id="vocab-list"></div>
+      <div id="pagination-bottom" class="pagination-bar"></div>
     </div>
 
     <div id="grammar" class="section">
+      <div id="grammar-pagination-top" class="pagination-bar"></div>
       <div id="grammar-list"></div>
+      <div id="grammar-pagination-bottom" class="pagination-bar"></div>
+    </div>
+
+    <div id="cloze" class="section">
+      <div id="cloze-pagination-top" class="pagination-bar"></div>
+      <div id="cloze-list"></div>
+      <div id="cloze-pagination-bottom" class="pagination-bar"></div>
     </div>
 
     <div id="reading" class="section">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong style="color:#0284c7; font-size:1.05rem;">114 統測精選：技藝奧運台灣之光</strong>
-          <button class="btn-3d" onclick="speak(readingText)">🔊 朗讀文章</button>
-        </div>
-        <p id="reading-en" style="line-height:1.8; margin-top:12px; color:#334155;"></p>
-        <button class="btn-3d" style="background:#fef3c7; border-color:#d97706; color:#b45309; width:100%;" onclick="toggleZh()">👀 顯示 / 隱藏中文翻譯</button>
-        <p id="reading-zh" style="display:none; background:#f0f9ff; padding:12px; border-radius:12px; margin-top:10px; font-size:0.9rem; line-height:1.6;">
-          台灣在 2024 年 9 月由法國主辦的第 47 屆國際技能競賽中贏得了 43 個獎項，包括兩面金牌。約有 1,400 名學生在超過 60 個技能類別中競爭，例如機器人、木工和冷凍空調。台灣選手蔡昀融與陳思源分別在家具木工及冷凍空調獲得最高獎項。
-        </p>
-      </div>
+      <div id="reading-pagination-top" class="pagination-bar"></div>
+      <div id="reading-list"></div>
+      <div id="reading-pagination-bottom" class="pagination-bar"></div>
     </div>
 
     <div id="reorder" class="section">
+      <div id="reorder-pagination-top" class="pagination-bar"></div>
       <div id="reorder-list"></div>
+      <div id="reorder-pagination-bottom" class="pagination-bar"></div>
     </div>
 
     <div id="quiz" class="section">
+      <div id="quiz-pagination-top" class="pagination-bar"></div>
       <div id="quiz-container"></div>
+      <div id="quiz-pagination-bottom" class="pagination-bar"></div>
+    </div>
+
+    <div id="mistakes" class="section">
+      <div class="progress-dashboard">
+        <div class="stat-row">
+          <div class="stat-box" style="background:#ffe4e6;">
+            <div class="stat-num" id="mk-stat-pending" style="color:#e11d48;">0</div>
+            <div class="stat-label">待校正錯題</div>
+          </div>
+          <div class="stat-box" style="background:#dcfce7;">
+            <div class="stat-num" id="mk-stat-corrected" style="color:#059669;">0</div>
+            <div class="stat-label">已校正學會</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="mk-stat-total">0</div>
+            <div class="stat-label">累計錯題總數</div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="mk-progress-fill"></div></div>
+      </div>
+
+      <div class="filter-pill-row">
+        <button class="filter-pill active" id="mk-filter-all" onclick="setMistakeFilter('all')">全部</button>
+        <button class="filter-pill" id="mk-filter-pending" onclick="setMistakeFilter('pending')">待校正</button>
+        <button class="filter-pill" id="mk-filter-corrected" onclick="setMistakeFilter('corrected')">已校正</button>
+        <button class="filter-pill" id="mk-filter-vocab" onclick="setMistakeFilter('vocab')">單字</button>
+        <button class="filter-pill" id="mk-filter-cloze" onclick="setMistakeFilter('cloze')">克漏字</button>
+        <button class="filter-pill" id="mk-filter-reading" onclick="setMistakeFilter('reading')">閱讀</button>
+        <button class="filter-pill" id="mk-filter-reorder" onclick="setMistakeFilter('reorder')">重組</button>
+        <button class="filter-pill" id="mk-filter-quiz" onclick="setMistakeFilter('quiz')">闖關</button>
+      </div>
+
+      <div id="mistakes-list"></div>
     </div>
   </div>
 
@@ -481,21 +893,35 @@
   </div>
 
   <script>
-    let currentRate = 0.78;
+    let currentRate = 0.68;
     let selectedVoice = null;
 
     function loadBestVoice() {
       if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices();
-      const enVoices = voices.filter(v => v.lang.startsWith("en-US") || v.lang.startsWith("en-GB"));
-      const preferred = ["Samantha", "Ava", "Allison", "Google US English", "Aria", "Jenny", "Natural", "Enhanced"];
-      for (const name of preferred) {
-        const match = enVoices.find(v => v.name.includes(name));
+      // 優先鎖定美式英文 (en-US)
+      const usVoices = voices.filter(v => v.lang === "en-US" || v.lang.startsWith("en_US") || v.lang.startsWith("en-US"));
+      const pool = usVoices.length ? usVoices : voices.filter(v => v.lang.startsWith("en"));
+      // 依序挑選溫柔自然的女生美式語音
+      const gentleFemalePreferred = [
+        "Ava (Enhanced)", "Ava (Premium)", "Ava",
+        "Samantha (Enhanced)", "Samantha",
+        "Allison (Enhanced)", "Allison",
+        "Zoe (Enhanced)", "Zoe",
+        "Nicky",
+        "Microsoft Aria Online", "Aria",
+        "Microsoft Jenny Online", "Jenny",
+        "Google US English",
+        "Victoria", "Karen", "Tessa", "Female", "Natural"
+      ];
+      for (const name of gentleFemalePreferred) {
+        const match = pool.find(v => v.name.toLowerCase().includes(name.toLowerCase()));
         if (match) { selectedVoice = match; break; }
       }
-      if (!selectedVoice && enVoices.length) selectedVoice = enVoices[0];
+      if (!selectedVoice && pool.length) selectedVoice = pool[0];
       if (selectedVoice) {
-        document.getElementById("voice-name").textContent = selectedVoice.name.replace("Microsoft ", "").slice(0, 18);
+        const cleanName = selectedVoice.name.replace("Microsoft ", "").replace("Online (Natural) - ", "").slice(0, 18);
+        document.getElementById("voice-name").textContent = "美式女聲 • " + cleanName;
       }
     }
 
@@ -516,9 +942,23 @@
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
       if (selectedVoice) utter.voice = selectedVoice;
-      utter.rate = customRate || currentRate;
-      utter.pitch = 1.02;
+      // 如果是整句（含 3 個以上單字），在目前語速上再放慢約 0.08，聽起來更溫柔清晰
+      const isSentence = (text.trim().split(/\s+/).length >= 3);
+      const baseRate = customRate !== null ? customRate : currentRate;
+      utter.rate = Math.max(0.45, isSentence ? baseRate - 0.08 : baseRate);
+      utter.pitch = 1.06; // 柔和親切的女生語調
+      utter.volume = 0.95;
       window.speechSynthesis.speak(utter);
+    }
+
+    function speakVocabExample(id) {
+      const item = vocabData.find(v => v.id === id);
+      if (item && item.en) speak(item.en);
+    }
+
+    function speakClozePassage(idx) {
+      const set = clozeSets[idx];
+      if (set && set.passage) speak(set.passage.replace(/__\([0-9]+\)__/g, 'blank'));
     }
 
     function speakForms(base, past, pp) {
@@ -537,17 +977,160 @@
     }
 
     const vocabData = [
-      { id: "v_abandon", word: "abandon", phonetic: "/əˈbændən/", pos: ["v."], meaning: "放棄；拋棄", forms: ["abandon", "abandoned", "abandoned"], years: [114], en: "My sister decided to abandon her old habits.", zh: "我姊姊決定改掉她的舊習慣。", tip: "a(不) + band(綁) → 不再綁住 → 放棄" },
+      // 原有核心單字 (8 個)
+      { id: "v_abandon", word: "abandon", phonetic: "/əˈbændən/", pos: ["v."], meaning: "放棄；拋棄", forms: ["abandon", "abandoned", "abandoned"], years: [114], en: "My sister decided to abandon her old habits.", zh: "我姊姊決定改掉她的舊習慣。", tip: "a(不) + band(綁) → 不再綁住 → 放棄（同義：give up）" },
       { id: "v_sell", word: "sell", phonetic: "/sɛl/", pos: ["v."], meaning: "賣；出售", forms: ["sell", "sold", "sold"], years: [114], en: "All tickets were sold out in five minutes.", zh: "所有門票五分鐘內售完。", tip: "被動售完固定用 be sold out！" },
-      { id: "v_conquer", word: "conquer", phonetic: "/ˈkɑŋkɚ/", pos: ["v."], meaning: "征服；克服", forms: ["conquer", "conquered", "conquered"], years: [113], en: "May has to conquer her fear of flying.", zh: "梅必須克服搭機恐懼。", tip: "諧音「康可」→ 克服恐懼康復可飛。" },
-      { id: "v_pursue", word: "pursue", phonetic: "/pɚˈsu/", pos: ["v."], meaning: "追逐；追求", forms: ["pursue", "pursued", "pursued"], years: [111], en: "The police pursued the bank robber.", zh: "警方追捕這名銀行搶匪。", tip: "字尾有 e 直接加 -d 即可。" },
+      { id: "v_conquer", word: "conquer", phonetic: "/ˈkɑŋkɚ/", pos: ["v."], meaning: "征服；克服", forms: ["conquer", "conquered", "conquered"], years: [113], en: "May has to conquer her fear of flying.", zh: "梅必須克服搭機恐懼。", tip: "諧音「康可」→ 克服恐懼康復可飛（同義：beat）。" },
+      { id: "v_pursue", word: "pursue", phonetic: "/pɚˈsu/", pos: ["v."], meaning: "追逐；追求", forms: ["pursue", "pursued", "pursued"], years: [111], en: "The police pursued the bank robber.", zh: "警方追捕這名銀行搶匪。", tip: "字尾有 e 直接加 -d 即可（同義：chase）。" },
       { id: "v_burst", word: "burst", phonetic: "/bɝst/", pos: ["v.", "n."], meaning: "爆裂；突然發作", forms: ["burst", "burst", "burst"], years: [112], en: "The balloon will burst with a loud bang.", zh: "氣球會碰一聲爆裂。", tip: "AAA 三態不變陷阱，別加 -ed！" },
       { id: "v_approach", word: "approach", phonetic: "/əˈprotʃ/", pos: ["v.", "n."], meaning: "接近；方法", forms: ["approach", "approached", "approached"], years: [112], en: "Boats should approach the whales from behind.", zh: "船隻應從後方接近鯨魚。", tip: "及物動詞直接接受詞，不加 to。" },
       { id: "w_apparently", word: "apparently", phonetic: "/əˈpærəntlɪ/", pos: ["adv."], meaning: "明顯地；顯然地", forms: null, years: [114], en: "Apparently, she forgot her name.", zh: "顯然地，她忘記名字了。", tip: "同義字常考 obviously。" },
-      { id: "w_extensively", word: "extensively", phonetic: "/ɪkˈstɛnsɪvlɪ/", pos: ["adv."], meaning: "廣泛地；徹底地", forms: null, years: [111], en: "I have looked through the records extensively.", zh: "我已徹底翻閱紀錄。", tip: "同義字常考 thoroughly。" }
+      { id: "w_extensively", word: "extensively", phonetic: "/ɪkˈstɛnsɪvlɪ/", pos: ["adv."], meaning: "廣泛地；徹底地", forms: null, years: [111], en: "I have looked through the records extensively.", zh: "我已徹底翻閱紀錄。", tip: "同義字常考 thoroughly。" },
+
+      // 新增 111–115 年高頻單字 (22 個)
+      { id: "v_avoid", word: "avoid", phonetic: "/əˈvɔɪd/", pos: ["v."], meaning: "避免", forms: ["avoid", "avoided", "avoided"], years: [111], en: "We had better leave early to avoid the heavy traffic.", zh: "我們最好早點出門以避免塞車。", tip: "後方接動詞要加 V-ing（avoid doing sth.）！" },
+      { id: "v_indicate", word: "indicate", phonetic: "/ˈɪndəˌket/", pos: ["v."], meaning: "指出；顯示；表明", forms: ["indicate", "indicated", "indicated"], years: [111], en: "My boss kept nodding to indicate his full agreement.", zh: "我老闆一直點頭表示完全同意。", tip: "字尾有 e 直接加 -d，名詞為 indication。" },
+      { id: "v_assign", word: "assign", phonetic: "/əˈsaɪn/", pos: ["v."], meaning: "指派；分配", forms: ["assign", "assigned", "assigned"], years: [111], en: "This mission is assigned to people with a positive attitude.", zh: "這項任務指派給有正向態度的人。", tip: "常考被動 be assigned to（被指派給……）。" },
+      { id: "w_relaxation", word: "relaxation", phonetic: "/ˌrilækˈseʃən/", pos: ["n."], meaning: "放鬆；消遣", forms: null, years: [111], en: "Mr. Hung decided to listen to bedtime music for relaxation.", zh: "洪先生決定聽睡前音樂來放鬆。", tip: "動詞是 relax，加上 -ation 變名詞。" },
+      { id: "v_hold", word: "hold", phonetic: "/hold/", pos: ["v."], meaning: "舉辦；握住；容納", forms: ["hold", "held", "held"], years: [112], en: "The group is going to hold a party to raise money.", zh: "這個團體要舉辦派對募款。", tip: "ABB 不規則變化：hold - held - held。" },
+      { id: "v_separate", word: "separate", phonetic: "/ˈsɛpəˌret/", pos: ["v.", "adj."], meaning: "分開；分離", forms: ["separate", "separated", "separated"], years: [112], en: "You should separate white and dark clothes.", zh: "你應該把白色和深色的衣服分開。", tip: "112 非選填充考題！常搭配 separate A from B。" },
+      { id: "w_sensitive", word: "sensitive", phonetic: "/ˈsɛnsətɪv/", pos: ["adj."], meaning: "敏感的；易受影響的", forms: null, years: [112], en: "My teeth are very sensitive to sweets.", zh: "我的牙齒對甜食非常敏感。", tip: "固定介系詞：be sensitive to（對……敏感）。" },
+      { id: "w_resistance", word: "resistance", phonetic: "/rɪˈzɪstəns/", pos: ["n."], meaning: "抵抗；反對；阻力", forms: null, years: [112], en: "Amy's proposal did not meet any resistance.", zh: "艾美的提案沒有遇到任何反對。", tip: "動詞 resist + -ance 變名詞。" },
+      { id: "w_spare", word: "spare", phonetic: "/spɛr/", pos: ["adj.", "v."], meaning: "多餘的；備用的；抽出", forms: ["spare", "spared", "spared"], years: [112], en: "I don't have any spare money to lend you.", zh: "我沒有多餘的錢可以借你。", tip: "同義字常考 extra（額外的）。" },
+      { id: "v_focus", word: "focus", phonetic: "/ˈfokəs/", pos: ["v.", "n."], meaning: "專注；集中", forms: ["focus", "focused", "focused"], years: [113], en: "Loud noises make it hard for me to focus.", zh: "吵雜的噪音讓我很難專心。", tip: "固定介系詞：focus on（專注於）。" },
+      { id: "w_conflicts", word: "conflict", phonetic: "/ˈkɑnflɪkt/", pos: ["n.", "v."], meaning: "衝突；矛盾", forms: ["conflict", "conflicted", "conflicted"], years: [113], en: "Being friendly helps you stay away from conflicts.", zh: "保持友善能幫你遠離衝突。", tip: "stay away from conflicts（遠離衝突）。" },
+      { id: "w_stubborn", word: "stubborn", phonetic: "/ˈstʌbɚn/", pos: ["adj."], meaning: "固執的；頑固的", forms: null, years: [113], en: "Jack is stubborn and never changes his decisions.", zh: "傑克很固執，從不改變決定。", tip: "never change decisions 就是 stubborn 的關鍵線索。" },
+      { id: "v_admire", word: "admire", phonetic: "/ədˈmaɪr/", pos: ["v."], meaning: "欽佩；欣賞", forms: ["admire", "admired", "admired"], years: [113], en: "I admire her a lot and want to be like her.", zh: "我非常欽佩她，想變得跟她一樣。", tip: "字尾有 e 直接加 -d，名詞為 admiration。" },
+      { id: "w_illegal", word: "illegal", phonetic: "/ɪˈligəl/", pos: ["adj."], meaning: "非法的；違法的", forms: null, years: [113], en: "It is illegal for drivers not to stop at the crosswalk.", zh: "駕駛在斑馬線不停讓是違法的。", tip: "il-(不) + legal(合法的) = against the law。" },
+      { id: "v_prefer", word: "prefer", phonetic: "/prɪˈfɝ/", pos: ["v."], meaning: "較喜歡；寧願", forms: ["prefer", "preferred", "preferred"], years: [113], en: "Would you prefer to pay by cash or e-wallet?", zh: "你較喜歡用現金還是電子錢包付款？", tip: "短母音重音字尾，過去式要雙寫 r 加 -ed！" },
+      { id: "w_accurate", word: "accurate", phonetic: "/ˈækjərət/", pos: ["adj."], meaning: "準確的；精確的", forms: null, years: [115], en: "Weather forecasts for one or two days ahead are quite accurate.", zh: "一兩天內的天氣預報相當準確。", tip: "線索詞：providing correct information。" },
+      { id: "v_attract", word: "attract", phonetic: "/əˈtrækt/", pos: ["v."], meaning: "吸引", forms: ["attract", "attracted", "attracted"], years: [115], en: "To attract more customers, the café offers a 20% discount.", zh: "為了吸引更多顧客，咖啡廳提供八折優惠。", tip: "形容詞 attractive（有吸引力的）。" },
+      { id: "v_announce", word: "announce", phonetic: "/əˈnaʊns/", pos: ["v."], meaning: "宣布；公布", forms: ["announce", "announced", "announced"], years: [115], en: "The presenter announced the winner of the Best Director Award.", zh: "頒獎人宣布了最佳導演獎得主。", tip: "名詞為 announcement（公告）。" },
+      { id: "w_equally", word: "equally", phonetic: "/ˈikwəlɪ/", pos: ["adv."], meaning: "平等地；公平地", forms: null, years: [115], en: "The teacher treats all her students equally.", zh: "老師平等地對待所有學生。", tip: "線索詞：same opportunity（相同機會）。" },
+      { id: "w_suitable", word: "suitable", phonetic: "/ˈsutəbəl/", pos: ["adj."], meaning: "適合的；適當的", forms: null, years: [115], en: "This hotel is a suitable place to relax.", zh: "這間飯店是放鬆的適合地點。", tip: "固定搭配：be suitable for（適合……）。" },
+      { id: "w_temperature", word: "temperature", phonetic: "/ˈtɛmprətʃɚ/", pos: ["n."], meaning: "溫度；體溫", forms: null, years: [115], en: "Amy had a high fever after measuring her body temperature.", zh: "艾美量完體溫後確定自己發高燒了。", tip: "body temperature = 體溫；measure = 測量。" },
+      { id: "w_deeply", word: "deeply", phonetic: "/ˈdiplɪ/", pos: ["adv."], meaning: "深深地；非常", forms: null, years: [115], en: "Tim was deeply moved by the polyphony.", zh: "提姆被八部合音深深感動了。", tip: "同義字常考 extremely（非常）。" },
+
+      // 第 2 批：111–113 年高頻單字 (10 個)
+      { id: "w_energy", word: "energy", phonetic: "/ˈɛnɚdʒɪ/", pos: ["n."], meaning: "精力；能量", forms: null, years: [111], en: "Anny's grandson is always full of energy.", zh: "安妮的孫子總是充滿精力。", tip: "be full of energy = 充滿活力/精力。" },
+      { id: "w_tight", word: "tight", phonetic: "/taɪt/", pos: ["adj."], meaning: "緊的；緊身的", forms: null, years: [111], en: "These jeans are too tight for me to wear now.", zh: "這件牛仔褲對我來說太緊了。", tip: "相反詞為 loose（寬鬆的）。" },
+      { id: "w_natural", word: "natural", phonetic: "/ˈnætʃərəl/", pos: ["adj."], meaning: "自然的；天生的", forms: null, years: [111], en: "David's natural hair color is brown.", zh: "大衛天生的髮色是棕色。", tip: "名詞是 nature（自然）。" },
+      { id: "w_helmet", word: "helmet", phonetic: "/ˈhɛlmɪt/", pos: ["n."], meaning: "安全帽；頭盔", forms: null, years: [111], en: "When you ride a motorcycle, you must wear a helmet.", zh: "騎機車時必須戴安全帽。", tip: "生活情境必考字：wear a helmet。" },
+      { id: "w_shock", word: "shock", phonetic: "/ʃɑk/", pos: ["n.", "v."], meaning: "震驚；衝擊", forms: ["shock", "shocked", "shocked"], years: [112], en: "It is a big shock to learn the theater is closing.", zh: "得知戲院要關閉是個大震驚。", tip: "形容人「感到震驚」用 shocked。" },
+      { id: "w_rude", word: "rude", phonetic: "/rud/", pos: ["adj."], meaning: "無禮的；粗魯的", forms: null, years: [112], en: "Looking at someone too long is considered rude.", zh: "盯著別人看太久被視為無禮。", tip: "相反詞為 polite（有禮貌的）。" },
+      { id: "w_wage", word: "wage", phonetic: "/wedʒ/", pos: ["n."], meaning: "工資；薪水", forms: null, years: [112], en: "The boss agreed to increase workers' wages.", zh: "老闆同意提高工人的工資。", tip: "常以複數 wages 出現。" },
+      { id: "w_laundry", word: "laundry", phonetic: "/ˈlɔndrɪ/", pos: ["n."], meaning: "洗衣服；待洗衣物", forms: null, years: [112], en: "When doing the laundry, separate white and dark clothes.", zh: "洗衣服時要把深淺色分開。", tip: "112 非選填充考題！do the laundry。" },
+      { id: "w_roughly", word: "roughly", phonetic: "/ˈrʌflɪ/", pos: ["adv."], meaning: "大約；粗略地", forms: null, years: [113], en: "He goes to bed at roughly the same time every day.", zh: "他每天大約在同時間睡覺。", tip: "線索詞：at about（大約）。" },
+      { id: "w_wallet", word: "wallet", phonetic: "/ˈwɑlɪt/", pos: ["n."], meaning: "錢包；皮夾", forms: null, years: [113], en: "Would you prefer to pay with an electronic wallet?", zh: "你較喜歡用電子錢包付款嗎？", tip: "113 非選填充考題！electronic wallet。" },
+
+      // 第 3 批：114–115 年高頻單字 (10 個)
+      { id: "w_crowded", word: "crowded", phonetic: "/ˈkraʊdɪd/", pos: ["adj."], meaning: "擁擠的", forms: null, years: [114], en: "The room was so crowded that I couldn't find space.", zh: "房間太擠了，我都找不到空間。", tip: "名詞/動詞 crowd，be crowded with（擠滿）。" },
+      { id: "w_peak", word: "peak", phonetic: "/pik/", pos: ["n."], meaning: "頂峰；山頂", forms: null, years: [114], en: "Many people have climbed the main peak of Mount Jade.", zh: "許多人爬過玉山主峰。", tip: "線索詞：highest point（最高點）。" },
+      { id: "w_poisonous", word: "poisonous", phonetic: "/ˈpɔɪznəs/", pos: ["adj."], meaning: "有毒的", forms: null, years: [114], en: "Some plants in rainforests can be poisonous to humans.", zh: "雨林有些植物對人類有毒。", tip: "名詞 poison（毒藥）+ -ous。" },
+      { id: "w_authority", word: "authority", phonetic: "/əˈθɔrətɪ/", pos: ["n."], meaning: "權力；當局", forms: null, years: [114], en: "Governments have the authority to punish drunk drivers.", zh: "政府有權處罰酒駕者。", tip: "have the authority to V（有權力做……）。" },
+      { id: "w_automatically", word: "automatically", phonetic: "/ˌɔtəˈmætɪklɪ/", pos: ["adv."], meaning: "自動地", forms: null, years: [114], en: "The sensor lights will turn on automatically.", zh: "感應燈會自動亮起。", tip: "線索詞：by themselves（自行）。" },
+      { id: "w_concert", word: "concert", phonetic: "/ˈkɑnsɚt/", pos: ["n."], meaning: "演唱會；音樂會", forms: null, years: [114], en: "All tickets for the three concerts were sold out.", zh: "三場演唱會門票全部售完。", tip: "114 非選填充考題！" },
+      { id: "v_join", word: "join", phonetic: "/dʒɔɪn/", pos: ["v."], meaning: "加入；參加", forms: ["join", "joined", "joined"], years: [115], en: "He joined the school's swimming team in third grade.", zh: "他三年級加入了學校游泳隊。", tip: "加入社團/隊伍直接加受詞，不加 in。" },
+      { id: "w_choice", word: "choice", phonetic: "/tʃɔɪs/", pos: ["n."], meaning: "選擇", forms: null, years: [115], en: "A used car is a more affordable choice.", zh: "二手車是更負擔得起的選擇。", tip: "115 同義字：option = choice。" },
+      { id: "v_reach", word: "reach", phonetic: "/ritʃ/", pos: ["v."], meaning: "到達；達到", forms: ["reach", "reached", "reached"], years: [115], en: "Alex Honnold managed to reach the top of Taipei 101.", zh: "霍諾德成功到達台北 101 頂端。", tip: "115 非選填充考題！直接加地點，不加 to/at。" },
+      { id: "w_minute", word: "minute", phonetic: "/ˈmɪnɪt/", pos: ["n."], meaning: "分鐘", forms: null, years: [115], en: "He climbed Taipei 101 in only 91 minutes.", zh: "他只花 91 分鐘就爬完 101。", tip: "115 非選填充考題！注意複數加 s。" },
+
+      // 第 4 批：111–114 年克漏字與閱讀高頻單字 (10 個)
+      { id: "w_essential", word: "essential", phonetic: "/ɪˈsɛnʃəl/", pos: ["adj."], meaning: "必要的；不可或缺的", forms: null, years: [111], en: "Computer skills are essential for every child in modern society.", zh: "電腦技能對現代社會的每個孩子都是不可或缺的。", tip: "同義字：necessary / vital（重要的）。" },
+      { id: "w_mental", word: "mental", phonetic: "/ˈmɛntəl/", pos: ["adj."], meaning: "心理的；精神的", forms: null, years: [111], en: "Computers could have a negative effect on mental development.", zh: "電腦可能對心理發展有負面影響。", tip: "對應字：physical（身體的）。" },
+      { id: "v_interact", word: "interact", phonetic: "/ˌɪntɚˈækt/", pos: ["v."], meaning: "互動；交流", forms: ["interact", "interacted", "interacted"], years: [111], en: "Children playing alone do not learn how to interact with others.", zh: "獨自玩耍的孩子學不會如何與人互動。", tip: "固定搭配：interact with（與……互動）。" },
+      { id: "w_imagination", word: "imagination", phonetic: "/ɪˌmædʒəˈneʃən/", pos: ["n."], meaning: "想像力", forms: null, years: [111], en: "Children do not use their imagination enough.", zh: "孩子沒有充分發揮他們的想像力。", tip: "動詞 imagine + -ation 變名詞。" },
+      { id: "v_adapt", word: "adapt", phonetic: "/əˈdæpt/", pos: ["v."], meaning: "適應；調整", forms: ["adapt", "adapted", "adapted"], years: [111], en: "They look for the person's ability to adapt to Vietnamese culture.", zh: "他們尋找能適應越南文化的能力。", tip: "固定搭配：adapt to（適應……）。" },
+      { id: "w_harmless", word: "harmless", phonetic: "/ˈhɑrmlɪs/", pos: ["adj."], meaning: "無害的", forms: null, years: [114], en: "Cool designs have made the public believe they are harmless.", zh: "酷炫設計讓大眾以為它們是無害的。", tip: "harm(傷害) + -less(無) → 無害的；相反詞 harmful。" },
+      { id: "v_contain", word: "contain", phonetic: "/kənˈten/", pos: ["v."], meaning: "包含；含有", forms: ["contain", "contained", "contained"], years: [114], en: "The truth is e-cigarettes contain nicotine.", zh: "事實上電子煙含有尼古丁。", tip: "常用於說明成分（contain + 成分名詞）。" },
+      { id: "w_addiction", word: "addiction", phonetic: "/əˈdɪkʃən/", pos: ["n."], meaning: "上癮；沉迷", forms: null, years: [114], en: "Nicotine can lead to addiction and lung damage.", zh: "尼古丁可能導致上癮與肺部受損。", tip: "lead to addiction = 導致上癮。" },
+      { id: "v_ban", word: "ban", phonetic: "/bæn/", pos: ["v.", "n."], meaning: "禁止；禁令", forms: ["ban", "banned", "banned"], years: [114], en: "Taiwan’s government banned e-cigarettes starting in 2023.", zh: "台灣政府自 2023 年起禁止電子煙。", tip: "短母音字尾，過去式要雙寫 n 加 -ed（banned）。" },
+      { id: "v_isolate", word: "isolate", phonetic: "/ˈaɪsəˌlet/", pos: ["v."], meaning: "分離；孤立；隔離", forms: ["isolate", "isolated", "isolated"], years: [114], en: "A supercomputer helped scientists isolate the spike protein.", zh: "超級電腦幫助科學家分離出棘蛋白。", tip: "字尾有 e 直接加 -d。" }
     ];
 
     const learnedSet = new Set(JSON.parse(localStorage.getItem("learned_vocab") || "[]"));
+    const wrongSet = new Set(JSON.parse(localStorage.getItem("wrong_vocab") || "[]"));
+
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 10;
+    let searchQuery = "";
+    let vocabMode = "all"; // 'all' | 'review'
+
+    function setVocabMode(mode) {
+      vocabMode = mode;
+      currentPage = 1;
+      const btnAll = document.getElementById("subtab-all");
+      const btnReview = document.getElementById("subtab-review");
+      const btnWrong = document.getElementById("subtab-wrong");
+      btnAll.classList.remove("active-all");
+      btnReview.classList.remove("active");
+      btnWrong.classList.remove("active-wrong");
+      if (mode === "all") btnAll.classList.add("active-all");
+      else if (mode === "review") btnReview.classList.add("active");
+      else btnWrong.classList.add("active-wrong");
+  
+      renderVocab();
+    }
+
+    function onSearchInput() {
+      const input = document.getElementById("vocab-search");
+      searchQuery = input.value.trim().toLowerCase();
+      document.getElementById("clear-search-btn").style.display = searchQuery ? "block" : "none";
+      currentPage = 1;
+      renderVocab();
+    }
+
+    function clearSearch() {
+      document.getElementById("vocab-search").value = "";
+      searchQuery = "";
+      document.getElementById("clear-search-btn").style.display = "none";
+      currentPage = 1;
+      renderVocab();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderVocab();
+      document.getElementById("vocab").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderGenericPagination(topId, bottomId, curPage, totalItems, perPage, changeFnName, unitLabel) {
+      const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+      const startNum = totalItems === 0 ? 0 : (curPage - 1) * perPage + 1;
+      const endNum = Math.min(curPage * perPage, totalItems);
+      const markup = totalItems === 0 ? "" : `
+        <button class="btn-3d" style="padding:6px 12px;" ${curPage <= 1 ? "disabled" : ""} onclick="${changeFnName}(-1)">⬅ 上一頁</button>
+        <div class="page-info">第 ${curPage} / ${totalPages} 頁<br><span style="font-size:0.72rem; color:#64748b;">顯示 ${startNum}–${endNum} / 共 ${totalItems} ${unitLabel}</span></div>
+        <button class="btn-3d" style="padding:6px 12px;" ${curPage >= totalPages ? "disabled" : ""} onclick="${changeFnName}(1)">下一頁 ➡</button>
+      `;
+      [topId, bottomId].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (totalItems === 0) {
+          el.style.display = "none";
+        } else {
+          el.style.display = "flex";
+          el.innerHTML = markup;
+        }
+      });
+    }
+
+    function renderPagination(targetId, totalItems, totalPages) {
+      const bar = document.getElementById(targetId);
+      if (!bar) return;
+      if (totalItems === 0) {
+        bar.style.display = "none";
+        return;
+      }
+      bar.style.display = "flex";
+      const startNum = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+      const endNum = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
+      bar.innerHTML = `
+        <button class="btn-3d" style="padding:6px 12px;" ${currentPage <= 1 ? "disabled" : ""} onclick="changePage(-1)">⬅ 上一頁</button>
+        <div class="page-info">第 ${currentPage} / ${totalPages} 頁<br><span style="font-size:0.72rem; color:#64748b;">顯示 ${startNum}–${endNum} / 共 ${totalItems} 字</span></div>
+        <button class="btn-3d" style="padding:6px 12px;" ${currentPage >= totalPages ? "disabled" : ""} onclick="changePage(1)">下一頁 ➡</button>
+      `;
+    }
 
     function renderVocab() {
       const total = vocabData.length;
@@ -556,10 +1139,45 @@
       document.getElementById("stat-learned").textContent = learned;
       document.getElementById("stat-left").textContent = total - learned;
       document.getElementById("progress-fill").style.width = `${Math.round((learned / total) * 100)}%`;
+      document.getElementById("subtab-count-all").textContent = total;
+      document.getElementById("subtab-count-review").textContent = learned;
+      const wrongCount = vocabData.filter(v => wrongSet.has(v.id)).length;
+      document.getElementById("subtab-count-wrong").textContent = wrongCount;
+
+      let baseList = vocabData;
+      if (vocabMode === "review") baseList = vocabData.filter(v => learnedSet.has(v.id));
+      else if (vocabMode === "wrong") baseList = vocabData.filter(v => wrongSet.has(v.id));
+
+      const filtered = searchQuery
+        ? baseList.filter(v =>
+            v.word.toLowerCase().includes(searchQuery) ||
+            v.meaning.toLowerCase().includes(searchQuery)
+          )
+        : baseList;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      renderPagination("pagination-top", filtered.length, totalPages);
+      renderPagination("pagination-bottom", filtered.length, totalPages);
+
+      const pageItems = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
       const list = document.getElementById("vocab-list");
       list.innerHTML = "";
-      vocabData.forEach(item => {
+      if (pageItems.length === 0) {
+        if (vocabMode === "review" && !searchQuery) {
+          list.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">⭐ 複習區目前是空的喔！<br><span style="font-size:0.86rem;">在「全部」中點擊「標記已學」，單字就會自動加入複習區啦！</span><br><button class="btn-3d" style="margin-top:12px;" onclick="setVocabMode('all')">回全部單字</button></div>`;
+        } else if (vocabMode === "wrong" && !searchQuery) {
+          list.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">🎉 太棒了！目前單字錯題區是空的！<br><span style="font-size:0.86rem;">每完成一頁 10 組單字會自動觸發測驗小遊戲，答錯的單字會收錄在這裡。</span><br><button class="btn-3d" style="margin-top:12px;" onclick="setVocabMode('all')">回全部單字</button></div>`;
+        } else {
+          list.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">找不到符合「<strong>${searchQuery}</strong>」的單字 😅<br><button class="btn-3d" style="margin-top:12px;" onclick="clearSearch()">清除搜尋條件</button></div>`;
+        }
+        return;
+      }
+
+      pageItems.forEach(item => {
         const isDone = learnedSet.has(item.id);
         const card = document.createElement("div");
         card.className = `card ${isDone ? "learned" : ""}`;
@@ -572,10 +1190,14 @@
           </div>
         ` : "";
 
+        const isWrong = wrongSet.has(item.id);
+        const doneBadge = (isDone ? `<span class="learned-pill-tag">✓ 已學習完成</span>` : "") +
+                          (isWrong ? `<span class="wrong-pill-tag">❌ 錯題</span>` : "");
+
         card.innerHTML = `
           <div class="word-header">
             <div>
-              <h2 class="word-title">${item.word}</h2>
+              <h2 class="word-title">${item.word}${doneBadge}</h2>
               <div class="phonetic">${item.phonetic}</div>
               <div>
                 ${item.pos.map(p => `<span class="badge badge-pos">${p}</span>`).join("")}
@@ -584,13 +1206,15 @@
             </div>
             <div style="display:flex; gap:6px;">
               <button class="btn-3d" onclick="speak('${item.word}')">🔊 聽發音</button>
-              <button class="btn-3d btn-learned ${isDone ? "done" : ""}" onclick="toggleLearned('${item.id}')">${isDone ? "✓ 已學" : "標記已學"}</button>
+              ${vocabMode === "wrong"
+                ? `<button class="btn-3d" style="background:#fb7185; border-color:#e11d48;" onclick="removeWrong('${item.id}')">移出錯題</button>`
+                : `<button class="btn-3d btn-learned ${isDone ? "done" : ""}" onclick="toggleLearned('${item.id}')">${isDone ? (vocabMode === "review" ? "移出複習" : "✓ 已學") : "標記已學"}</button>`}
             </div>
           </div>
           <div class="meaning">${item.meaning}</div>
           ${verbHtml}
           <div class="example-box">
-            <div>${item.en} <button class="speed-btn active" style="margin-left:4px;" onclick="speak('${item.en.replace(/'/g,"\'")}')">唸例句</button></div>
+            <div>${item.en} <button class="speed-btn active" style="margin-left:4px;" onclick="speakVocabExample('${item.id}')">唸例句</button></div>
             <div style="color:#64748b; font-size:0.84rem; margin-top:2px;">${item.zh}</div>
           </div>
           <div class="mnemonic">💡 ${item.tip}</div>
@@ -599,26 +1223,175 @@
       });
     }
 
-    function toggleLearned(id) {
-      if (learnedSet.has(id)) learnedSet.delete(id);
-      else learnedSet.add(id);
-      localStorage.setItem("learned_vocab", JSON.stringify([...learnedSet]));
+    function removeWrong(id) {
+      wrongSet.delete(id);
+      localStorage.setItem("wrong_vocab", JSON.stringify([...wrongSet]));
       renderVocab();
     }
 
+    function toggleLearned(id) {
+      const wasLearned = learnedSet.has(id);
+      if (wasLearned) {
+        learnedSet.delete(id);
+      } else {
+        learnedSet.add(id);
+      }
+      localStorage.setItem("learned_vocab", JSON.stringify([...learnedSet]));
+      renderVocab();
+
+      // 只有在「全部」模式且剛標記為已完成時，檢查當前分頁是否 10 組單字都已完成
+      if (!wasLearned && vocabMode === "all" && !searchQuery) {
+        const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+        const pageSlice = vocabData.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+        if (pageSlice.length > 0 && pageSlice.every(v => learnedSet.has(v.id))) {
+          setTimeout(() => startVocabGame(pageSlice), 250);
+        }
+      }
+    }
+
+    // 單字測驗小遊戲邏輯
+    let gameQueue = [];
+    let gameIdx = 0;
+    let gameCorrectCount = 0;
+    let gameCurrentItem = null;
+
+    function startVocabGame(items) {
+      // 隨機洗牌
+      gameQueue = [...items].sort(() => Math.random() - 0.5);
+      gameIdx = 0;
+      gameCorrectCount = 0;
+      document.getElementById("vocab-game-modal").classList.add("show");
+      showGameQuestion();
+    }
+
+    function showGameQuestion() {
+      gameCurrentItem = gameQueue[gameIdx];
+      document.getElementById("game-progress").textContent = `第 ${gameIdx + 1} / ${gameQueue.length} 題`;
+      document.getElementById("game-word").textContent = gameCurrentItem.word;
+      document.getElementById("game-phonetic").textContent = `${gameCurrentItem.phonetic}  ${gameCurrentItem.pos.join(" / ")}`;
+      const input = document.getElementById("game-input");
+      input.value = "";
+      input.disabled = false;
+      setTimeout(() => input.focus(), 100);
+      const fb = document.getElementById("game-feedback");
+      fb.style.display = "none";
+      fb.className = "game-feedback";
+      document.getElementById("game-submit-btn").style.display = "inline-block";
+      document.getElementById("game-next-btn").style.display = "none";
+    }
+
+    function normalizeZh(str) {
+      return str.replace(/[\s；;，,。、()（）]/g, "").trim();
+    }
+
+    function submitGameAnswer() {
+      const input = document.getElementById("game-input");
+      const userAns = normalizeZh(input.value);
+      if (!userAns) return;
+
+      // 拆解標準中文釋義（如「放棄；拋棄」拆成 ["放棄", "拋棄"]），輸入其中任一完整關鍵詞或包含正確詞彙即算對
+      const validParts = gameCurrentItem.meaning.split(/[；;，,、]/).map(s => s.trim()).filter(Boolean);
+      const isCorrect = validParts.some(p => {
+        const cleanP = normalizeZh(p);
+        return cleanP === userAns || (userAns.length >= 2 && cleanP.includes(userAns)) || userAns.includes(cleanP);
+      });
+
+      const fb = document.getElementById("game-feedback");
+      input.disabled = true;
+      if (isCorrect) {
+        gameCorrectCount++;
+        fb.className = "game-feedback ok";
+        fb.textContent = `🎉 答對了！中文意思：${gameCurrentItem.meaning}`;
+        fb.style.display = "block";
+      } else {
+        wrongSet.add(gameCurrentItem.id);
+        localStorage.setItem("wrong_vocab", JSON.stringify([...wrongSet]));
+        recordMistake({
+          id: "vocab_" + gameCurrentItem.id,
+          unit: "vocab",
+          unitLabel: "📚 單字",
+          title: gameCurrentItem.word,
+          question: gameCurrentItem.word + " " + gameCurrentItem.phonetic,
+          exp: gameCurrentItem.meaning,
+          type: "vocab",
+          wordId: gameCurrentItem.id
+        });
+        fb.className = "game-feedback no";
+        fb.textContent = `❌ 答錯囉！正確答案：${gameCurrentItem.meaning}（已自動加入「錯題區」）`;
+        fb.style.display = "block";
+        renderVocab(); // 即時更新錯題區數量
+      }
+
+      document.getElementById("game-submit-btn").style.display = "none";
+      const nextBtn = document.getElementById("game-next-btn");
+      nextBtn.style.display = "inline-block";
+      nextBtn.textContent = gameIdx + 1 >= gameQueue.length ? "看測驗結果 🏆" : "下一題 ➡";
+    }
+
+    function nextGameQuestion() {
+      gameIdx++;
+      if (gameIdx >= gameQueue.length) {
+        const wrongNum = gameQueue.length - gameCorrectCount;
+        alert(`🏆 本頁單字測驗結束！\n答對：${gameCorrectCount} / ${gameQueue.length} 題\n答錯：${wrongNum} 題（已自動收錄至「❌ 錯題區」方便隨時複習！）`);
+        closeVocabGame();
+        return;
+      }
+      showGameQuestion();
+    }
+
+    function closeVocabGame() {
+      document.getElementById("vocab-game-modal").classList.remove("show");
+      renderVocab();
+    }
+
+    // ============================
+    // 1. 文法破案單元（每頁 3 題）
+    // ============================
     const grammarData = [
       { id: "g1", title: "分詞構句與被動陷阱", sentence: "Encouraged by his father, Tsai tried woodworking.", clue: "Encouraged by", rule: "主詞 Tsai 被爸爸鼓勵，屬於被動關係，句首分詞必須用過去分詞 (p.p.)。", tip: "破案線索：空格後有 by，9 成以上直接選 V-ed / p.p.！" },
-      { id: "g2", title: "假設語氣 as if", sentence: "The tower rises into the sky, as if a dancer were lifting both hands.", clue: "were lifting", rule: "與現在事實相反的比喻，be 動詞一律用 were。", tip: "單數名詞配 were 才是統測正確陷阱！" }
+      { id: "g2", title: "假設語氣 as if", sentence: "The tower rises into the sky, as if a dancer were lifting both hands.", clue: "were lifting", rule: "與現在事實相反的比喻，be 動詞一律用 were。", tip: "單數名詞配 were 才是統測正確陷阱！" },
+      { id: "g3", title: "間接問句與受格關代 whom", sentence: "The answer depends on whom you ask.", clue: "whom you ask", rule: "介系詞 on 後面需要受格，問「你問誰」時，受格疑問代名詞用 whom（現代口語也常用 who，但統測正式選項常考 whom）。", tip: "破案線索：介系詞後接名詞子句，先找主詞 you 與動詞 ask，缺受格就選 whom！" },
+      { id: "g4", title: "the number of 單數動詞陷阱", sentence: "The number of high school students who smoke e-cigarettes has doubled worldwide in the past five years.", clue: "has doubled", rule: "the number of + 複數名詞，意思為「……的數量」，主詞是單數的 number，後面動詞一律用單數（搭配 in the past five years 用現在完成式 has doubled）。", tip: "破案線索：a number of 接複數動詞；the number of 接單數動詞！" },
+      { id: "g5", title: "固定介系詞 effect on", sentence: "Computers could have a negative effect on the mental development of children.", clue: "effect on", rule: "表達「對……有影響」，固定搭配名詞 effect/impact/influence + 介系詞 on。", tip: "破案線索：看到 effect / impact / influence，後方介系詞優先找 on！" },
+      { id: "g6", title: "比較級平行結構 more ... than ...", sentence: "Manufacturers are making more money from AI servers than from iPhones.", clue: "from AI servers than from iPhones", rule: "使用比較級 than 連接兩個比較對象時，前後的介系詞片語結構必須對稱（from A than from B）。", tip: "破案線索：than 前後要長得一樣，避免比較對象不一致！" }
     ];
+    let grammarPage = 1;
+    const GRAMMAR_PER_PAGE = 3;
 
-    const gList = document.getElementById("grammar-list");
-    grammarData.forEach(g => {
-      const card = document.createElement("div");
-      card.className = "card";
-      const html = g.sentence.replace(g.clue, `<span class="clue-token" onclick="openModal('${g.id}')">${g.clue} 🔍</span>`);
-      card.innerHTML = `<strong style="color:#0284c7;">${g.title}</strong><p style="font-size:1.05rem; line-height:1.7;">${html}</p><button class="btn-3d" style="width:100%;" onclick="speak('${g.sentence}')">🔊 慢速朗讀句子</button>`;
-      gList.appendChild(card);
-    });
+    function changeGrammarPage(delta) {
+      grammarPage += delta;
+      renderGrammar();
+      document.getElementById("grammar").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderGrammar() {
+      const totalPages = Math.max(1, Math.ceil(grammarData.length / GRAMMAR_PER_PAGE));
+      if (grammarPage > totalPages) grammarPage = totalPages;
+      if (grammarPage < 1) grammarPage = 1;
+      renderGenericPagination("grammar-pagination-top", "grammar-pagination-bottom", grammarPage, grammarData.length, GRAMMAR_PER_PAGE, "changeGrammarPage", "題");
+      const pageItems = grammarData.slice((grammarPage - 1) * GRAMMAR_PER_PAGE, grammarPage * GRAMMAR_PER_PAGE);
+      const gList = document.getElementById("grammar-list");
+      gList.innerHTML = "";
+      pageItems.forEach(g => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const htmlStr = g.sentence.replace(g.clue, `<span class="clue-token" onclick="openModal('${g.id}')">${g.clue} 🔍</span>`);
+        card.innerHTML = `
+          <strong style="color:#0284c7; font-size:1.05rem;">${g.title}</strong>
+          <p style="font-size:1.05rem; line-height:1.7; margin:10px 0;">${htmlStr}</p>
+          <button class="btn-3d" style="width:100%;" onclick="speak('${g.sentence.replace(/'/g, "\\'")}')">🔊 慢速朗讀句子</button>
+          <div style="margin-top:12px; background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px; font-size:0.88rem; line-height:1.6; color:#78350f;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+              <strong>💡 解題技巧與文法說明</strong>
+              <button class="btn-3d" style="padding:3px 10px; font-size:0.74rem; background:#fbbf24; border-color:#d97706;" onclick="speakZh('${(g.title + '。' + g.rule + g.tip).replace(/'/g, '')}')">🔊 語音說明</button>
+            </div>
+            <div><strong>文法規則：</strong>${g.rule}</div>
+            <div style="margin-top:4px;"><strong>${g.tip}</strong></div>
+          </div>
+        `;
+        gList.appendChild(card);
+      });
+    }
 
     function openModal(id) {
       const g = grammarData.find(x => x.id === id);
@@ -629,59 +1402,454 @@
     }
     function closeModal() { document.getElementById("modal").classList.remove("show"); }
 
-    const readingText = "Taiwan won 43 awards, including two golds, at the 47th WorldSkills Competition hosted by France in September 2024. About 1,400 students competed in over 60 skill categories such as robotics, carpentry, and refrigeration and air conditioning.";
-    document.getElementById("reading-en").textContent = readingText;
-    function toggleZh() {
-      const el = document.getElementById("reading-zh");
-      el.style.display = el.style.display === "none" ? "block" : "none";
+    function speakZh(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang === "zh-TW" || v.lang.startsWith("zh-TW") || v.lang.startsWith("zh-Hant") || v.lang.startsWith("zh"));
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "zh-TW";
+      if (zhVoice) utter.voice = zhVoice;
+      utter.rate = 0.92;
+      utter.pitch = 1.04;
+      window.speechSynthesis.speak(utter);
     }
 
-    const reorderParts = ["work on", "to see that", "It is good", "solving pollution problems", "more people"];
-    const answerOrder = "It is good to see that more people work on solving pollution problems.";
-    let chosenParts = [];
+    // ============================
+    // 2. 文章閱讀單元（每頁 3 題）
+    // ============================
+    const readingSets = [
+      {
+        title: "114 統測精選：技藝奧運台灣之光",
+        en: "Taiwan won 43 awards, including two golds, at the 47th WorldSkills Competition hosted by France in September 2024. About 1,400 students competed in over 60 skill categories such as robotics, carpentry, and refrigeration and air conditioning.",
+        zh: "台灣在 2024 年 9 月由法國主辦的第 47 屆國際技能競賽中贏得了 43 個獎項，包括兩面金牌。約有 1,400 名學生在超過 60 個技能類別中競爭，例如機器人、木工和冷凍空調。台灣選手蔡昀融與陳思源分別在家具木工及冷凍空調獲得最高獎項。",
+        questions: [
+          {
+            num: 1,
+            q: "How many awards did Taiwan win at the 47th WorldSkills Competition?",
+            options: ["(A) 2 awards", "(B) 43 awards", "(C) 60 awards", "(D) 1,400 awards"],
+            ans: 1,
+            exp: "第一句明確寫出 Taiwan won 43 awards, including two golds（台灣贏得 43 個獎項，包含兩面金牌）。"
+          },
+          {
+            num: 2,
+            q: "Where was the 47th WorldSkills Competition held?",
+            options: ["(A) In Taiwan", "(B) In Japan", "(C) In France", "(D) In the USA"],
+            ans: 2,
+            exp: "原文為 hosted by France in September 2024（由法國主辦）。"
+          },
+          {
+            num: 3,
+            q: "Which of the following is mentioned as one of the skill categories?",
+            options: ["(A) Swimming", "(B) Robotics", "(C) Cooking", "(D) Painting"],
+            ans: 1,
+            exp: "such as robotics, carpentry, and refrigeration and air conditioning（機器人、木工、冷凍空調）。"
+          }
+        ],
+        skills: [
+          {
+            label: "① 抓主旨與時間地點（人事時地物）",
+            highlight: "Taiwan won 43 awards, including two golds, at the 47th WorldSkills Competition hosted by France in September 2024.",
+            explain: "讀第一句先圈出『誰（Taiwan）』、『做了什麼（won 43 awards）』、『什麼比賽（47th WorldSkills Competition）』跟『時間地點（France, September 2024）』。統測閱讀第一題常考主旨，答案九成就在第一句！",
+            voice: "解題技巧一，抓主旨與時間地點。讀第一句先圈出台灣贏得四十三個獎項，以及比賽名稱與時間地點。統測閱讀測驗第一題通常考文章主旨，答案大多就在這一句喔！"
+          },
+          {
+            label: "② 數據細節題（看到數字先畫線）",
+            highlight: "About 1,400 students competed in over 60 skill categories",
+            explain: "統測最愛考數字陷阱！這句出現兩個數字：1,400 名學生（students）與超過 60 個技能類別（over 60 skill categories）。作答時要看清楚題目問的是『人數』還是『項目數』，以及有沒有偷換成 less than（少於）。",
+            voice: "解題技巧二，數據細節題。看到數字先畫線，這句有一千四百名學生和超過六十個技能類別。作答時要特別留意題目有沒有把 over 偷換成 less than 喔！"
+          },
+          {
+            label: "③ 列舉訊號詞（such as 後面是舉例）",
+            highlight: "such as robotics, carpentry, and refrigeration and air conditioning.",
+            explain: "看到 such as（例如），代表前面抽象的『skill categories（技能類別）』要開始舉具體例子了。如果看不懂後面的單字（像 refrigeration 冷凍）也別慌，知道它們都屬於『比賽項目』就能順利解題！",
+            voice: "解題技巧三，列舉訊號詞。看到 such as 就是準備要舉例了，後面的機器人、木工、冷凍空調都是比賽項目，就算有不認識的單字也不用緊張喔！"
+          }
+        ]
+      },
+      {
+        title: "115 統測精選：台灣電子產業與 AI 伺服器",
+        en: "Taiwan’s electronics industry owes its success to several factors. First, there is a ready pool of professionals to meet industry needs. Secondly, official policies provide the necessary industrial support. Thirdly, a wide network of local suppliers adds to better efficiency and innovation. Last but not least, manufacturers pay special attention to producing high-quality products, rather than competing on price. Currently, the great demand for AI products offers new business opportunities. Manufacturers who ride the wave of change are making more money from AI servers than from iPhones. In fact, Taiwan made over 80 percent of the world’s AI servers in 2025.",
+        zh: "台灣電子產業的成功歸功於數個因素：首先，有充足的專業人才庫；其次，政府政策提供必要支持；第三，廣泛的在地供應商網絡提升效率與創新；最後，製造商特別注重高品質而非削價競爭。目前 AI 產品的龐大需求帶來新商機，搭上這波變革浪潮（ride the wave of change）的廠商從 AI 伺服器賺得比 iPhone 還多，台灣在 2025 年更製造了全球超過 80% 的 AI 伺服器。",
+        questions: [
+          {
+            num: 40,
+            q: "According to the passage, which is NOT an important reason for the strength of Taiwan’s electronics industry?",
+            options: ["(A) Labor pool", "(B) Government support", "(C) Business network", "(D) Product price"],
+            ans: 3,
+            exp: "原文強調 producing high-quality products, rather than competing on price（注重高品質，而非價格競爭），因此 Product price 不是成功原因。"
+          },
+          {
+            num: 41,
+            q: "Which is closest in meaning to “ride the wave of change”?",
+            options: ["(A) let go of these new opportunities", "(B) have trouble with making the change", "(C) end up with missing new opportunities", "(D) take advantage of the new change"],
+            ans: 3,
+            exp: "ride the wave of change 比喻「順應變革浪潮、掌握新機會（take advantage of the new change）」。"
+          },
+          {
+            num: 42,
+            q: "According to the passage, which of the following is true?",
+            options: ["(A) Taiwan made less than 50% of the world’s AI servers in 2025.", "(B) AI servers are making more money than iPhones for manufacturers.", "(C) Manufacturers only care about lowering prices.", "(D) Official policies provide no support."],
+            ans: 1,
+            exp: "原文寫出 Manufacturers ... are making more money from AI servers than from iPhones。"
+          }
+        ],
+        skills: [
+          {
+            label: "① 列點轉折與反向排除法（NOT 題型必考）",
+            highlight: "high-quality products, rather than competing on price.",
+            explain: "看到 First, Secondly, Thirdly, Last but not least 這類列點詞，代表後面是『成功四大原因』。第 40 題問哪一項『不是（NOT）』重要原因？文章特別寫出『rather than competing on price（而非在價格上競爭）』，所以 Product price 就是答案！",
+            voice: "解題技巧一，反向排除法。統測看到 rather than 要特別注意，代表而非。文章強調製造商注重高品質，而非在價格上競爭，所以產品價格就不是成功的關鍵原因喔！"
+          },
+          {
+            label: "② 慣用語猜義（ride the wave of change）",
+            highlight: "Manufacturers who ride the wave of change are making more money from AI servers than from iPhones.",
+            explain: "『ride the wave』字面是衝浪，比喻『乘著浪潮、抓住新變化（take advantage of the new change）』。後面緊接著說他們從 AI 伺服器賺得比 iPhone 多，就能確定這是正向『順勢掌握商機』的意思！",
+            voice: "解題技巧二，慣用語猜義。ride the wave 字面是衝浪，搭配後句說從 AI 伺服器賺得比 iPhone 多，就能判斷意思是抓住新變化、順勢掌握商機喔！"
+          },
+          {
+            label: "③ 數據與比較級細節（over 80 percent）",
+            highlight: "Taiwan made over 80 percent of the world’s AI servers in 2025.",
+            explain: "看到『over 80 percent（超過 80%）』與『making more money from AI servers than from iPhones』，第 42 題問哪個敘述正確，只要對照原文的比較關係就能秒選『AI 伺服器賣得比智慧型手機好』。",
+            voice: "解題技巧三，數據與比較級細節。看到超過百分之八十以及 more money than，對照選項就能很快選出 AI 伺服器銷售表現優於智慧型手機喔！"
+          }
+        ]
+      },
+      {
+        title: "113 統測精選：黃仁勳與 NVIDIA 的成功心法",
+        en: "Jensen Huang is the chief executive of NVIDIA, a leading company that makes chips used in artificial intelligence (AI). In 2023, Huang was listed among the 100 most influential people in AI. In a speech to university graduates in Taiwan, Huang shared that his company nearly closed down in 1996 due to rapid changes in the industry. They soon realized that they had made a mistake, and Huang humbly asked a major customer for help. With the customer’s support, the company moved on to invent the chip that led to their future success. Huang’s advice is to always honestly face your mistakes and seek help.",
+        zh: "黃仁勳是 AI 晶片領導廠商 NVIDIA（輝達）的執行長。2023 年他名列 AI 領域百大最具影響力人物之一。他在台灣的畢業演說中分享，1996 年公司因產業劇變差點倒閉。他們很快意識到自己犯了錯，黃仁勳謙虛地向大客戶尋求協助。在客戶的支持下，公司繼續發明出促成未來成功的晶片。他的建議是：永遠誠實面對錯誤並尋求協助。",
+        questions: [
+          {
+            num: 36,
+            q: "What is the main idea of this passage?",
+            options: ["(A) How to come up with a speech", "(B) How to succeed in chip making", "(C) How to seize opportunities in AI", "(D) How to deal with difficult situations"],
+            ans: 3,
+            exp: "文章主軸分享公司面臨倒閉危機時如何面對錯誤並尋求協助，即「如何處理困境」。"
+          },
+          {
+            num: 38,
+            q: "Why did Huang’s company nearly close down in 1996?",
+            options: ["(A) Lack of AI engineers", "(B) Rapid changes in the industry", "(C) High taxes in Taiwan", "(D) Too many customers"],
+            ans: 1,
+            exp: "原文為 nearly closed down in 1996 due to rapid changes in the industry。"
+          }
+        ],
+        skills: [
+          {
+            label: "① 抓故事轉折點（nearly closed down）",
+            highlight: "his company nearly closed down in 1996 due to rapid changes in the industry.",
+            explain: "人物傳記類文章最愛考『遇到什麼困難 → 怎麼解決』。看到 nearly closed down（差點倒閉）就是關鍵轉折，搭配 due to（由於）說明原因。",
+            voice: "解題技巧一，抓故事轉折點。人物文章常考遇到什麼困難，這裡的 nearly closed down 就是差點倒閉的意思，搭配 due to 說明原因。"
+          },
+          {
+            label: "② 抓核心建議與主旨句（advice）",
+            highlight: "Huang’s advice is to always honestly face your mistakes and seek help.",
+            explain: "演說與勵志類文章的最後一句通常是作者的『核心主旨』。這句直接點出主旨：誠實面對錯誤並尋求協助（How to deal with difficult situations）。",
+            voice: "解題技巧二，抓核心建議。最後一句直接寫出黃仁勳的建議是誠實面對錯誤並尋求協助，這通常就是整篇文章的主旨題答案！"
+          },
+          {
+            label: "③ 事件排序題（圈出時間與先後順序）",
+            highlight: "With the customer’s support, the company moved on to invent the chip that led to their future success.",
+            explain: "遇到事件排序題（第 38 題），先標出順序：① 1996 年差點倒閉 → ② 承認錯誤向客戶求助 → ③ 發明新晶片 → ④ 2023 年成為百大影響力人物。",
+            voice: "解題技巧三，事件排序題。照著故事時間線排列：先是公司差點倒閉，接著向客戶求助，再發明新晶片，最後在二零二三年入選百大影響力人物。"
+          }
+        ]
+      },
+      {
+        title: "114 統測精選：AI 時代的超級電腦",
+        en: "With the rise of AI, supercomputers have become more important than ever. During the pandemic, a supercomputer helped scientists isolate and identify the spike protein in COVID-19 virus. It analyzed and compared samples from different countries to better understand the spike protein. In Taiwan, the Taiwan Computing Cloud supercomputer helps pig farmers select healthy young pigs and predict the growth of these pigs. Another supercomputer system, the Central Weather Bureau’s supercomputer, improves the accuracy of weather forecasting and strengthens Taiwan’s earthquake early warning system.",
+        zh: "隨著 AI 興起，超級電腦變得比以往更重要。疫情期間，超級電腦幫助科學家分離並辨識新冠病毒的棘蛋白。「它」分析並比較來自不同國家的樣本以更了解棘蛋白。在台灣，臺灣 AI 雲超級電腦協助豬農挑選健康小豬並預測生長；中央氣象署的超級電腦則提升天氣預報準確度並強化地震預警系統。",
+        questions: [
+          {
+            num: 36,
+            q: "What is the main idea of this passage?",
+            options: ["(A) The theories of supercomputing", "(B) The pros and cons of supercomputers", "(C) The use and impact of supercomputers", "(D) The history of COVID-19"],
+            ans: 2,
+            exp: "文章列舉超級電腦在全球疫情與台灣農業、氣象等應用，主旨為「超級電腦的應用與影響」。"
+          },
+          {
+            num: 37,
+            q: "What does “It” refer to in the third sentence?",
+            options: ["(A) The rise of AI", "(B) The pandemic", "(C) A supercomputer", "(D) The spike protein"],
+            ans: 2,
+            exp: "往前一句找單數主詞，就是 a supercomputer（超級電腦）。"
+          }
+        ],
+        skills: [
+          {
+            label: "① 代名詞指涉題（It 指什麼？）",
+            highlight: "a supercomputer helped scientists isolate and identify the spike protein in COVID-19 virus. It analyzed and compared samples",
+            explain: "第 37 題問 It 指的是什麼？往前一句找『單數主詞』，就是 a supercomputer（一台超級電腦），因為只有超級電腦能分析並比較多國樣本。",
+            voice: "解題技巧一，代名詞指涉題。問 It 指什麼時，往前一句找單數主詞，就能確定指的是前面提到的 a supercomputer，超級電腦。"
+          },
+          {
+            label: "② 舉例辨識（In Taiwan 在地應用）",
+            highlight: "the Taiwan Computing Cloud supercomputer helps pig farmers select healthy young pigs",
+            explain: "這段列出台灣超級電腦的具體應用：幫助豬農挑小豬（提升畜牧品質）、提升氣象預報準確度、強化地震預警系統。",
+            voice: "解題技巧二，舉例辨識。這段提到臺灣 AI 雲協助豬農挑選健康小豬，對應到選項就是提升台灣的畜牧品質。"
+          },
+          {
+            label: "③ 段落主旨總結（use and impact）",
+            highlight: "supercomputers have become more important than ever.",
+            explain: "文章先講超級電腦的重要性，再舉全球疫情與台灣農業、氣象等例子，因此整篇主旨是『超級電腦的應用與影響（The use and impact of supercomputers）』。",
+            voice: "解題技巧三，主旨總結。整篇文章介紹超級電腦在疫情、農業與氣象的應用，所以主旨是超級電腦的用途與影響。"
+          }
+        ]
+      }
+    ];
+
+    let readingPage = 1;
+    const READING_PER_PAGE = 3;
+
+    function changeReadingPage(delta) {
+      readingPage += delta;
+      renderReading();
+      document.getElementById("reading").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function speakReadingSet(idx) {
+      const set = readingSets[idx];
+      if (set) speak(set.en);
+    }
+
+    function toggleReadingZh(idx) {
+      const el = document.getElementById(`reading-zh-${idx}`);
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function activateReadingSetSkill(idx, ki) {
+      const set = readingSets[idx];
+      const sk = set.skills[ki];
+      if (!sk) return;
+      document.querySelectorAll(`#reading-skills-${idx} .skill-btn`).forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById(`reading-skill-btn-${idx}-${ki}`);
+      if (btn) btn.classList.add("active");
+      const p = document.getElementById(`reading-en-${idx}`);
+      p.innerHTML = set.en.replace(sk.highlight, `<span class="reading-highlight">${sk.highlight}</span>`);
+      const box = document.getElementById(`reading-skill-box-${idx}-${ki}`);
+      if (box) box.classList.add("show");
+      speakZh(sk.voice);
+    }
+
+    function clearReadingSetHighlight(idx) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const set = readingSets[idx];
+      document.getElementById(`reading-en-${idx}`).textContent = set.en;
+      document.querySelectorAll(`#reading-skills-${idx} .skill-btn`).forEach(b => b.classList.remove("active"));
+    }
+
+    function answerReadingQuestion(btn, si, qi, oi) {
+      const q = readingSets[si].questions[qi];
+      const exp = document.getElementById(`reading-exp-${si}-${qi}`);
+      if (oi === q.ans) {
+        btn.classList.add("correct");
+        exp.textContent = "🎉 答對了！" + q.exp;
+      } else {
+        btn.classList.add("wrong");
+        exp.textContent = "💡 解析：" + q.exp + "（已加入「錯題總覽」）";
+        const set = readingSets[si];
+        recordMistake({
+          id: `reading_${si}_${qi}`,
+          unit: "reading",
+          unitLabel: "📖 閱讀",
+          title: set.title + ` Q${q.num}`,
+          question: q.q,
+          options: q.options,
+          ans: q.ans,
+          exp: q.exp,
+          type: "choice"
+        });
+      }
+      exp.style.display = "block";
+    }
+
+    function renderReading() {
+      const totalPages = Math.max(1, Math.ceil(readingSets.length / READING_PER_PAGE));
+      if (readingPage > totalPages) readingPage = totalPages;
+      if (readingPage < 1) readingPage = 1;
+      renderGenericPagination("reading-pagination-top", "reading-pagination-bottom", readingPage, readingSets.length, READING_PER_PAGE, "changeReadingPage", "篇");
+      const start = (readingPage - 1) * READING_PER_PAGE;
+      const pageItems = readingSets.slice(start, start + READING_PER_PAGE);
+      const wrap = document.getElementById("reading-list");
+      wrap.innerHTML = pageItems.map((set, localIdx) => {
+        const idx = start + localIdx;
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="color:#0284c7; font-size:1.05rem;">${set.title}</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-3d" onclick="speakReadingSet(${idx})">🔊 朗讀文章</button>
+                <button class="btn-3d" style="background:#f1f5f9; border-color:#cbd5e1; color:#475569;" onclick="clearReadingSetHighlight(${idx})">清除螢光筆</button>
+              </div>
+            </div>
+            <p id="reading-en-${idx}" style="line-height:1.85; margin-top:12px; color:#334155; font-size:0.96rem;">${set.en}</p>
+            <button class="btn-3d" style="background:#fef3c7; border-color:#d97706; color:#b45309; width:100%;" onclick="toggleReadingZh(${idx})">👀 顯示 / 隱藏中文翻譯</button>
+            <p id="reading-zh-${idx}" style="display:none; background:#f0f9ff; padding:12px; border-radius:12px; margin-top:10px; font-size:0.9rem; line-height:1.6;">${set.zh}</p>
+            <div style="margin-top:16px; padding-top:12px; border-top:2px dashed #bae6fd;">
+              <div style="font-weight:900; color:#0284c7; font-size:0.98rem; margin-bottom:8px;">📝 閱讀測驗題目</div>
+              ${(set.questions || []).map((q, qi) => `
+                <div style="margin-bottom:12px; background:#f8fafc; padding:12px; border-radius:14px; border:1.5px solid #e0f2fe;">
+                  <div style="font-weight:800; color:#334155; font-size:0.92rem; margin-bottom:6px;">Q${q.num}. ${q.q}</div>
+                  ${q.options.map((opt, oi) => `<button class="quiz-option" style="margin:5px 0; padding:9px 12px; font-size:0.86rem;" onclick="answerReadingQuestion(this, ${idx}, ${qi}, ${oi})">${opt}</button>`).join("")}
+                  <div id="reading-exp-${idx}-${qi}" style="display:none; margin-top:6px; background:#fef3c7; color:#92400e; padding:8px 10px; border-radius:10px; font-size:0.82rem;"></div>
+                </div>
+              `).join("")}
+            </div>
+            <div style="margin-top:16px; padding-top:12px; border-top:2px dashed #bae6fd;">
+              <div style="font-weight:900; color:#0284c7; font-size:0.98rem;">💡 統測閱讀解題技巧（含文字說明、語音教學＋螢光筆標示）</div>
+              <div id="reading-skills-${idx}" class="skill-list">
+                ${set.skills.map((sk, ki) => `
+                  <div style="margin-bottom:4px;">
+                    <button class="skill-btn" id="reading-skill-btn-${idx}-${ki}" onclick="activateReadingSetSkill(${idx}, ${ki})">
+                      <span>${sk.label}</span>
+                      <span style="font-size:0.78rem; color:#0284c7;">🔊 語音＋標示段落</span>
+                    </button>
+                    <div id="reading-skill-box-${idx}-${ki}" class="skill-explain-box show" style="margin-top:6px;">
+                      ${sk.explain}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ============================
+    // 3. 句子重組單元（每頁 1 題）
+    // ============================
+    const reorderSets = [
+      {
+        title: "113 統測非選重組挑戰",
+        parts: ["work on", "to see that", "It is good", "solving pollution problems", "more people"],
+        answer: "It is good to see that more people work on solving pollution problems.",
+        hint: "It is good 開頭，搭配 to see that + 子句"
+      },
+      {
+        title: "115 統測非選重組挑戰",
+        parts: ["fake health information online", "The police officer", "was made by AI", "the expert who gave", "reported that"],
+        answer: "The police officer reported that the expert who gave fake health information online was made by AI.",
+        hint: "The police officer reported that 開頭，關係代名詞 who 修飾 the expert"
+      },
+      {
+        title: "112 統測非選重組挑戰",
+        parts: ["how to deal with", "was formed to", "the high inflation rate", "The research team", "find out"],
+        answer: "The research team was formed to find out how to deal with the high inflation rate.",
+        hint: "The research team was formed to 開頭，表示「研究團隊被成立來……」"
+      },
+      {
+        title: "111 統測非選重組挑戰",
+        parts: ["are conducting research", "fatal diseases", "to stop", "Many scientists", "the spread of"],
+        answer: "Many scientists are conducting research to stop the spread of fatal diseases.",
+        hint: "Many scientists 開頭，後面接現在進行式 are conducting research"
+      },
+      {
+        title: "114 統測非選重組挑戰",
+        parts: ["are a bad gift choice", "the cutting of", "Knives or scissors", "as they symbolize", "a solid friendship"],
+        answer: "Knives or scissors are a bad gift choice as they symbolize the cutting of a solid friendship.",
+        hint: "Knives or scissors 開頭，as 表示「因為」連接原因子句"
+      }
+    ];
+    let reorderPage = 1;
+    const REORDER_PER_PAGE = 1;
+    const chosenMap = {};
+
+    function changeReorderPage(delta) {
+      reorderPage += delta;
+      renderReorder();
+      document.getElementById("reorder").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     function renderReorder() {
+      const totalPages = Math.max(1, Math.ceil(reorderSets.length / REORDER_PER_PAGE));
+      if (reorderPage > totalPages) reorderPage = totalPages;
+      if (reorderPage < 1) reorderPage = 1;
+      renderGenericPagination("reorder-pagination-top", "reorder-pagination-bottom", reorderPage, reorderSets.length, REORDER_PER_PAGE, "changeReorderPage", "題");
+      const idx = reorderPage - 1;
+      const item = reorderSets[idx];
+      if (!chosenMap[idx]) chosenMap[idx] = [];
+      const chosen = chosenMap[idx];
       const container = document.getElementById("reorder-list");
       container.innerHTML = `
         <div class="card">
-          <strong style="color:#0284c7;">113 統測非選重組挑戰</strong>
+          <strong style="color:#0284c7;">${item.title}</strong>
           <div style="font-size:0.84rem; color:#64748b; margin-top:4px;">點擊下方積木排成正確句子：</div>
-          <div class="block-area" id="chosen-area">${chosenParts.map((p,i) => `<span class="word-chip" style="background:#e0f2fe;" onclick="removePart(${i})">${p}</span>`).join("")}</div>
+          <div class="block-area">${chosen.map((p, i) => `<span class="word-chip" style="background:#e0f2fe;" onclick="removePart(${idx}, ${i})">${p}</span>`).join("")}</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            ${reorderParts.filter(p => !chosenParts.includes(p)).map(p => `<span class="word-chip" onclick="addPart('${p}')">${p}</span>`).join("")}
+            ${item.parts.filter(p => !chosen.includes(p)).map(p => `<span class="word-chip" onclick="addPart(${idx}, '${p.replace(/'/g, "\\'")}')">${p}</span>`).join("")}
           </div>
-          <button class="btn-3d" style="width:100%;" onclick="checkReorder()">檢查答案 & 朗讀</button>
+          <button class="btn-3d" style="width:100%;" onclick="checkReorder(${idx})">檢查答案 & 朗讀</button>
         </div>
       `;
     }
-    function addPart(p) { chosenParts.push(p); renderReorder(); }
-    function removePart(i) { chosenParts.splice(i, 1); renderReorder(); }
-    function checkReorder() {
-      const userStr = chosenParts.join(" ") + ".";
-      if (userStr === answerOrder) {
+    function addPart(idx, p) { chosenMap[idx].push(p); renderReorder(); }
+    function removePart(idx, i) { chosenMap[idx].splice(i, 1); renderReorder(); }
+    function checkReorder(idx) {
+      const item = reorderSets[idx];
+      const userStr = (chosenMap[idx] || []).join(" ") + ".";
+      if (userStr === item.answer) {
         alert("太棒了！完全正確 🎉");
-        speak(answerOrder);
+        speak(item.answer);
       } else {
-        alert("還差一點點，再試試看喔！提示：It is good 開頭");
+        recordMistake({
+          id: `reorder_${idx}`,
+          unit: "reorder",
+          unitLabel: "🧩 重組",
+          title: item.title,
+          question: "請排列：" + item.parts.join(" / "),
+          exp: item.answer,
+          type: "reorder",
+          reorderIdx: idx
+        });
+        alert("還差一點點，再試試看喔！（已加入「❌ 錯題總覽」）\n提示：" + item.hint);
       }
     }
 
+    // ============================
+    // 4. 闖關測驗單元（每頁 3 題）
+    // ============================
     const quizQuestions = [
       { q: "114 統測：All tickets for the concert were ______ out in five minutes.", options: ["sell", "sold", "selling", "sells"], ans: 1, exp: "be sold out（售完）為被動語態，sell 的過去分詞是 sold。" },
       { q: "113 統測：May has to ______ her fear of flying if she wants to travel by airplane.", options: ["abandon", "conquer", "pursue", "burst"], ans: 1, exp: "conquer her fear of flying = 克服搭機恐懼。" },
-      { q: "112 統測：If you keep blowing air into the balloon, it will ______ with a loud bang.", options: ["approach", "pursue", "burst", "sell"], ans: 2, exp: "burst 是 AAA 三態不變動詞，意為「爆裂」。" }
+      { q: "112 統測：If you keep blowing air into the balloon, it will ______ with a loud bang.", options: ["approach", "pursue", "burst", "sell"], ans: 2, exp: "burst 是 AAA 三態不變動詞，意為「爆裂」。" },
+      { q: "111 統測：We had better leave early to ______ the heavy traffic to get home on time.", options: ["avoid", "drop", "invite", "mind"], ans: 0, exp: "avoid the heavy traffic = 避免交通壅塞。" },
+      { q: "112 統測：Since my teeth are very ______ to sweets, I don’t eat candies and cookies.", options: ["attractive", "effective", "positive", "sensitive"], ans: 3, exp: "be sensitive to = 對……敏感。" },
+      { q: "113 統測：It is ______ for drivers not to stop at the crosswalk and allow walkers to cross first.", options: ["illegal", "national", "political", "unusual"], ans: 0, exp: "against the law（違法）同義字為 illegal。" },
+      { q: "114 統測：The room was so ______ that I couldn’t even find space for these new chairs.", options: ["available", "crowded", "empty", "positive"], ans: 1, exp: "couldn’t find space（找不到空間）代表房間很擁擠 crowded。" },
+      { q: "115 統測：Weather forecasts for one or two days ahead are quite ______, providing correct weather information.", options: ["accurate", "doubtful", "false", "inferior"], ans: 0, exp: "providing correct information（提供正確資訊）代表相當準確 accurate。" },
+      { q: "115 統測：In order to ______ more customers, the bakery café offers a 20% discount.", options: ["attract", "blame", "excuse", "prevent"], ans: 0, exp: "提供折扣是為了「吸引（attract）」更多顧客。" }
     ];
+    let quizPage = 1;
+    const QUIZ_PER_PAGE = 3;
+
+    function changeQuizPage(delta) {
+      quizPage += delta;
+      renderQuiz();
+    renderMistakes();
+      document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     function renderQuiz() {
+      const totalPages = Math.max(1, Math.ceil(quizQuestions.length / QUIZ_PER_PAGE));
+      if (quizPage > totalPages) quizPage = totalPages;
+      if (quizPage < 1) quizPage = 1;
+      renderGenericPagination("quiz-pagination-top", "quiz-pagination-bottom", quizPage, quizQuestions.length, QUIZ_PER_PAGE, "changeQuizPage", "題");
+      const start = (quizPage - 1) * QUIZ_PER_PAGE;
+      const pageItems = quizQuestions.slice(start, start + QUIZ_PER_PAGE);
       const c = document.getElementById("quiz-container");
-      c.innerHTML = quizQuestions.map((item, qi) => `
-        <div class="card">
-          <strong style="color:#0284c7;">第 ${qi + 1} 題</strong>
-          <p style="font-size:1.02rem; font-weight:700; color:#334155;">${item.q}</p>
-          ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerQuiz(this, ${qi}, ${oi})">${opt}</button>`).join("")}
-          <div id="quiz-exp-${qi}" style="display:none; margin-top:8px; background:#f0f9ff; padding:10px; border-radius:10px; font-size:0.86rem;"></div>
-        </div>
-      `).join("");
+      c.innerHTML = pageItems.map((item, localIdx) => {
+        const qi = start + localIdx;
+        return `
+          <div class="card">
+            <strong style="color:#0284c7;">第 ${qi + 1} 題</strong>
+            <p style="font-size:1.02rem; font-weight:700; color:#334155;">${item.q}</p>
+            ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerQuiz(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+            <div id="quiz-exp-${qi}" style="display:none; margin-top:8px; background:#f0f9ff; padding:10px; border-radius:10px; font-size:0.86rem;"></div>
+          </div>
+        `;
+      }).join("");
     }
 
     function answerQuiz(btn, qi, oi) {
@@ -692,7 +1860,18 @@
         exp.textContent = "🎉 答對了！" + q.exp;
       } else {
         btn.classList.add("wrong");
-        exp.textContent = "💡 再看一下：" + q.exp;
+        exp.textContent = "💡 再看一下：" + q.exp + "（已加入「錯題總覽」）";
+        recordMistake({
+          id: `quiz_${qi}`,
+          unit: "quiz",
+          unitLabel: "🎮 闖關",
+          title: `闖關第 ${qi + 1} 題`,
+          question: q.q,
+          options: q.options,
+          ans: q.ans,
+          exp: q.exp,
+          type: "choice"
+        });
       }
       exp.style.display = "block";
     }
@@ -707,9 +1886,631 @@
     const diff = Math.max(0, Math.ceil((new Date("2027-04-25T00:00:00+08:00") - new Date()) / 86400000));
     document.getElementById("countdown").textContent = `倒數 ${diff} 天`;
 
+    // ============================
+    // 5. 克漏字單元（每頁 3 題 + 解題技巧放在每題下方）
+    // ============================
+    const clozeSets = [
+      {
+        title: "112 統測克漏字：台灣東海岸賞鯨",
+        passage: "Taiwan’s east coast offers marvelous views of ocean wildlife. It’s rather easy to spot whales, __(21)__ whales swim past Taiwan’s east coast every year between April and October. Today, whale watching __(22)__ a popular activity. Whale watching tours have been around since 1997. To get a closer look at the whales, boats should __(23)__ the animals from behind.",
+        questions: [
+          {
+            num: 21,
+            options: ["(A) for", "(B) nor", "(C) so", "(D) yet"],
+            ans: 0,
+            exp: "for 作對等連接詞表「因為」，解釋前句容易看見鯨魚的原因。",
+            skill: {
+              label: "💡 解題技巧：連接詞因果判斷",
+              highlight: "It’s rather easy to spot whales, __(21)__ whales swim past Taiwan’s east coast every year between April and October.",
+              explain: "前句說「很容易看到鯨魚」，後句說「鯨魚每年 4–10 月都會游過東海岸」。後句是在解釋原因，因此選表「因為」的對等連接詞 for。",
+              voice: "解題技巧，連接詞因果判斷。前句說很容易看到鯨魚，後句解釋原因，所以第二十一題要選代表因為的 for。"
+            }
+          },
+          {
+            num: 22,
+            options: ["(A) became", "(B) become", "(C) has become", "(D) will become"],
+            ans: 2,
+            exp: "搭配時間軸延續至今，用現在完成式 has become。",
+            skill: {
+              label: "💡 解題技巧：時態時間暗號",
+              highlight: "Today, whale watching __(22)__ a popular activity. Whale watching tours have been around since 1997.",
+              explain: "後面出現 since 1997（自從 1997 年以來），代表動作從過去一直延續到現在，所以賞鯨「已經成為」熱門活動要用現在完成式 has become。",
+              voice: "解題技巧，時態時間暗號。看到後面的 since 1997，代表從過去延續到現在，所以第二十二題要用現在完成式 has become。"
+            }
+          },
+          {
+            num: 23,
+            options: ["(A) accept", "(B) admit", "(C) affect", "(D) approach"],
+            ans: 3,
+            exp: "approach = 接近（及物動詞直接加受詞 the animals）。",
+            skill: {
+              label: "💡 解題技巧：及物動詞字義與搭配",
+              highlight: "boats should __(23)__ the animals from behind.",
+              explain: "句意是「船隻應該從後方接近鯨魚」，而且空格後面直接接受詞 the animals、沒有介系詞，選及物動詞 approach（接近）最精準。",
+              voice: "解題技巧，及物動詞搭配。要從後方接近鯨魚，空格後面直接接 the animals，所以選 approach。"
+            }
+          }
+        ]
+      },
+      {
+        title: "113 統測克漏字：蘭嶼飛魚季",
+        passage: "Living on Orchid Island, the Yami (Tao) people keep their traditions going. Flying fish __(21)__ as a gift from heaven. __(22)__ the years, hundreds and thousands of tourists have visited Orchid Island. One thing tourists should not do is touching the fishing boats. __(24)__ thing tourists should not do is entering the backyard of houses.",
+        questions: [
+          {
+            num: 21,
+            options: ["(A) regard", "(B) regarded", "(C) are regarded", "(D) are regarding"],
+            ans: 2,
+            exp: "飛魚「被視為」上天的禮物，用被動語態 are regarded as。",
+            skill: {
+              label: "💡 解題技巧：被動語態線索",
+              highlight: "Flying fish __(21)__ as a gift from heaven.",
+              explain: "主詞是「飛魚（Flying fish）」，不會自己主動「視為」，而是「被族人視為上天的禮物」。加上空格後有 as，固定搭配 be regarded as。",
+              voice: "解題技巧，被動語態線索。飛魚是被視為上天的禮物，加上空格後面有 as，所以第二十一題要選被動 are regarded。"
+            }
+          },
+          {
+            num: 22,
+            options: ["(A) About", "(B) Below", "(C) Over", "(D) Without"],
+            ans: 2,
+            exp: "Over the years = 多年來，常搭配現在完成式。",
+            skill: {
+              label: "💡 解題技巧：完成式介系詞片語",
+              highlight: "__(22)__ the years, hundreds and thousands of tourists have visited Orchid Island.",
+              explain: "後面動詞是現在完成式 have visited，搭配時間複數名詞 the years 時，固定使用 Over the years（這些年來／多年來）。",
+              voice: "解題技巧，完成式介系詞。後面有現在完成式 have visited，搭配 the years 要選 Over the years，意思是這些年來。"
+            }
+          },
+          {
+            num: 24,
+            options: ["(A) Another", "(B) Other", "(C) Any other", "(D) No other"],
+            ans: 0,
+            exp: "前句用 One thing，後句對應單數名詞 thing 要用 Another（另一個）。",
+            skill: {
+              label: "💡 解題技巧：對應詞組配對",
+              highlight: "One thing tourists should not do is touching the fishing boats. __(24)__ thing tourists should not do is entering the backyard of houses.",
+              explain: "前一句用 One thing...，下一句對應的單數名詞也是 thing，代表「另一件不該做的事」，選 Another。",
+              voice: "解題技巧，對應詞組配對。前句說 One thing，後句接單數的 thing，所以選 Another，代表另一件事。"
+            }
+          }
+        ]
+      },
+      {
+        title: "114 統測克漏字：技藝奧運台灣之光",
+        passage: "Taiwan won 43 awards at the 47th WorldSkills Competition. About 1,400 students competed in over 60 skill categories __(21)__ robotics, carpentry, and air conditioning. Encouraged __(22)__ his father, Tsai tried woodworking in kindergarten. Chen joined a training program and __(23)__ the six-month course when most people dropped out.",
+        questions: [
+          {
+            num: 21,
+            options: ["(A) compared with", "(B) except for", "(C) such as", "(D) rather than"],
+            ans: 2,
+            exp: "such as 用於「列舉」後方機器人、木工等類別。",
+            skill: {
+              label: "💡 解題技巧：列舉訊號詞",
+              highlight: "over 60 skill categories __(21)__ robotics, carpentry, and air conditioning.",
+              explain: "前面是抽象名詞「超過 60 個技能類別」，後面列舉機器人、木工、空調等具體項目，直接選表「例如」的 such as。",
+              voice: "解題技巧，列舉訊號詞。前面說技能類別，後面列出機器人、木工、空調等例子，所以選 such as。"
+            }
+          },
+          {
+            num: 22,
+            options: ["(A) at", "(B) by", "(C) from", "(D) with"],
+            ans: 1,
+            exp: "被動分詞構句 Encouraged by（被父親鼓勵）用介系詞 by。",
+            skill: {
+              label: "💡 解題技巧：被動分詞構句介系詞",
+              highlight: "Encouraged __(22)__ his father, Tsai tried woodworking in kindergarten.",
+              explain: "句首是過去分詞 Encouraged，表達「被他的父親鼓勵」，動作執行者前面固定用介系詞 by。",
+              voice: "解題技巧，被動介系詞。Encouraged 是被鼓勵的意思，後面動作執行者 his father 前面要接 by。"
+            }
+          },
+          {
+            num: 23,
+            options: ["(A) complete", "(B) completed", "(C) completing", "(D) will complete"],
+            ans: 1,
+            exp: "and 連接兩個過去式動詞（joined ... and completed）。",
+            skill: {
+              label: "💡 解題技巧：對等連接詞時態一致",
+              highlight: "Chen joined a training program and __(23)__ the six-month course",
+              explain: "對等連接詞 and 前後詞性與時態要對稱！前面是過去式 joined，所以空格也要選過去式 completed。",
+              voice: "解題技巧，對等連接詞時態一致。and 前面是過去式 joined，後面也要對稱選過去式 completed。"
+            }
+          }
+        ]
+      },
+      {
+        title: "115 統測克漏字：淡江大橋與航海女力",
+        passage: "In Taiwan, women represent only 4% of seafarers. __(21)__ the 260 women seafarers, many have proved it can be a rewarding career. Expressing a sense of art and beauty, the Tamkang Bridge’s 200-meter tower rises into the sky, as if a dancer __(27)__ both hands in prayer.",
+        questions: [
+          {
+            num: 21,
+            options: ["(A) Among", "(B) During", "(C) Near", "(D) Opposite"],
+            ans: 0,
+            exp: "Among + 複數群體，表示「在 260 名女性航海人員之中」。",
+            skill: {
+              label: "💡 解題技巧：群體範圍介系詞",
+              highlight: "__(21)__ the 260 women seafarers, many have proved it can be a rewarding career.",
+              explain: "後面是複數群體「260 名女性航海人員」，表達「在……之中」，必須使用 Among（三者以上之中）。",
+              voice: "解題技巧，群體範圍介系詞。在兩百六十名女性航海人員之中，表示三者以上之中，要選 Among。"
+            }
+          },
+          {
+            num: 27,
+            options: ["(A) was lifting", "(B) were lifting", "(C) is lifting", "(D) lifts"],
+            ans: 1,
+            exp: "as if 假設語氣與現在事實相反，be 動詞一律用 were。",
+            skill: {
+              label: "💡 解題技巧：假設語氣 as if 陷阱",
+              highlight: "as if a dancer __(27)__ both hands in prayer.",
+              explain: "橋塔並不是真正的舞者，as if（彷彿）引導與現在事實相反的比喻，be 動詞不論單複數一律用 were，所以選 were lifting！",
+              voice: "解題技巧，假設語氣陷阱。as if 表達彷彿，與現在事實相反時，be 動詞不論單複數一律用 were，所以要選 were lifting。"
+            }
+          }
+        ]
+      },
+      {
+        title: "111 統測克漏字：兒童何時該學電腦",
+        passage: "When should a child start to learn to use a computer? The answer depends on __(21)__ you ask. Some educators believe computer skills are essential for every child. __(22)__, children should start before elementary school. However, computers could have a negative effect __(23)__ the mental development of children. Children do not use their imagination enough __(24)__ the screen shows everything. Perhaps the best way __(25)__ to use them only for a short period of time.",
+        questions: [
+          {
+            num: 21,
+            options: ["(A) which", "(B) whom", "(C) whose", "(D) how"],
+            ans: 1,
+            exp: "depends on + 受格疑問代名詞 whom（你問誰）。",
+            skill: {
+              label: "💡 解題技巧：介系詞後的受格代名詞",
+              highlight: "The answer depends on __(21)__ you ask.",
+              explain: "介系詞 on 後面接名詞子句，子句中 ask 缺少受詞「你問誰」，因此選受格 whom。",
+              voice: "解題技巧，介系詞後的受格代名詞。ask 後面缺少詢問的對象，代表你問誰，所以要選 whom。"
+            }
+          },
+          {
+            num: 22,
+            options: ["(A) Instead", "(B) Nonetheless", "(C) Otherwise", "(D) Therefore"],
+            ans: 3,
+            exp: "Therefore 表示「因此」，連接前句原因與後句結論。",
+            skill: {
+              label: "💡 解題技巧：因果轉折副詞",
+              highlight: "computer skills are essential for every child. __(22)__, children should start before elementary school.",
+              explain: "前句說電腦技能很重要，後句得出結論「因此孩子應該在小學前開始學」，選 Therefore。",
+              voice: "解題技巧，因果連接副詞。前句說電腦技能不可或缺，後句是結論，所以選 Therefore，意思是因此。"
+            }
+          },
+          {
+            num: 23,
+            options: ["(A) near", "(B) from", "(C) on", "(D) at"],
+            ans: 2,
+            exp: "have a negative effect on = 對……有負面影響。",
+            skill: {
+              label: "💡 解題技巧：固定介系詞搭配",
+              highlight: "have a negative effect __(23)__ the mental development",
+              explain: "effect / impact / influence 表示「對……的影響」時，後面固定接介系詞 on。",
+              voice: "解題技巧，固定介系詞。看到 effect 要馬上想到 on，have an effect on 就是對某事有影響。"
+            }
+          },
+          {
+            num: 24,
+            options: ["(A) because", "(B) or", "(C) so that", "(D) rather than"],
+            ans: 0,
+            exp: "because 引導原因子句（因為螢幕已經顯示一切）。",
+            skill: {
+              label: "💡 解題技巧：原因連接詞",
+              highlight: "Children do not use their imagination enough __(24)__ the screen shows everything.",
+              explain: "前句說孩子沒有充分使用想像力，後句解釋原因「因為螢幕都顯示好了」，選 because。",
+              voice: "解題技巧，原因連接詞。後句在解釋為什麼孩子缺乏想像力，所以選 because。"
+            }
+          },
+          {
+            num: 25,
+            options: ["(A) are", "(B) is", "(C) have", "(D) has"],
+            ans: 1,
+            exp: "主詞是單數 the best way，be 動詞選 is。",
+            skill: {
+              label: "💡 解題技巧：單複數主詞動詞一致",
+              highlight: "Perhaps the best way __(25)__ to use them only for a short period of time.",
+              explain: "這句的真正主詞是單數名詞 the best way（最好的方法），後面接不定詞 to use，動詞選單數 be 動詞 is。",
+              voice: "解題技巧，主詞動詞一致。主詞是最好的方法，是單數，所以要選單數 be 動詞 is。"
+            }
+          }
+        ]
+      },
+      {
+        title: "114 統測克漏字：電子煙的真相與規範",
+        passage: "E-cigarettes were once advertised as a healthier choice. Their cool designs have made the public believe they are harmless. __(25)__, the truth is e-cigarettes contain nicotine. According to an expert, __(26)__ a teaspoonful of liquid nicotine could kill a person. Despite the risks, the number of high school students who smoke e-cigarettes __(27)__ worldwide in the past five years. __(28)__, Taiwan’s government banned e-cigarettes starting in 2023.",
+        questions: [
+          {
+            num: 25,
+            options: ["(A) However", "(B) Therefore", "(C) At last", "(D) By chance"],
+            ans: 0,
+            exp: "However（然而）表語氣轉折，對比廣告說無害與實際含尼古丁。",
+            skill: {
+              label: "💡 解題技巧：語氣轉折詞",
+              highlight: "believe they are harmless. __(25)__, the truth is e-cigarettes contain nicotine.",
+              explain: "前句說大眾以為「無害（harmless）」，後句說事實上「含有尼古丁」，前後語意相反，選 However。",
+              voice: "解題技巧，語氣轉折。前句說以為無害，後句說事實含有尼古丁，語氣轉折要選 However。"
+            }
+          },
+          {
+            num: 26,
+            options: ["(A) as far as", "(B) as tall as", "(C) as little as", "(D) as many as"],
+            ans: 2,
+            exp: "as little as = 少至……（不可數的 liquid nicotine 用 little）。",
+            skill: {
+              label: "💡 解題技巧：量詞與強調語氣",
+              highlight: "__(26)__ a teaspoonful of liquid nicotine could kill a person.",
+              explain: "一茶匙的量非常少，卻足以致命，強調「少至……就足以」要用 as little as。",
+              voice: "解題技巧，強調數量很少。一茶匙液態尼古丁非常少卻能致命，所以選 as little as。"
+            }
+          },
+          {
+            num: 27,
+            options: ["(A) double", "(B) has doubled", "(C) will double", "(D) have doubled"],
+            ans: 1,
+            exp: "the number of 搭配單數動詞，in the past five years 用現在完成式 has doubled。",
+            skill: {
+              label: "💡 解題技巧：the number of 單數＋完成式",
+              highlight: "the number of high school students who smoke e-cigarettes __(27)__ worldwide in the past five years.",
+              explain: "主詞是單數的 the number（數量），加上時間暗號 in the past five years（過去五年來），必須選單數現在完成式 has doubled。",
+              voice: "解題技巧，the number of 是單數主詞，加上 in the past five years 要用現在完成式，所以選 has doubled。"
+            }
+          },
+          {
+            num: 28,
+            options: ["(A) To stop this rise", "(B) Due to the price", "(C) With regard to fashion", "(D) Instead of taking action"],
+            ans: 0,
+            exp: "To stop this rise（為了阻止這種上升趨勢），連接政府禁止電子煙的原因。",
+            skill: {
+              label: "💡 解題技巧：上下文目的判斷",
+              highlight: "__(28)__, Taiwan’s government banned e-cigarettes starting in 2023.",
+              explain: "前段剛說吸食人數翻倍上升，所以政府禁止電子煙的目的當然是「為了阻止這股上升趨勢（To stop this rise）」。",
+              voice: "解題技巧，上下文目的判斷。前面說吸食人數翻倍，政府禁止的目的是為了阻止上升趨勢，所以選 A。"
+            }
+          }
+        ]
+      }
+    ];
+
+    let clozePage = 1;
+    const CLOZE_PER_PAGE = 3;
+
+    function changeClozePage(delta) {
+      clozePage += delta;
+      renderCloze();
+      document.getElementById("cloze").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderCloze() {
+      const totalPages = Math.max(1, Math.ceil(clozeSets.length / CLOZE_PER_PAGE));
+      if (clozePage > totalPages) clozePage = totalPages;
+      if (clozePage < 1) clozePage = 1;
+      renderGenericPagination("cloze-pagination-top", "cloze-pagination-bottom", clozePage, clozeSets.length, CLOZE_PER_PAGE, "changeClozePage", "篇");
+
+      const start = (clozePage - 1) * CLOZE_PER_PAGE;
+      const pageItems = clozeSets.slice(start, start + CLOZE_PER_PAGE);
+      const c = document.getElementById("cloze-list");
+      c.innerHTML = pageItems.map((set, localIdx) => {
+        const si = start + localIdx;
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong style="color:#0284c7; font-size:1.02rem;">${set.title}</strong>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-3d" style="padding:4px 10px; font-size:0.76rem;" onclick="speakClozePassage(${si})">🔊 朗讀短文</button>
+                <button class="btn-3d" style="padding:4px 10px; font-size:0.76rem; background:#f1f5f9; border-color:#cbd5e1; color:#475569;" onclick="clearClozeHighlight(${si})">清除螢光筆</button>
+              </div>
+            </div>
+            <p id="cloze-passage-${si}" style="line-height:1.75; background:#f0f9ff; padding:12px; border-radius:12px; margin:10px 0; font-size:0.94rem; color:#334155;">${set.passage}</p>
+            ${set.questions.map((q, qi) => `
+              <div style="margin-top:12px; padding-top:10px; border-top:1.5px dashed #e0f2fe;">
+                <div style="font-weight:800; color:#334155; font-size:0.9rem; margin-bottom:6px;">第 (${q.num}) 題</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                  ${q.options.map((opt, oi) => `<button class="quiz-option" style="margin:0; padding:8px 10px; font-size:0.84rem;" onclick="answerCloze(this, ${si}, ${qi}, ${oi})">${opt}</button>`).join("")}
+                </div>
+                <div id="cloze-exp-${si}-${qi}" style="display:none; margin-top:6px; background:#fef3c7; color:#92400e; padding:8px 10px; border-radius:10px; font-size:0.82rem;"></div>
+                <div style="margin-top:8px;">
+                  <button class="skill-btn" id="cloze-qskill-btn-${si}-${qi}" onclick="activateClozeQuestionSkill(${si}, ${qi})">
+                    <span>${q.skill.label}</span>
+                    <span style="font-size:0.78rem; color:#0284c7;">🔊 語音＋標示段落</span>
+                  </button>
+                  <div id="cloze-qskill-box-${si}-${qi}" class="skill-explain-box"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function activateClozeQuestionSkill(si, qi) {
+      const set = clozeSets[si];
+      const q = set.questions[qi];
+      if (!q || !q.skill) return;
+
+      // Clear active state on other skill buttons in this passage card
+      set.questions.forEach((_, idx) => {
+        const b = document.getElementById(`cloze-qskill-btn-${si}-${idx}`);
+        const bx = document.getElementById(`cloze-qskill-box-${si}-${idx}`);
+        if (b) b.classList.remove("active");
+        if (bx && idx !== qi) bx.classList.remove("show");
+      });
+
+      const btn = document.getElementById(`cloze-qskill-btn-${si}-${qi}`);
+      if (btn) btn.classList.add("active");
+
+      const p = document.getElementById(`cloze-passage-${si}`);
+      p.innerHTML = set.passage.replace(q.skill.highlight, `<span class="reading-highlight">${q.skill.highlight}</span>`);
+
+      const box = document.getElementById(`cloze-qskill-box-${si}-${qi}`);
+      box.innerHTML = `<strong>${q.skill.label}</strong><br>${q.skill.explain}`;
+      box.classList.add("show");
+
+      speakZh(q.skill.voice);
+    }
+
+    function clearClozeHighlight(si) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const set = clozeSets[si];
+      document.getElementById(`cloze-passage-${si}`).textContent = set.passage;
+      set.questions.forEach((_, qi) => {
+        const b = document.getElementById(`cloze-qskill-btn-${si}-${qi}`);
+        const bx = document.getElementById(`cloze-qskill-box-${si}-${qi}`);
+        if (b) b.classList.remove("active");
+        if (bx) bx.classList.remove("show");
+      });
+    }
+
+    function answerCloze(btn, si, qi, oi) {
+      const set = clozeSets[si];
+      const q = set.questions[qi];
+      const exp = document.getElementById(`cloze-exp-${si}-${qi}`);
+      if (oi === q.ans) {
+        btn.classList.add("correct");
+        exp.textContent = "🎉 答對了！" + q.exp;
+      } else {
+        btn.classList.add("wrong");
+        exp.textContent = "💡 解析：" + q.exp + "（已加入「錯題總覽」）";
+        recordMistake({
+          id: `cloze_${si}_${qi}`,
+          unit: "cloze",
+          unitLabel: "📝 克漏字",
+          title: set.title + ` 第(${q.num})題`,
+          question: set.passage.replace(`__(${q.num})__`, "【____】"),
+          options: q.options,
+          ans: q.ans,
+          exp: q.exp,
+          type: "choice"
+        });
+      }
+      exp.style.display = "block";
+    }
+
+
+    // ============================
+    // 6. 全單元錯題總覽（自動紀錄 + 隨時重測驗收 + 已校正標記）
+    // ============================
+    // 資料結構：{ id, unit, unitLabel, title, question, options, ans, exp, type ('choice'|'vocab'|'reorder'), wordId, reorderIdx, corrected }
+    let mistakeRecords = JSON.parse(localStorage.getItem("tvet_mistake_records") || "[]");
+    let mistakeFilter = "all";
+
+    function saveMistakes() {
+      localStorage.setItem("tvet_mistake_records", JSON.stringify(mistakeRecords));
+      updateMistakeNavCount();
+    }
+
+    function updateMistakeNavCount() {
+      const pending = mistakeRecords.filter(m => !m.corrected).length;
+      const badge = document.getElementById("nav-mistake-count");
+      if (badge) badge.textContent = pending;
+    }
+
+    function recordMistake(entry) {
+      const existing = mistakeRecords.find(m => m.id === entry.id);
+      if (existing) {
+        // 如果再次答錯，重新標記為待校正
+        existing.corrected = false;
+        existing.timestamp = Date.now();
+      } else {
+        mistakeRecords.unshift({
+          ...entry,
+          corrected: false,
+          timestamp: Date.now()
+        });
+      }
+      saveMistakes();
+    }
+
+    function setMistakeFilter(f) {
+      mistakeFilter = f;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      const activeBtn = document.getElementById("mk-filter-" + f);
+      if (activeBtn) activeBtn.classList.add("active");
+      renderMistakes();
+    }
+
+    function toggleMistakeCorrected(id) {
+      const m = mistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      m.corrected = !m.corrected;
+      saveMistakes();
+      renderMistakes();
+    }
+
+    function retryMistakeChoice(btn, id, oi) {
+      const m = mistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      const fb = document.getElementById(`mk-fb-${id}`);
+      if (oi === m.ans) {
+        btn.classList.add("correct");
+        m.corrected = true;
+        saveMistakes();
+        fb.innerHTML = `🎉 答對了！已自動標記為「<strong>✓ 已校正</strong>」<br>${m.exp || ""}`;
+        fb.style.background = "#dcfce7";
+        fb.style.color = "#065f46";
+        fb.style.display = "block";
+        setTimeout(() => renderMistakes(), 650);
+      } else {
+        btn.classList.add("wrong");
+        m.corrected = false;
+        saveMistakes();
+        fb.innerHTML = `❌ 還差一點，再試一次！<br>${m.exp || ""}`;
+        fb.style.background = "#ffe4e6";
+        fb.style.color = "#9f1239";
+        fb.style.display = "block";
+      }
+    }
+
+    function retryMistakeVocab(id) {
+      const m = mistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      const inp = document.getElementById(`mk-inp-${id}`);
+      const fb = document.getElementById(`mk-fb-${id}`);
+      const userAns = normalizeZh(inp.value);
+      if (!userAns) return;
+      const validParts = (m.exp || "").split(/[；;，,、]/).map(s => s.trim()).filter(Boolean);
+      const isOk = validParts.some(p => {
+        const cleanP = normalizeZh(p);
+        return cleanP === userAns || (userAns.length >= 2 && cleanP.includes(userAns)) || userAns.includes(cleanP);
+      });
+      if (isOk) {
+        m.corrected = true;
+        wrongSet.delete(m.wordId);
+        localStorage.setItem("wrong_vocab", JSON.stringify([...wrongSet]));
+        saveMistakes();
+        fb.innerHTML = `🎉 答對了！中文意思：${m.exp}（已標記「<strong>✓ 已校正</strong>」）`;
+        fb.style.background = "#dcfce7";
+        fb.style.color = "#065f46";
+        fb.style.display = "block";
+        setTimeout(() => renderMistakes(), 700);
+      } else {
+        fb.innerHTML = `❌ 答錯囉！正確答案：${m.exp}`;
+        fb.style.background = "#ffe4e6";
+        fb.style.color = "#9f1239";
+        fb.style.display = "block";
+      }
+    }
+
+    function renderMistakes() {
+      const total = mistakeRecords.length;
+      const corrected = mistakeRecords.filter(m => m.corrected).length;
+      const pending = total - corrected;
+      document.getElementById("mk-stat-pending").textContent = pending;
+      document.getElementById("mk-stat-corrected").textContent = corrected;
+      document.getElementById("mk-stat-total").textContent = total;
+      document.getElementById("mk-progress-fill").style.width = total === 0 ? "0%" : `${Math.round((corrected / total) * 100)}%`;
+      updateMistakeNavCount();
+
+      let list = mistakeRecords;
+      if (mistakeFilter === "pending") list = list.filter(m => !m.corrected);
+      else if (mistakeFilter === "corrected") list = list.filter(m => m.corrected);
+      else if (["vocab", "cloze", "reading", "reorder", "quiz"].includes(mistakeFilter)) {
+        list = list.filter(m => m.unit === mistakeFilter);
+      }
+
+      const wrap = document.getElementById("mistakes-list");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">🎉 目前這個分類沒有錯題喔！<br><span style="font-size:0.84rem;">在其他單元答錯題目時，系統會自動收錄到這裡供你重測驗收。</span></div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(m => {
+        const statusBadge = m.corrected
+          ? `<span class="corrected-pill-tag">✓ 已校正</span>`
+          : `<span class="wrong-pill-tag">待校正</span>`;
+
+        let bodyHtml = "";
+        if (m.type === "choice") {
+          bodyHtml = `
+            <p style="font-size:0.98rem; font-weight:700; color:#334155; margin:8px 0;">${m.question}</p>
+            ${(m.options || []).map((opt, oi) => `<button class="quiz-option" style="margin:5px 0; padding:8px 12px; font-size:0.86rem;" onclick="retryMistakeChoice(this, '${m.id}', ${oi})">${opt}</button>`).join("")}
+            <div id="mk-fb-${m.id}" style="display:none; margin-top:8px; padding:8px 10px; border-radius:10px; font-size:0.84rem;"></div>
+          `;
+        } else if (m.type === "vocab") {
+          bodyHtml = `
+            <div style="font-size:1.35rem; font-weight:900; color:#334155; margin:8px 0 4px;">${m.question}</div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input type="text" id="mk-inp-${m.id}" class="game-input" style="margin:0; flex:1; padding:8px 10px; font-size:0.9rem;" placeholder="重新輸入中文驗收..." onkeydown="if(event.key==='Enter') retryMistakeVocab('${m.id}')" />
+              <button class="btn-3d" onclick="retryMistakeVocab('${m.id}')">驗收</button>
+            </div>
+            <div id="mk-fb-${m.id}" style="display:none; margin-top:8px; padding:8px 10px; border-radius:10px; font-size:0.84rem;"></div>
+          `;
+        } else {
+          bodyHtml = `
+            <p style="font-size:0.94rem; font-weight:700; color:#334155; margin:8px 0;">${m.question}</p>
+            <div style="background:#f8fafc; padding:8px 10px; border-radius:10px; font-size:0.84rem; color:#475569;"><strong>正確答案：</strong>${m.exp}</div>
+          `;
+        }
+
+        return `
+          <div class="card mistake-card ${m.corrected ? "corrected" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div>
+                <span class="unit-tag">${m.unitLabel}</span>
+                <strong style="color:#0f172a; font-size:0.92rem;">${m.title}</strong>
+                ${statusBadge}
+              </div>
+              <button class="btn-3d" style="padding:4px 10px; font-size:0.74rem; background:${m.corrected ? '#f1f5f9' : '#34d399'}; border-color:${m.corrected ? '#cbd5e1' : '#059669'}; color:${m.corrected ? '#475569' : 'white'};" onclick="toggleMistakeCorrected('${m.id}')">
+                ${m.corrected ? "改回待校正" : "手動標記已校正"}
+              </button>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 密碼鎖定驗證（已移至全域範圍修復）
+    const APP_PASSWORD = "目標北商大";
+    function initAppLock() {
+      const unlocked = localStorage.getItem("tvet_app_unlocked") === "true";
+      const screen = document.getElementById("app-lock-screen");
+      if (unlocked && screen) {
+        screen.style.display = "none";
+      } else if (screen) {
+        screen.style.display = "flex";
+        setTimeout(() => {
+          const inp = document.getElementById("lock-password-input");
+          if (inp) inp.focus();
+        }, 120);
+      }
+    }
+
+    function checkAppPassword() {
+      const inp = document.getElementById("lock-password-input");
+      const err = document.getElementById("lock-error-msg");
+      if (inp.value.trim() === APP_PASSWORD) {
+        localStorage.setItem("tvet_app_unlocked", "true");
+        document.getElementById("app-lock-screen").style.display = "none";
+        err.textContent = "";
+      } else {
+        err.textContent = "密碼不正確喔，請再試一次！";
+        inp.value = "";
+        inp.focus();
+      }
+    }
+
+    initAppLock();
     renderVocab();
+    renderGrammar();
+    renderCloze();
+    renderReading();
     renderReorder();
     renderQuiz();
   </script>
+
+  <!-- 單字測驗小遊戲 Modal -->
+  <div class="modal-overlay" id="vocab-game-modal" style="align-items:center;">
+    <div class="game-modal-sheet" onclick="event.stopPropagation()">
+      <div class="game-progress" id="game-progress">第 1 / 10 題</div>
+      <div style="font-size:0.86rem; color:#64748b; font-weight:700;" id="game-subtitle">🎉 本頁 10 組單字已完成！快來挑戰中文輸入測驗</div>
+      <div class="game-word" id="game-word"></div>
+      <div class="game-phonetic" id="game-phonetic"></div>
+      <button class="btn-3d" style="padding:5px 12px; font-size:0.78rem; margin-bottom:12px;" onclick="speak(gameCurrentItem.word)">🔊 聽發音</button>
+      <input type="text" id="game-input" class="game-input" placeholder="請輸入此單字的中文意思..." onkeydown="if(event.key==='Enter') submitGameAnswer()" />
+      <div id="game-feedback" class="game-feedback"></div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn-3d" id="game-submit-btn" style="flex:1;" onclick="submitGameAnswer()">送出答案</button>
+        <button class="btn-3d" id="game-next-btn" style="flex:1; background:#34d399; border-color:#059669; display:none;" onclick="nextGameQuestion()">下一題 ➡</button>
+      </div>
+      <button class="btn-3d" style="width:100%; margin-top:10px; background:#f1f5f9; border-color:#cbd5e1; color:#475569; font-size:0.78rem; padding:6px;" onclick="closeVocabGame()">稍後再玩 / 關閉</button>
+    </div>
+  </div>
 </body>
 </html>
