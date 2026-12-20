@@ -745,6 +745,84 @@
       color: white;
       border-color: #0369a1;
     }
+
+    /* 最上方科目切換頁籤 */
+    .subject-nav {
+      max-width: 680px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .subject-btn {
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .subject-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .subject-btn.active {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: white;
+    }
+    .subject-btn.active-acct {
+      background: #10b981;
+      border-color: #059669;
+      color: white;
+    }
+    .subject-btn.active-econ {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: white;
+    }
+    .subject-view { display: none; }
+    .subject-view.active { display: block; }
+
+    /* 會計基本功卡片樣式 */
+    .formula-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: #166534;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+    .analogy-box {
+      background: #f0f9ff;
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 0.88rem;
+      color: #0369a1;
+      line-height: 1.55;
+    }
+    .acct-practice-box {
+      background: #fffbeb;
+      border: 2px dashed #fbbf24;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .acct-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -762,8 +840,13 @@
 
   <header>
     <div class="header-top">
-      <div class="brand">🍞 統測英文知識王</div>
+      <div class="brand" id="app-brand">🍞 統測知識王 • 目標北商大</div>
       <div class="countdown-pill" id="countdown">倒數計算中...</div>
+    </div>
+    <div class="subject-nav">
+      <button class="subject-btn active" id="subj-btn-english" onclick="switchSubject('english')">📘 英文</button>
+      <button class="subject-btn" id="subj-btn-accounting" onclick="switchSubject('accounting')">📗 會計學</button>
+      <button class="subject-btn" id="subj-btn-economics" onclick="switchSubject('economics')">📙 經濟學</button>
     </div>
     <div class="voice-bar">
       <span style="color:#0284c7; font-weight:800;">🎙️ 語速：<span id="voice-name" style="font-weight:600; color:#64748b;">偵測真人語音中</span></span>
@@ -775,6 +858,7 @@
     </div>
   </header>
 
+  <div id="subject-english" class="subject-view active">
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('vocab', this)">📚 單字與三態</button>
     <button class="tab-btn" onclick="switchTab('grammar', this)">🔍 文法破案</button>
@@ -883,7 +967,60 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="modal" onclick="closeModal()">
+  </div><!-- /#subject-english -->
+
+  <!-- ============================
+       會計學科目頁面（依據 111-115 統測專二 PDF 規劃）
+       ============================ -->
+  <div id="subject-accounting" class="subject-view">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchAcctTab('acct-basics', this)">📘 基本功教學</button>
+      <button class="tab-btn" onclick="switchAcctTab('acct-past', this)">📝 歷屆真題 (111–115)</button>
+      <button class="tab-btn" onclick="switchAcctTab('acct-traps', this)">🔍 觀念陷阱破案</button>
+    </div>
+    <div class="container">
+      <div id="acct-basics" class="acct-section">
+        <div class="progress-dashboard" style="border-color:#86efac;">
+          <div style="font-weight:900; color:#059669; font-size:1rem; margin-bottom:4px;">📗 會計學基本功骨架（白話名詞＋必考公式＋2題即學即測）</div>
+          <div style="font-size:0.84rem; color:#475569;">資料來源：111–115 年統測商管群專業科目(二) 會計學歷屆試題高頻考點</div>
+        </div>
+        <div id="acct-basics-list"></div>
+      </div>
+
+      <div id="acct-past" class="acct-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#86efac;">
+          <div style="font-weight:900; color:#059669; font-size:1rem;">📝 會計歷屆真題精選（111–115）</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">後續可繼續擴充各年份完整題庫與解析。</div>
+        </div>
+        <div id="acct-past-list"></div>
+      </div>
+
+      <div id="acct-traps" class="acct-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fde68a;">
+          <div style="font-weight:900; color:#d97706; font-size:1rem;">🔍 統測會計最愛考的文字陷阱</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">先把「容易看反」的關鍵字背起來，考試直接閃過陷阱！</div>
+        </div>
+        <div id="acct-traps-list"></div>
+      </div>
+    </div>
+  </div><!-- /#subject-accounting -->
+
+  <!-- ============================
+       經濟學科目頁面（預留骨架）
+       ============================ -->
+  <div id="subject-economics" class="subject-view">
+    <div class="container" style="margin-top:14px;">
+      <div class="card" style="text-align:center; padding:32px 20px; border-color:#fde68a;">
+        <div style="font-size:2.4rem; margin-bottom:8px;">📙</div>
+        <h3 style="margin:0 0 8px; color:#d97706;">經濟學單元準備中</h3>
+        <p style="font-size:0.9rem; color:#64748b; line-height:1.6;">
+          之後把經濟學歷屆試題或講義加入到 NotebookLM 後，<br>就可以比照英文與會計，在這裡新增「供需彈性、國民所得、貨幣銀行」等互動單元囉！
+        </p>
+      </div>
+    </div>
+  </div><!-- /#subject-economics -->
+
+  <div class="modal-overlay" id="modal"  onclick="closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 id="modal-title" style="margin:0 0 8px; color:#0284c7;"></h3>
       <p id="modal-rule" style="font-size:0.95rem; line-height:1.55;"></p>
@@ -2454,6 +2591,220 @@
           </div>
         `;
       }).join("");
+    }
+
+
+    // ============================
+    // 科目切換與會計學基本功模組（依據 111-115 統測專二 PDF）
+    // ============================
+    function switchSubject(subj) {
+      document.querySelectorAll(".subject-view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".subject-btn").forEach(b => b.classList.remove("active", "active-acct", "active-econ"));
+      const view = document.getElementById("subject-" + subj);
+      const btn = document.getElementById("subj-btn-" + subj);
+      if (view) view.classList.add("active");
+      if (btn) {
+        if (subj === "english") btn.classList.add("active");
+        else if (subj === "accounting") btn.classList.add("active-acct");
+        else btn.classList.add("active-econ");
+      }
+      if (subj === "accounting") {
+        renderAcctBasics();
+        renderAcctPast();
+        renderAcctTraps();
+      }
+    }
+
+    function switchAcctTab(id, btn) {
+      document.querySelectorAll(".acct-section").forEach(s => s.style.display = "none");
+      document.querySelectorAll("#subject-accounting .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).style.display = "block";
+      btn.classList.add("active");
+    }
+
+    const acctBasicsData = [
+      {
+        id: "ab1",
+        title: "單元 1：銷貨成本與毛利（存貨核心公式）",
+        years: "111 / 112 / 113 / 114 / 115 必考",
+        plainTerm: "<strong>白話解釋：</strong><br>• <strong>銷貨成本 (COGS)</strong>：今年「賣出去的那批貨」當初買進來花了多少錢。<br>• <strong>銷貨毛利</strong>：賣貨賺到的錢扣掉進貨成本後，初步剩多少（還沒扣房租、薪水等營業費用）。",
+        formula: "銷貨成本 ＝ 期初存貨 ＋ 本期進貨淨額 － 期末存貨<br>銷貨毛利 ＝ 銷貨淨額 － 銷貨成本",
+        examples: [
+          {
+            q: "範例 1（基礎驗算）：期初存貨 $20,000，本期進貨 $100,000，期末存貨 $30,000，請問「銷貨成本」是多少元？",
+            ans: 90000,
+            hint: "20,000 + 100,000 - 30,000 = 90,000"
+          },
+          {
+            q: "範例 2（毛利驗算）：若當年銷貨收入為 $300,000，銷貨成本為 $90,000，營業費用為 $80,000，請問「銷貨毛利」是多少元？",
+            ans: 210000,
+            hint: "300,000 - 90,000 = 210,000（毛利還沒扣營業費用喔！）"
+          }
+        ]
+      },
+      {
+        id: "ab2",
+        title: "單元 2：期末調整（先實後虛 vs. 先虛後實）",
+        years: "111 / 112 / 114 / 115 高頻",
+        plainTerm: "<strong>白話解釋：</strong><br>• <strong>預付項目</strong>（先付錢但還沒用到，如預付房租）：還沒用到的部分是「資產（實帳戶）」，已經用掉的部分是「費用（虛帳戶）」。<br>• <strong>應付項目</strong>（已經享受到但還沒付錢，如應付薪資）：期末漏做調整會讓費用少算、淨利高估。",
+        formula: "預付租金調整後「資產」＝ 尚未到期月份 × 每月租金<br>本期「租金費用」＝ 已經過月份 × 每月租金",
+        examples: [
+          {
+            q: "範例 1：X8年7月1日預付 2 年期租金 $240,000（記為租金費用），請問 X8 年底應該列為「預付租金（資產）」的金額是多少元？",
+            ans: 180000,
+            hint: "24 個月共 $240,000，每月 $10,000。X8年只過了 6 個月，還剩 18 個月未到期 → 18 × 10,000 = 180,000。"
+          },
+          {
+            q: "範例 2：承上題，若 X8 年底調整前已記為費用 $240,000，X8 年實際該認列的「租金費用」是多少元？",
+            ans: 60000,
+            hint: "7/1 ~ 12/31 共 6 個月 → 6 × 10,000 = 60,000。"
+          }
+        ]
+      },
+      {
+        id: "ab3",
+        title: "單元 3：備抵損失與預期信用減損",
+        years: "111 / 113 / 115 高頻",
+        plainTerm: "<strong>白話解釋：</strong><br>• <strong>備抵損失</strong>：怕客戶倒帳收不到錢，先在帳上「預留一筆壞帳緩衝金」，它是應收帳款的減項（貸餘）。<br>• <strong>沖銷壞帳</strong>：真的確定收不到錢時，借：備抵損失，貸：應收帳款（淨額不變！）。",
+        formula: "應提列減損損失 ＝ 期末應有備抵損失餘額 － 調整前貸餘（＋調整前借餘）",
+        examples: [
+          {
+            q: "範例 1：期末應收帳款 $400,000，預期損失率 1.5%，請問期末「應有」的備抵損失餘額是多少元？",
+            ans: 6000,
+            hint: "400,000 × 1.5% = 6,000。"
+          },
+          {
+            q: "範例 2：承上題，若調整前備抵損失為貸餘 $2,000，請問期末應該「補提列」多少預期信用減損損失？",
+            ans: 4000,
+            hint: "目標 $6,000 － 原本貸餘 $2,000 ＝ 補提列 $4,000。"
+          }
+        ]
+      },
+      {
+        id: "ab4",
+        title: "單元 4：不動產折舊（直線法）",
+        years: "111 / 112 / 113 高頻",
+        plainTerm: "<strong>白話解釋：</strong><br>• <strong>折舊</strong>：機器、貨車買來越用越舊，把成本分攤到使用年限的費用。<br>• <strong>帳面金額</strong>：原價扣掉已經提列的累計折舊後，帳上還剩多少價值。",
+        formula: "每年折舊 ＝ (取得成本 － 殘值) ÷ 耐用年限<br>帳面金額 ＝ 取得成本 － 累計折舊",
+        examples: [
+          {
+            q: "範例 1：貨車取得成本 $500,000，殘值 $10,000，耐用年限 10 年，採直線法，請問「每年折舊」是多少元？",
+            ans: 49000,
+            hint: "(500,000 - 10,000) ÷ 10 = 49,000。"
+          },
+          {
+            q: "範例 2：承上題，若貨車是在 7 月 1 日購入，請問「當年底」應提列幾個月（多少元）折舊？",
+            ans: 24500,
+            hint: "7/1 ~ 12/31 共半年（6/12）→ 49,000 × 6/12 = 24,500。"
+          }
+        ]
+      }
+    ];
+
+    function renderAcctBasics() {
+      const wrap = document.getElementById("acct-basics-list");
+      if (!wrap) return;
+      wrap.innerHTML = acctBasicsData.map((u, ui) => `
+        <div class="card" style="border-color:#bbf7d0; border-bottom-color:#86efac;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="color:#059669; font-size:1.02rem;">${u.title}</strong>
+            <span class="badge badge-year" style="margin:0;">${u.years}</span>
+          </div>
+          <div class="analogy-box">${u.plainTerm}</div>
+          <div class="formula-box">📐 必考公式：<br>${u.formula}</div>
+          <div class="acct-practice-box">
+            <div style="font-weight:900; color:#b45309; font-size:0.88rem; margin-bottom:6px;">✍️ 即學即測（2 題範例驗證）</div>
+            ${u.examples.map((ex, ei) => `
+              <div style="margin-top:8px; padding-top:8px; ${ei > 0 ? 'border-top:1px dashed #fde68a;' : ''}">
+                <div style="font-size:0.88rem; color:#334155; font-weight:700; line-height:1.5;">${ex.q}</div>
+                <div class="acct-input-row">
+                  <input type="number" id="acct-inp-${ui}-${ei}" class="game-input" style="margin:0; flex:1; padding:7px 10px; font-size:0.9rem;" placeholder="輸入數字答案..." onkeydown="if(event.key==='Enter') checkAcctExample(${ui}, ${ei})" />
+                  <button class="btn-3d" style="background:#10b981; border-color:#059669; padding:7px 14px;" onclick="checkAcctExample(${ui}, ${ei})">驗算</button>
+                </div>
+                <div id="acct-fb-${ui}-${ei}" style="display:none; margin-top:6px; padding:7px 10px; border-radius:10px; font-size:0.82rem; font-weight:700;"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkAcctExample(ui, ei) {
+      const ex = acctBasicsData[ui].examples[ei];
+      const inp = document.getElementById(`acct-inp-${ui}-${ei}`);
+      const fb = document.getElementById(`acct-fb-${ui}-${ei}`);
+      const val = Number(inp.value.replace(/[,$\s]/g, ""));
+      if (!inp.value.trim()) return;
+      fb.style.display = "block";
+      if (val === ex.ans) {
+        fb.style.background = "#dcfce7";
+        fb.style.color = "#065f46";
+        fb.textContent = `🎉 答對了！正確答案就是 $${ex.ans.toLocaleString()}（${ex.hint}）`;
+      } else {
+        fb.style.background = "#ffe4e6";
+        fb.style.color = "#9f1239";
+        fb.textContent = `💡 再算一次看看！提示：${ex.hint}`;
+      }
+    }
+
+    const acctPastData = [
+      {
+        title: "114 統測會計（存貨歸屬）",
+        q: "期末時公司有以下項目，哪幾項應列入本期「期末存貨」？①目的地交貨之運送途中進貨 ②起運點交貨之運送途中進貨 ③目的地交貨之運送途中銷貨 ④起運點交貨之運送途中銷貨 ⑤本公司寄放於他處之寄銷品",
+        options: ["(A) ①、③、④", "(B) ②、③、⑤", "(C) ①、②、⑤", "(D) ②、④、⑤"],
+        ans: 1,
+        exp: "起運點交貨的進貨（②）、目的地交貨還沒送達的銷貨（③）、寄放他處的寄銷品（⑤），所有權都屬於本公司！"
+      },
+      {
+        title: "115 統測會計（基本概念）",
+        q: "關於會計基本概念之敘述，下列何者正確？",
+        options: ["(A) 支付員工薪資為對內交易", "(B) 因地震造成的存貨損失為對外交易", "(C) 汽車經銷商購入汽車以供出售，應將汽車認列為存貨", "(D) 禮品買賣業購入商品而支付運費，應將運費認列為營業費用"],
+        ans: 2,
+        exp: "汽車經銷商買車是為了「出售」，符合存貨定義！進貨運費則應計入進貨成本，而非營業費用。"
+      }
+    ];
+
+    function renderAcctPast() {
+      const wrap = document.getElementById("acct-past-list");
+      if (!wrap) return;
+      wrap.innerHTML = acctPastData.map((item, qi) => `
+        <div class="card">
+          <strong style="color:#059669;">${item.title}</strong>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; line-height:1.6;">${item.q}</p>
+          ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerAcctPast(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+          <div id="acct-past-exp-${qi}" style="display:none; margin-top:8px; background:#fef3c7; color:#92400e; padding:10px; border-radius:10px; font-size:0.84rem;"></div>
+        </div>
+      `).join("");
+    }
+
+    function answerAcctPast(btn, qi, oi) {
+      const q = acctPastData[qi];
+      const exp = document.getElementById(`acct-past-exp-${qi}`);
+      if (oi === q.ans) {
+        btn.classList.add("correct");
+        exp.textContent = "🎉 答對了！" + q.exp;
+      } else {
+        btn.classList.add("wrong");
+        exp.textContent = "💡 解析：" + q.exp;
+      }
+      exp.style.display = "block";
+    }
+
+    const acctTrapsData = [
+      { title: "起運點交貨 vs. 目的地交貨", rule: "<strong>起運點</strong>＝一上車風險就歸買方（在途進貨算<strong>買方</strong>存貨）；<strong>目的地</strong>＝送到才轉移（在途銷貨仍算<strong>賣方</strong>存貨）。" },
+      { title: "the number of vs. 存貨成本", rule: "<strong>定期盤存制</strong>平時只記「進貨」，期末盤點才知道期末存貨；<strong>進貨運費</strong>是存貨成本，不是營業費用！" },
+      { title: "商業會計法保存年限", rule: "<strong>原始憑證（發票等）</strong>保存 5 年；<strong>記帳憑證（傳票）</strong>保存 5 年；<strong>會計帳簿（日記簿、分類帳）與財務報表</strong>至少保存 10 年！" }
+    ];
+
+    function renderAcctTraps() {
+      const wrap = document.getElementById("acct-traps-list");
+      if (!wrap) return;
+      wrap.innerHTML = acctTrapsData.map(t => `
+        <div class="card" style="background:#fffbeb; border-color:#fde68a;">
+          <strong style="color:#b45309;">⚠️ ${t.title}</strong>
+          <p style="font-size:0.9rem; color:#78350f; line-height:1.6; margin:8px 0 0;">${t.rule}</p>
+        </div>
+      `).join("");
     }
 
     // 密碼鎖定驗證（已移至全域範圍修復）
