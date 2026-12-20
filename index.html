@@ -978,6 +978,7 @@
       <button class="tab-btn active" onclick="switchAcctTab('acct-basics', this)">📘 基本功教學</button>
       <button class="tab-btn" onclick="switchAcctTab('acct-past', this)">📝 歷屆真題 (111–115)</button>
       <button class="tab-btn" onclick="switchAcctTab('acct-traps', this)">🔍 觀念陷阱破案</button>
+      <button class="tab-btn" onclick="switchAcctTab('acct-mistakes', this); renderAcctMistakes();">❌ 會計錯題本 (<span id="acct-mistake-count">0</span>)</button>
     </div>
     <div class="container">
       <div id="acct-basics" class="acct-section">
@@ -1002,6 +1003,36 @@
           <div style="font-size:0.84rem; color:#475569; margin-top:4px;">先把「容易看反」的關鍵字背起來，考試直接閃過陷阱！</div>
         </div>
         <div id="acct-traps-list"></div>
+      </div>
+
+      <div id="acct-mistakes" class="acct-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fda4af;">
+          <div class="stat-row">
+            <div class="stat-box" style="background:#ffe4e6;">
+              <div class="stat-num" id="amk-stat-pending" style="color:#e11d48;">0</div>
+              <div class="stat-label">待校正錯題</div>
+            </div>
+            <div class="stat-box" style="background:#dcfce7;">
+              <div class="stat-num" id="amk-stat-corrected" style="color:#059669;">0</div>
+              <div class="stat-label">已校正學會</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="amk-stat-total">0</div>
+              <div class="stat-label">累計會計錯題</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="amk-progress-fill"></div></div>
+        </div>
+
+        <div class="filter-pill-row">
+          <button class="filter-pill active" id="amk-filter-all" onclick="setAcctMistakeFilter('all')">全部</button>
+          <button class="filter-pill" id="amk-filter-pending" onclick="setAcctMistakeFilter('pending')">待校正</button>
+          <button class="filter-pill" id="amk-filter-corrected" onclick="setAcctMistakeFilter('corrected')">已校正</button>
+          <button class="filter-pill" id="amk-filter-calc" onclick="setAcctMistakeFilter('calc')">基本功計算</button>
+          <button class="filter-pill" id="amk-filter-choice" onclick="setAcctMistakeFilter('choice')">歷屆選擇題</button>
+        </div>
+
+        <div id="acct-mistakes-list"></div>
       </div>
     </div>
   </div><!-- /#subject-accounting -->
@@ -1682,6 +1713,7 @@
     function changeQuizPage(delta) {
       quizPage += delta;
       renderQuiz();
+    updateAcctMistakeCount();
     renderMistakes();
       document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -2053,6 +2085,7 @@
         renderAcctBasics();
         renderAcctPast();
         renderAcctTraps();
+        renderAcctMistakes();
       }
     }
 
@@ -2107,7 +2140,18 @@
       } else {
         fb.style.background = "#ffe4e6";
         fb.style.color = "#9f1239";
-        fb.textContent = `💡 再算一次看看！提示：${ex.hint}`;
+        fb.textContent = `💡 再算一次看看！提示：${ex.hint}（已加入「❌ 會計錯題本」）`;
+        const u = acctBasicsData[ui];
+        recordAcctMistake({
+          id: `acct_basic_${ui}_${ei}`,
+          category: "calc",
+          categoryLabel: "📘 基本功計算",
+          title: `${u.title}（範例 ${ei + 1}）`,
+          question: ex.q,
+          ans: ex.ans,
+          hint: ex.hint,
+          type: "calc"
+        });
       }
     }
 
@@ -2146,6 +2190,17 @@
           exp: q.exp,
           type: "choice"
         });
+        recordAcctMistake({
+          id: `acct_past_${qi}`,
+          category: "choice",
+          categoryLabel: "📝 歷屆真題",
+          title: q.title,
+          question: q.q,
+          options: q.options,
+          ans: q.ans,
+          exp: q.exp,
+          type: "choice"
+        });
       }
       exp.style.display = "block";
     }
@@ -2161,6 +2216,173 @@
           <p style="font-size:0.9rem; color:#78350f; line-height:1.6; margin:8px 0 0;">${t.rule}</p>
         </div>
       `).join("");
+    }
+
+
+    // ============================
+    // 會計學專屬錯題本（比照英文：自動紀錄 + 再次驗證 + 已校正標記）
+    // ============================
+    let acctMistakeRecords = JSON.parse(localStorage.getItem("acct_mistake_records") || "[]");
+    let acctMistakeFilter = "all";
+
+    function saveAcctMistakes() {
+      localStorage.setItem("acct_mistake_records", JSON.stringify(acctMistakeRecords));
+      updateAcctMistakeCount();
+    }
+
+    function updateAcctMistakeCount() {
+      const pending = acctMistakeRecords.filter(m => !m.corrected).length;
+      const badge = document.getElementById("acct-mistake-count");
+      if (badge) badge.textContent = pending;
+    }
+
+    function recordAcctMistake(entry) {
+      const existing = acctMistakeRecords.find(m => m.id === entry.id);
+      if (existing) {
+        existing.corrected = false;
+        existing.timestamp = Date.now();
+      } else {
+        acctMistakeRecords.unshift({
+          ...entry,
+          corrected: false,
+          timestamp: Date.now()
+        });
+      }
+      saveAcctMistakes();
+    }
+
+    function setAcctMistakeFilter(f) {
+      acctMistakeFilter = f;
+      document.querySelectorAll("#acct-mistakes .filter-pill").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("amk-filter-" + f);
+      if (btn) btn.classList.add("active");
+      renderAcctMistakes();
+    }
+
+    function toggleAcctMistakeCorrected(id) {
+      const m = acctMistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      m.corrected = !m.corrected;
+      saveAcctMistakes();
+      renderAcctMistakes();
+    }
+
+    function retryAcctMistakeChoice(btn, id, oi) {
+      const m = acctMistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      const fb = document.getElementById(`amk-fb-${id}`);
+      if (oi === m.ans) {
+        btn.classList.add("correct");
+        m.corrected = true;
+        saveAcctMistakes();
+        fb.innerHTML = `🎉 驗證通過！已自動標記為「<strong>✓ 已校正</strong>」<br>${m.exp || ""}`;
+        fb.style.background = "#dcfce7";
+        fb.style.color = "#065f46";
+        fb.style.display = "block";
+        setTimeout(() => renderAcctMistakes(), 650);
+      } else {
+        btn.classList.add("wrong");
+        m.corrected = false;
+        saveAcctMistakes();
+        fb.innerHTML = `❌ 還是錯的喔，再看一次解析！<br>${m.exp || ""}`;
+        fb.style.background = "#ffe4e6";
+        fb.style.color = "#9f1239";
+        fb.style.display = "block";
+      }
+    }
+
+    function retryAcctMistakeCalc(id) {
+      const m = acctMistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      const inp = document.getElementById(`amk-inp-${id}`);
+      const fb = document.getElementById(`amk-fb-${id}`);
+      const raw = (inp.value || "").replace(/[,$\s]/g, "");
+      if (!raw) return;
+      const val = Number(raw);
+      fb.style.display = "block";
+      if (val === m.ans) {
+        m.corrected = true;
+        saveAcctMistakes();
+        fb.innerHTML = `🎉 計算正確 ($${m.ans.toLocaleString()})！已自動標記為「<strong>✓ 已校正</strong>」`;
+        fb.style.background = "#dcfce7";
+        fb.style.color = "#065f46";
+        setTimeout(() => renderAcctMistakes(), 700);
+      } else {
+        m.corrected = false;
+        saveAcctMistakes();
+        fb.innerHTML = `❌ 金額不太對喔！提示：${m.hint}`;
+        fb.style.background = "#ffe4e6";
+        fb.style.color = "#9f1239";
+      }
+    }
+
+    function renderAcctMistakes() {
+      const total = acctMistakeRecords.length;
+      const corrected = acctMistakeRecords.filter(m => m.corrected).length;
+      const pending = total - corrected;
+      const pEl = document.getElementById("amk-stat-pending");
+      if (pEl) pEl.textContent = pending;
+      const cEl = document.getElementById("amk-stat-corrected");
+      if (cEl) cEl.textContent = corrected;
+      const tEl = document.getElementById("amk-stat-total");
+      if (tEl) tEl.textContent = total;
+      const bar = document.getElementById("amk-progress-fill");
+      if (bar) bar.style.width = total === 0 ? "0%" : `${Math.round((corrected / total) * 100)}%`;
+      updateAcctMistakeCount();
+
+      let list = acctMistakeRecords;
+      if (acctMistakeFilter === "pending") list = list.filter(m => !m.corrected);
+      else if (acctMistakeFilter === "corrected") list = list.filter(m => m.corrected);
+      else if (["calc", "choice"].includes(acctMistakeFilter)) {
+        list = list.filter(m => m.category === acctMistakeFilter);
+      }
+
+      const wrap = document.getElementById("acct-mistakes-list");
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">🎉 目前這個分類沒有會計錯題喔！<br><span style="font-size:0.84rem;">在「基本功教學」或「歷屆真題」答錯時，系統會自動收錄到這裡供你再次驗證。</span></div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(m => {
+        const statusBadge = m.corrected
+          ? `<span class="corrected-pill-tag">✓ 已校正</span>`
+          : `<span class="wrong-pill-tag">待校正</span>`;
+
+        let bodyHtml = "";
+        if (m.type === "choice") {
+          bodyHtml = `
+            <p style="font-size:0.95rem; font-weight:700; color:#334155; margin:8px 0; line-height:1.55;">${m.question}</p>
+            ${(m.options || []).map((opt, oi) => `<button class="quiz-option" style="margin:5px 0; padding:8px 12px; font-size:0.86rem;" onclick="retryAcctMistakeChoice(this, '${m.id}', ${oi})">${opt}</button>`).join("")}
+            <div id="amk-fb-${m.id}" style="display:none; margin-top:8px; padding:8px 10px; border-radius:10px; font-size:0.84rem;"></div>
+          `;
+        } else {
+          bodyHtml = `
+            <p style="font-size:0.93rem; font-weight:700; color:#334155; margin:8px 0; line-height:1.55;">${m.question}</p>
+            <div class="acct-input-row">
+              <input type="number" id="amk-inp-${m.id}" class="game-input" style="margin:0; flex:1; padding:8px 10px; font-size:0.9rem;" placeholder="重新輸入數字驗算..." onkeydown="if(event.key==='Enter') retryAcctMistakeCalc('${m.id}')" />
+              <button class="btn-3d" style="background:#10b981; border-color:#059669;" onclick="retryAcctMistakeCalc('${m.id}')">再次驗證</button>
+            </div>
+            <div id="amk-fb-${m.id}" style="display:none; margin-top:8px; padding:8px 10px; border-radius:10px; font-size:0.84rem;"></div>
+          `;
+        }
+
+        return `
+          <div class="card mistake-card ${m.corrected ? "corrected" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div>
+                <span class="unit-tag" style="background:#059669;">${m.categoryLabel}</span>
+                <strong style="color:#0f172a; font-size:0.92rem;">${m.title}</strong>
+                ${statusBadge}
+              </div>
+              <button class="btn-3d" style="padding:4px 10px; font-size:0.74rem; background:${m.corrected ? '#f1f5f9' : '#34d399'}; border-color:${m.corrected ? '#cbd5e1' : '#059669'}; color:${m.corrected ? '#475569' : 'white'};" onclick="toggleAcctMistakeCorrected('${m.id}')">
+                ${m.corrected ? "改回待校正" : "手動標記已校正"}
+              </button>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join("");
     }
 
     // 密碼鎖定驗證（已移至全域範圍修復）
