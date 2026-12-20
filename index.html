@@ -1037,33 +1037,35 @@
   </header>
 
 
-  <!-- 倒數複習進度條（跨科目動態分母＋建置中標籤） -->
-  <div id="countdown-progress-panel" class="countdown-progress-wrap">
-    <div class="cp-header">
-      <div class="cp-title">⏳ 116 統測倒數複習進度條</div>
-      <div class="cp-meta" id="cp-active-subjects">已啟用 0/7 科</div>
+  <!-- 倒數複習進度條（僅顯示目前所在科目的進度） -->
+  <div id="countdown-progress-panel" class="countdown-progress-wrap" style="padding:10px 14px;">
+    <div class="cp-header" style="margin-bottom:6px;">
+      <div class="cp-title" id="cp-subj-title" style="font-size:0.92rem;">⏳ 英文 複習進度</div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span id="cp-subj-status"></span>
+        <div class="cp-meta" id="cp-subj-detail">0/0 (0%)</div>
+      </div>
     </div>
-    <div class="cp-dual-bar">
+    <div class="cp-dual-bar" style="margin-bottom:0; gap:8px;">
       <div>
         <div class="cp-mini-label">
-          <span>📅 備戰時間軸</span>
+          <span>📅 116 統測時間軸</span>
           <span id="cp-time-pct">0%</span>
         </div>
-        <div class="progress-track">
+        <div class="progress-track" style="height:8px;">
           <div class="progress-fill" id="cp-time-fill" style="background: linear-gradient(90deg, #fbbf24, #f59e0b);"></div>
         </div>
       </div>
       <div>
         <div class="cp-mini-label">
-          <span>📊 已啟用科目平均進度</span>
-          <span id="cp-avg-pct">0%</span>
+          <span id="cp-subj-bar-label">📘 英文完成度</span>
+          <span id="cp-subj-pct">0%</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="cp-avg-fill"></div>
+        <div class="progress-track" style="height:8px;">
+          <div class="progress-fill" id="cp-subj-fill"></div>
         </div>
       </div>
     </div>
-    <div class="cp-subjects-grid" id="cp-subjects-grid"></div>
   </div>
 
   <div id="subject-english" class="subject-view active">
@@ -2764,10 +2766,9 @@
       ];
     }
 
-    function renderCountdownProgressBar() {
-      const grid = document.getElementById("cp-subjects-grid");
-      if (!grid) return;
+    let currentSubjectKey = "english";
 
+    function renderCountdownProgressBar() {
       const now = new Date();
       const totalSpan = Math.max(1, EXAM_TARGET_DATE - PREP_START_DATE);
       const elapsed = Math.min(Math.max(0, now - PREP_START_DATE), totalSpan);
@@ -2778,43 +2779,39 @@
       if (timeFillEl) timeFillEl.style.width = `${timePct}%`;
 
       const subjects = computeSubjectProgress();
-      const activeSubjects = subjects.filter(s => s.loaded && s.total > 0);
-      const activeCountEl = document.getElementById("cp-active-subjects");
-      if (activeCountEl) activeCountEl.textContent = `已啟用 ${activeSubjects.length}/${subjects.length} 科`;
+      const s = subjects.find(item => item.subjKey === currentSubjectKey) || subjects[0];
+      if (!s) return;
 
-      const avgPct = activeSubjects.length > 0
-        ? Math.round(activeSubjects.reduce((sum, s) => sum + s.pct, 0) / activeSubjects.length)
-        : 0;
-      const avgPctEl = document.getElementById("cp-avg-pct");
-      const avgFillEl = document.getElementById("cp-avg-fill");
-      if (avgPctEl) avgPctEl.textContent = `${avgPct}%`;
-      if (avgFillEl) avgFillEl.style.width = `${avgPct}%`;
+      const titleEl = document.getElementById("cp-subj-title");
+      const labelEl = document.getElementById("cp-subj-bar-label");
+      const detailEl = document.getElementById("cp-subj-detail");
+      const statusEl = document.getElementById("cp-subj-status");
+      const pctEl = document.getElementById("cp-subj-pct");
+      const fillEl = document.getElementById("cp-subj-fill");
 
-      grid.innerHTML = subjects.map(s => {
-        let statusTag = `<span class="cp-status-tag cp-status-missing">資料未載入</span>`;
-        let detailText = "待匯入";
-        if (s.loaded && s.total > 0) {
-          detailText = `${s.done}/${s.total} (${s.pct}%)`;
-          statusTag = s.isPartial
+      if (titleEl) titleEl.textContent = `⏳ ${s.label} 複習進度`;
+      if (labelEl) labelEl.textContent = `${s.label} 完成度`;
+
+      if (!s.loaded || s.total <= 0) {
+        if (statusEl) statusEl.innerHTML = `<span class="cp-status-tag cp-status-missing">資料未載入</span>`;
+        if (detailEl) detailEl.textContent = "待匯入";
+        if (pctEl) pctEl.textContent = "0%";
+        if (fillEl) { fillEl.style.width = "0%"; fillEl.style.background = s.color; }
+      } else {
+        if (statusEl) {
+          statusEl.innerHTML = s.isPartial
             ? `<span class="cp-status-tag cp-status-partial">建置中</span>`
             : `<span class="cp-status-tag cp-status-ready">已就緒</span>`;
         }
-        return `
-          <div class="cp-subj-item" onclick="switchSubject('${s.subjKey}')">
-            <div class="cp-subj-top">
-              <span>${s.label}</span>
-              ${statusTag}
-            </div>
-            <div class="cp-mini-track">
-              <div class="cp-mini-fill" style="width:${s.pct}%; background:${s.color};"></div>
-            </div>
-            <div style="font-size:0.72rem; color:#64748b; font-weight:700; margin-top:4px;">${detailText}</div>
-          </div>
-        `;
-      }).join("");
+        if (detailEl) detailEl.textContent = `${s.done}/${s.total} (${s.pct}%)`;
+        if (pctEl) pctEl.textContent = `${s.pct}%`;
+        if (fillEl) { fillEl.style.width = `${s.pct}%`; fillEl.style.background = s.color; }
+      }
     }
 
     function switchSubject(subj) {
+      currentSubjectKey = subj;
+      renderCountdownProgressBar();
       document.querySelectorAll(".subject-view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".subject-btn").forEach(b => b.classList.remove("active", "active-acct", "active-econ", "active-math", "active-bus", "active-dtech", "active-dapp"));
       const view = document.getElementById("subject-" + subj);
