@@ -848,6 +848,116 @@
       align-items: center;
     }
 
+
+    /* 倒數複習進度條（動態分母＋建置中標籤） */
+    .countdown-progress-wrap {
+      max-width: 680px;
+      margin: 10px auto 12px;
+      background: white;
+      border-radius: 20px;
+      padding: 14px 16px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+    }
+    .cp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cp-title {
+      font-weight: 900;
+      color: #0284c7;
+      font-size: 0.98rem;
+    }
+    .cp-meta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #475569;
+      background: #f0f9ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #bae6fd;
+    }
+    .cp-dual-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cp-mini-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .cp-subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 520px) {
+      .cp-dual-bar, .cp-subjects-grid { grid-template-columns: 1fr; }
+    }
+    .cp-subj-item {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: transform 0.08s;
+    }
+    .cp-subj-item:active { transform: translateY(1px); }
+    .cp-subj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .cp-status-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cp-status-partial {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .cp-status-ready {
+      background: #dcfce7;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+    }
+    .cp-status-missing {
+      background: #ffe4e6;
+      color: #e11d48;
+      border: 1px solid #fda4af;
+    }
+    .cp-mini-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cp-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.3s ease;
+    }
+
     .exp-card {
       display: none;
       margin-top: 10px;
@@ -925,6 +1035,36 @@
       </div>
     </div>
   </header>
+
+
+  <!-- 倒數複習進度條（跨科目動態分母＋建置中標籤） -->
+  <div id="countdown-progress-panel" class="countdown-progress-wrap">
+    <div class="cp-header">
+      <div class="cp-title">⏳ 116 統測倒數複習進度條</div>
+      <div class="cp-meta" id="cp-active-subjects">已啟用 0/7 科</div>
+    </div>
+    <div class="cp-dual-bar">
+      <div>
+        <div class="cp-mini-label">
+          <span>📅 備戰時間軸</span>
+          <span id="cp-time-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="cp-time-fill" style="background: linear-gradient(90deg, #fbbf24, #f59e0b);"></div>
+        </div>
+      </div>
+      <div>
+        <div class="cp-mini-label">
+          <span>📊 已啟用科目平均進度</span>
+          <span id="cp-avg-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="cp-avg-fill"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cp-subjects-grid" id="cp-subjects-grid"></div>
+  </div>
 
   <div id="subject-english" class="subject-view active">
   <div class="tabs">
@@ -1758,6 +1898,7 @@
         learnedSet.add(id);
       }
       localStorage.setItem("learned_vocab", JSON.stringify([...learnedSet]));
+      renderCountdownProgressBar();
       renderVocab();
 
       // 只有在「全部」模式且剛標記為已完成時，檢查當前分頁是否 10 組單字都已完成
@@ -2353,6 +2494,7 @@
         });
       }
       saveMistakes();
+      renderCountdownProgressBar();
     }
 
     function setMistakeFilter(f) {
@@ -2368,6 +2510,7 @@
       if (!m) return;
       m.corrected = !m.corrected;
       saveMistakes();
+      renderCountdownProgressBar();
       renderMistakes();
     }
 
@@ -2379,6 +2522,7 @@
         btn.classList.add("correct");
         m.corrected = true;
         saveMistakes();
+      renderCountdownProgressBar();
         fb.innerHTML = `🎉 答對了！已自動標記為「<strong>✓ 已校正</strong>」<br>${m.exp || ""}`;
         fb.style.background = "#dcfce7";
         fb.style.color = "#065f46";
@@ -2388,6 +2532,7 @@
         btn.classList.add("wrong");
         m.corrected = false;
         saveMistakes();
+      renderCountdownProgressBar();
         fb.innerHTML = `❌ 還差一點，再試一次！<br>${m.exp || ""}`;
         fb.style.background = "#ffe4e6";
         fb.style.color = "#9f1239";
@@ -2412,6 +2557,7 @@
         wrongSet.delete(m.wordId);
         localStorage.setItem("wrong_vocab", JSON.stringify([...wrongSet]));
         saveMistakes();
+      renderCountdownProgressBar();
         fb.innerHTML = `🎉 答對了！中文意思：${m.exp}（已標記「<strong>✓ 已校正</strong>」）`;
         fb.style.background = "#dcfce7";
         fb.style.color = "#065f46";
@@ -2534,6 +2680,138 @@
       });
       const startIdx = (cur - 1) * SUBJECT_PER_PAGE;
       return { items: arr.slice(startIdx, startIdx + SUBJECT_PER_PAGE), startIdx };
+    }
+
+
+    // ============================
+    // 倒數複習進度條（動態分母＋建置中標籤＋防呆）
+    // ============================
+    const EXAM_TARGET_DATE = new Date("2027-04-25T00:00:00+08:00");
+    const PREP_START_DATE = new Date("2026-08-01T00:00:00+08:00");
+    const EXPECTED_THRESHOLDS = {
+      english: 80,
+      accounting: 30,
+      economics: 30,
+      math: 30,
+      bus: 25,
+      dtech: 25,
+      dapp: 25
+    };
+
+    function safeReadRecords(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function computeSubjectProgress() {
+      const engData = window.ENG_DATA || {};
+      const acctData = window.ACCT_DATA || {};
+      const econData = window.ECON_DATA || {};
+      const mathData = window.MATH_DATA || {};
+      const busData = window.BUS_DATA || {};
+      const dtechData = window.DIGI_TECH_DATA || {};
+      const dappData = window.DIGI_APP_DATA || {};
+
+      const engVocabTotal = Array.isArray(engData.vocabData) ? engData.vocabData.length : 0;
+      const engLearnedCount = Math.min(learnedSet.size, engVocabTotal);
+      const engOtherTotal =
+        (Array.isArray(engData.grammarData) ? engData.grammarData.length : 0) +
+        (Array.isArray(engData.clozeSets) ? engData.clozeSets.length : 0) +
+        (Array.isArray(engData.readingSets) ? engData.readingSets.length : 0) +
+        (Array.isArray(engData.reorderSets) ? engData.reorderSets.length : 0) +
+        (Array.isArray(engData.quizQuestions) ? engData.quizQuestions.length : 0);
+      const engTotal = engVocabTotal + engOtherTotal;
+      const engMistakes = safeReadRecords("tvet_mistake_records").filter(m => m.unit !== "accounting" && m.unit !== "economics" && m.unit !== "math" && m.unit !== "bus" && m.unit !== "dtech" && m.unit !== "dapp");
+      const engCorrected = Math.min(engMistakes.filter(m => m.corrected).length, engOtherTotal);
+      const engDone = engLearnedCount + engCorrected;
+
+      const buildChoiceSubj = (key, label, subjKey, dataObj, arrays, storageKey, color) => {
+        const loaded = Boolean(dataObj && Object.keys(dataObj).length > 0);
+        const total = arrays.reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
+        const recs = safeReadRecords(storageKey);
+        const corrected = Math.min(recs.filter(m => m.corrected).length, total);
+        const metaStatus = dataObj && dataObj.meta && dataObj.meta.status;
+        const isPartial = loaded && (metaStatus === "partial" || total < (EXPECTED_THRESHOLDS[key] || 20));
+        return {
+          key, subjKey, label, loaded, total, done: corrected,
+          pct: total > 0 ? Math.round((corrected / total) * 100) : 0,
+          isPartial, color
+        };
+      };
+
+      return [
+        {
+          key: "english",
+          subjKey: "english",
+          label: "📘 英文",
+          loaded: engTotal > 0,
+          total: engTotal,
+          done: engDone,
+          pct: engTotal > 0 ? Math.round((engDone / engTotal) * 100) : 0,
+          isPartial: engTotal > 0 && ((engData.meta && engData.meta.status === "partial") || engTotal < EXPECTED_THRESHOLDS.english),
+          color: "#0284c7"
+        },
+        buildChoiceSubj("accounting", "📗 會計學", "accounting", acctData, [acctData.acctBasicsData, acctData.acctPastData], "acct_mistake_records", "#059669"),
+        buildChoiceSubj("economics", "📙 經濟學", "economics", econData, [econData.econPastData], "econ_mistake_records", "#d97706"),
+        buildChoiceSubj("math", "🧮 數學", "math", mathData, [mathData.mathBasicsData, mathData.mathPastData], "math_mistake_records", "#7c3aed"),
+        buildChoiceSubj("bus", "🏪 商業概論", "bus", busData, [busData.busPastData], "bus_mistake_records", "#db2777"),
+        buildChoiceSubj("dtech", "💻 數位科技概論", "dtech", dtechData, [dtechData.digiTechPastData], "dtech_mistake_records", "#0284c7"),
+        buildChoiceSubj("dapp", "🛠️ 數位科技應用", "dapp", dappData, [dappData.digiAppPastData], "dapp_mistake_records", "#0d9488")
+      ];
+    }
+
+    function renderCountdownProgressBar() {
+      const grid = document.getElementById("cp-subjects-grid");
+      if (!grid) return;
+
+      const now = new Date();
+      const totalSpan = Math.max(1, EXAM_TARGET_DATE - PREP_START_DATE);
+      const elapsed = Math.min(Math.max(0, now - PREP_START_DATE), totalSpan);
+      const timePct = Math.round((elapsed / totalSpan) * 100);
+      const timePctEl = document.getElementById("cp-time-pct");
+      const timeFillEl = document.getElementById("cp-time-fill");
+      if (timePctEl) timePctEl.textContent = `${timePct}%`;
+      if (timeFillEl) timeFillEl.style.width = `${timePct}%`;
+
+      const subjects = computeSubjectProgress();
+      const activeSubjects = subjects.filter(s => s.loaded && s.total > 0);
+      const activeCountEl = document.getElementById("cp-active-subjects");
+      if (activeCountEl) activeCountEl.textContent = `已啟用 ${activeSubjects.length}/${subjects.length} 科`;
+
+      const avgPct = activeSubjects.length > 0
+        ? Math.round(activeSubjects.reduce((sum, s) => sum + s.pct, 0) / activeSubjects.length)
+        : 0;
+      const avgPctEl = document.getElementById("cp-avg-pct");
+      const avgFillEl = document.getElementById("cp-avg-fill");
+      if (avgPctEl) avgPctEl.textContent = `${avgPct}%`;
+      if (avgFillEl) avgFillEl.style.width = `${avgPct}%`;
+
+      grid.innerHTML = subjects.map(s => {
+        let statusTag = `<span class="cp-status-tag cp-status-missing">資料未載入</span>`;
+        let detailText = "待匯入";
+        if (s.loaded && s.total > 0) {
+          detailText = `${s.done}/${s.total} (${s.pct}%)`;
+          statusTag = s.isPartial
+            ? `<span class="cp-status-tag cp-status-partial">建置中</span>`
+            : `<span class="cp-status-tag cp-status-ready">已就緒</span>`;
+        }
+        return `
+          <div class="cp-subj-item" onclick="switchSubject('${s.subjKey}')">
+            <div class="cp-subj-top">
+              <span>${s.label}</span>
+              ${statusTag}
+            </div>
+            <div class="cp-mini-track">
+              <div class="cp-mini-fill" style="width:${s.pct}%; background:${s.color};"></div>
+            </div>
+            <div style="font-size:0.72rem; color:#64748b; font-weight:700; margin-top:4px;">${detailText}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function switchSubject(subj) {
@@ -2755,6 +3033,7 @@
         });
       }
       saveAcctMistakes();
+      renderCountdownProgressBar();
     }
 
     function setAcctMistakeFilter(f) {
@@ -2770,6 +3049,7 @@
       if (!m) return;
       m.corrected = !m.corrected;
       saveAcctMistakes();
+      renderCountdownProgressBar();
       renderAcctMistakes();
     }
 
@@ -2781,6 +3061,7 @@
         btn.classList.add("correct");
         m.corrected = true;
         saveAcctMistakes();
+      renderCountdownProgressBar();
         fb.innerHTML = `🎉 驗證通過！已自動標記為「<strong>✓ 已校正</strong>」<br>${m.exp || ""}`;
         fb.style.background = "#dcfce7";
         fb.style.color = "#065f46";
@@ -2790,6 +3071,7 @@
         btn.classList.add("wrong");
         m.corrected = false;
         saveAcctMistakes();
+      renderCountdownProgressBar();
         fb.innerHTML = `❌ 還是錯的喔，再看一次解析！<br>${m.exp || ""}`;
         fb.style.background = "#ffe4e6";
         fb.style.color = "#9f1239";
@@ -2809,6 +3091,7 @@
       if (val === m.ans) {
         m.corrected = true;
         saveAcctMistakes();
+      renderCountdownProgressBar();
         fb.innerHTML = `🎉 計算正確 ($${m.ans.toLocaleString()})！已自動標記為「<strong>✓ 已校正</strong>」`;
         fb.style.background = "#dcfce7";
         fb.style.color = "#065f46";
@@ -2816,6 +3099,7 @@
       } else {
         m.corrected = false;
         saveAcctMistakes();
+      renderCountdownProgressBar();
         fb.innerHTML = `❌ 金額不太對喔！提示：${m.hint}`;
         fb.style.background = "#ffe4e6";
         fb.style.color = "#9f1239";
@@ -3001,6 +3285,7 @@
         });
       }
       saveEconMistakes();
+      renderCountdownProgressBar();
     }
 
     function setEconMistakeFilter(f) {
@@ -3016,6 +3301,7 @@
       if (!m) return;
       m.corrected = !m.corrected;
       saveEconMistakes();
+      renderCountdownProgressBar();
       renderEconMistakes();
     }
 
@@ -3027,6 +3313,7 @@
         btn.classList.add("correct");
         m.corrected = true;
         saveEconMistakes();
+      renderCountdownProgressBar();
         renderExplainBox(fb, true, "驗證通過！已自動標記為「✓ 已校正」", [
           `<strong>正確選項：</strong>${m.options[m.ans]}`,
           `<strong>白話判斷步驟：</strong>${m.exp || ""}`
@@ -3036,6 +3323,7 @@
         btn.classList.add("wrong");
         m.corrected = false;
         saveEconMistakes();
+      renderCountdownProgressBar();
         renderExplainBox(fb, false, "還是錯的喔，再看一次白話步驟：", [
           `<strong>正確選項：</strong>${m.options[m.ans]}`,
           `<strong>白話判斷步驟：</strong>${m.exp || ""}`
@@ -3264,6 +3552,7 @@
         });
       }
       saveMathMistakes();
+      renderCountdownProgressBar();
     }
 
     function setMathMistakeFilter(f) {
@@ -3279,6 +3568,7 @@
       if (!m) return;
       m.corrected = !m.corrected;
       saveMathMistakes();
+      renderCountdownProgressBar();
       renderMathMistakes();
     }
 
@@ -3290,6 +3580,7 @@
         btn.classList.add("correct");
         m.corrected = true;
         saveMathMistakes();
+      renderCountdownProgressBar();
         renderExplainBox(fb, true, "驗證通過！已自動標記為「✓ 已校正」", [
           `<strong>正確選項：</strong>${m.options[m.ans]}`,
           `<strong>白話判斷步驟：</strong>${m.exp || ""}`
@@ -3299,6 +3590,7 @@
         btn.classList.add("wrong");
         m.corrected = false;
         saveMathMistakes();
+      renderCountdownProgressBar();
         renderExplainBox(fb, false, "還是錯的喔，再看一次白話步驟：", [
           `<strong>正確選項：</strong>${m.options[m.ans]}`,
           `<strong>白話判斷步驟：</strong>${m.exp || ""}`
@@ -3317,6 +3609,7 @@
       if (val === m.ans) {
         m.corrected = true;
         saveMathMistakes();
+      renderCountdownProgressBar();
         renderExplainBox(fb, true, `計算正確 (${m.ans})！已自動標記為「✓ 已校正」`, [
           `<strong>白話提示：</strong>${m.hint}`
         ]);
@@ -3324,6 +3617,7 @@
       } else {
         m.corrected = false;
         saveMathMistakes();
+      renderCountdownProgressBar();
         renderExplainBox(fb, false, "數字不太對喔，再算一次：", [
           `<strong>白話提示：</strong>${m.hint}`
         ]);
@@ -3422,6 +3716,7 @@
       if (ex) { ex.corrected = false; ex.timestamp = Date.now(); }
       else { busMistakeRecords.unshift({ ...entry, corrected: false, timestamp: Date.now() }); }
       saveBusMistakes();
+      renderCountdownProgressBar();
     }
     function setBusMistakeFilter(f) {
       busMistakeFilter = f;
@@ -3511,6 +3806,7 @@
       if (ex) { ex.corrected = false; ex.timestamp = Date.now(); }
       else { dtechMistakeRecords.unshift({ ...entry, corrected: false, timestamp: Date.now() }); }
       saveDtechMistakes();
+      renderCountdownProgressBar();
     }
     function setDtechMistakeFilter(f) {
       dtechMistakeFilter = f;
@@ -3600,6 +3896,7 @@
       if (ex) { ex.corrected = false; ex.timestamp = Date.now(); }
       else { dappMistakeRecords.unshift({ ...entry, corrected: false, timestamp: Date.now() }); }
       saveDappMistakes();
+      renderCountdownProgressBar();
     }
     function setDappMistakeFilter(f) {
       dappMistakeFilter = f;
@@ -3700,6 +3997,7 @@
     }
 
     initAppLock();
+    renderCountdownProgressBar();
     renderVocab();
     renderGrammar();
     renderCloze();
