@@ -72,7 +72,21 @@ window.ENG_DATA = {
       { id: "v_contain", word: "contain", phonetic: "/kənˈten/", pos: ["v."], meaning: "包含；含有", forms: ["contain", "contained", "contained"], years: [114], en: "The truth is e-cigarettes contain nicotine.", zh: "事實上電子煙含有尼古丁。", tip: "常用於說明成分（contain + 成分名詞）。" },
       { id: "w_addiction", word: "addiction", phonetic: "/əˈdɪkʃən/", pos: ["n."], meaning: "上癮；沉迷", forms: null, years: [114], en: "Nicotine can lead to addiction and lung damage.", zh: "尼古丁可能導致上癮與肺部受損。", tip: "lead to addiction = 導致上癮。" },
       { id: "v_ban", word: "ban", phonetic: "/bæn/", pos: ["v.", "n."], meaning: "禁止；禁令", forms: ["ban", "banned", "banned"], years: [114], en: "Taiwan’s government banned e-cigarettes starting in 2023.", zh: "台灣政府自 2023 年起禁止電子煙。", tip: "短母音字尾，過去式要雙寫 n 加 -ed（banned）。" },
-      { id: "v_isolate", word: "isolate", phonetic: "/ˈaɪsəˌlet/", pos: ["v."], meaning: "分離；孤立；隔離", forms: ["isolate", "isolated", "isolated"], years: [114], en: "A supercomputer helped scientists isolate the spike protein.", zh: "超級電腦幫助科學家分離出棘蛋白。", tip: "字尾有 e 直接加 -d。" }
+      { id: "v_isolate", word: "isolate", phonetic: "/ˈaɪsəˌlet/", pos: ["v."], meaning: "分離；孤立；隔離", forms: ["isolate", "isolated", "isolated"], years: [114], en: "A supercomputer helped scientists isolate the spike protein.", zh: "超級電腦幫助科學家分離出棘蛋白。", tip: "字尾有 e 直接加 -d。" },
+
+      // 第 5 批：111–115 年字彙、對話與閱讀補充高頻單字 (12 個)
+      { id: "v_chase", word: "chase", phonetic: "/tʃes/", pos: ["v.", "n."], meaning: "追逐；追趕", forms: ["chase", "chased", "chased"], years: [111], en: "The police chased the bank robber through the streets.", zh: "警方在街上追捕這名銀行搶匪。", tip: "111 統測同義字：pursue = chase。" },
+      { id: "w_thoroughly", word: "thoroughly", phonetic: "/ˈθɝolɪ/", pos: ["adv."], meaning: "徹底地；完全地", forms: null, years: [111], en: "I looked through the records thoroughly.", zh: "我徹底翻閱了這些紀錄。", tip: "111 統測同義字：extensively = thoroughly。" },
+      { id: "w_seriously", word: "seriously", phonetic: "/ˈsɪrɪəslɪ/", pos: ["adv."], meaning: "嚴重地；嚴肅地", forms: null, years: [112], en: "William’s mother was seriously hurt in the car accident.", zh: "威廉的母親在車禍中嚴重受傷。", tip: "112 統測同義字：seriously = badly（嚴重地）。" },
+      { id: "w_extra", word: "extra", phonetic: "/ˈɛkstrə/", pos: ["adj."], meaning: "額外的；多餘的", forms: null, years: [112], en: "I don’t have any extra money to lend you.", zh: "我沒有多餘的錢可以借你。", tip: "112 統測同義字：spare = extra。" },
+      { id: "w_skillfully", word: "skillfully", phonetic: "/ˈskɪlfəlɪ/", pos: ["adv."], meaning: "熟練地；靈巧地", forms: null, years: [113], en: "Amy could still play the violin as skillfully as before.", zh: "艾美還是能像以前一樣熟練地拉小提琴。", tip: "113 統測同義字：skillfully = smoothly。" },
+      { id: "w_beat", word: "beat", phonetic: "/bit/", pos: ["v."], meaning: "擊敗；克服", forms: ["beat", "beat", "beaten"], years: [113], en: "May has to beat her fear of flying.", zh: "梅必須克服搭機恐懼。", tip: "113 統測同義字：conquer = beat（注意三態 beat-beat-beaten）。" },
+      { id: "w_obviously", word: "obviously", phonetic: "/ˈɑbvɪəslɪ/", pos: ["adv."], meaning: "明顯地；顯然地", forms: null, years: [114], en: "Obviously, she thought I had forgotten her name.", zh: "顯然地，她以為我忘記她的名字了。", tip: "114 統測同義字：apparently = obviously。" },
+      { id: "v_draw", word: "draw", phonetic: "/drɔ/", pos: ["v."], meaning: "畫；吸引", forms: ["draw", "drew", "drawn"], years: [114], en: "This child is using colored chalks to draw pictures.", zh: "這名小孩正用彩色粉筆畫圖。", tip: "ABC 不規則動詞：draw - drew - drawn。" },
+      { id: "w_tough", word: "tough", phonetic: "/tʌf/", pos: ["adj."], meaning: "艱難的；棘手的", forms: null, years: [115], en: "Guiding ships into the port in big waves is a tough job.", zh: "在大浪中引導船隻進港是一份艱難的工作。", tip: "115 克漏字高頻字！表示困難、高風險。" },
+      { id: "w_rewarding", word: "rewarding", phonetic: "/rɪˈwɔrdɪŋ/", pos: ["adj."], meaning: "有回報的；值得做的", forms: null, years: [115], en: "Many women have proved seafaring can be a rewarding career.", zh: "許多女性證明航海可以是一份值得做的事業。", tip: "reward(回報) + -ing。" },
+      { id: "w_commute", word: "commute", phonetic: "/kəˈmjut/", pos: ["v.", "n."], meaning: "通勤", forms: ["commute", "commuted", "commuted"], years: [115], en: "More people now commute between Tamsui and Bali.", zh: "現在越來越多人往返淡水與八里通勤。", tip: "115 淡江大橋克漏字必背字！" },
+      { id: "v_appreciate", word: "appreciate", phonetic: "/əˈpriʃɪˌet/", pos: ["v."], meaning: "欣賞；感激", forms: ["appreciate", "appreciated", "appreciated"], years: [115], en: "Visitors can appreciate the riverside views here.", zh: "遊客可以在這裡欣賞河岸風景。", tip: "兩種意思都要背：感激（人）／欣賞（風景、藝術）。" }
     ],
 
   grammarData: [
@@ -262,6 +276,54 @@ window.ENG_DATA = {
             voice: "解題技巧三，主旨總結。整篇文章介紹超級電腦在疫情、農業與氣象的應用，所以主旨是超級電腦的用途與影響。"
           }
         ]
+      },
+      {
+        title: "115 統測精選：航海女力（台灣女性船長與引水人）",
+        en: "May 18 is International Day for Women in Maritime, which recognizes the importance of women in the ocean transport industry. In Taiwan, women represent only 4% of seafarers. Among the 260 women seafarers, Huang Chao-ling is Taiwan’s first and only female harbor pilot. She guides ships safely in and out of the port, which is a tough job that requires taking risks. Another front-runner is Lin Chia-ling, Taiwan’s first woman oil tanker captain. Today, the maritime industry is working to create a gender-friendly workplace. Such efforts are seeing results, with the number of Taiwanese women captains standing at 22 in 2024, up from 6 about ten years ago.",
+        zh: "5 月 18 日是國際海事女性日，肯定女性在海運產業的重要性。在台灣，女性僅佔航海人員的 4%。在這 260 名女性航海人員中，黃昭玲是台灣第一位也是唯一的女性引水人，引導船隻安全進出港口，這是一份需要承擔風險的艱難工作。另一位先驅是台灣第一位女性油輪船長林嘉玲。如今海運業正致力打造性別友善職場，成果顯著，台灣女性船長人數在 2024 年已達 22 人，較約十年前的 6 人大幅成長。",
+        questions: [
+          {
+            num: 22,
+            q: "Why is Huang Chao-ling’s job as a harbor pilot considered a “tough” job?",
+            options: ["(A) Because it is only a part-time job.", "(B) Because it requires taking risks.", "(C) Because she works far from the ocean.", "(D) Because no ships enter the port."],
+            ans: 1,
+            exp: "原文明確指出 which is a tough job that requires taking risks（這是一份需要承擔風險的艱難工作）。"
+          },
+          {
+            num: 24,
+            q: "How many Taiwanese women captains were there in 2024?",
+            options: ["(A) 4", "(B) 6", "(C) 22", "(D) 260"],
+            ans: 2,
+            exp: "原文最後一句寫出 with the number of Taiwanese women captains standing at 22 in 2024（2024 年台灣女性船長人數為 22 人）。"
+          },
+          {
+            num: 25,
+            q: "What is the maritime industry working to do today?",
+            options: ["(A) To reduce the number of ships", "(B) To create a gender-friendly workplace", "(C) To replace captains with robots", "(D) To stop women from entering ports"],
+            ans: 1,
+            exp: "原文寫道 Today, the maritime industry is working to create a gender-friendly workplace（致力打造性別友善職場）。"
+          }
+        ],
+        skills: [
+          {
+            label: "① 抓主旨與節日意義（第一句）",
+            highlight: "May 18 is International Day for Women in Maritime, which recognizes the importance of women in the ocean transport industry.",
+            explain: "看到節日名稱加上 which recognizes...，立刻知道這篇文章在介紹「女性在海運產業的重要性與成就」。",
+            voice: "解題技巧一，抓主旨與節日意義。第一句提到國際海事女性日，肯定女性在海運業的重要性，這就是整篇文章的核心主題。"
+          },
+          {
+            label: "② 人物與職稱對照（黃昭玲 vs. 林嘉玲）",
+            highlight: "Huang Chao-ling is Taiwan’s first and only female harbor pilot.",
+            explain: "文章舉兩位代表人物：黃昭玲是「引水人（harbor pilot）」；林嘉玲是「油輪船長（oil tanker captain）」。作答時別把兩人的職稱搞混！",
+            voice: "解題技巧二，人物與職稱對照。黃昭玲是台灣唯一的女性引水人，林嘉玲則是第一位女性油輪船長，閱讀時要把人名跟職稱連起來。"
+          },
+          {
+            label: "③ 數字成長比較（up from 6 to 22）",
+            highlight: "the number of Taiwanese women captains standing at 22 in 2024, up from 6 about ten years ago.",
+            explain: "看到 standing at 22（目前 22 人），up from 6（從 6 人上升），這類「前後數字變化」是統測最愛考的細節題！",
+            voice: "解題技巧三，數字成長比較。看到二十二人，而且是從十年前的六人上升，就知道這是考性別友善職場的成果。"
+          }
+        ]
       }
     ],
 
@@ -307,7 +369,16 @@ window.ENG_DATA = {
       { q: "113 統測：It is ______ for drivers not to stop at the crosswalk and allow walkers to cross first.", options: ["illegal", "national", "political", "unusual"], ans: 0, exp: "against the law（違法）同義字為 illegal。" },
       { q: "114 統測：The room was so ______ that I couldn’t even find space for these new chairs.", options: ["available", "crowded", "empty", "positive"], ans: 1, exp: "couldn’t find space（找不到空間）代表房間很擁擠 crowded。" },
       { q: "115 統測：Weather forecasts for one or two days ahead are quite ______, providing correct weather information.", options: ["accurate", "doubtful", "false", "inferior"], ans: 0, exp: "providing correct information（提供正確資訊）代表相當準確 accurate。" },
-      { q: "115 統測：In order to ______ more customers, the bakery café offers a 20% discount.", options: ["attract", "blame", "excuse", "prevent"], ans: 0, exp: "提供折扣是為了「吸引（attract）」更多顧客。" }
+      { q: "115 統測：In order to ______ more customers, the bakery café offers a 20% discount.", options: ["attract", "blame", "excuse", "prevent"], ans: 0, exp: "提供折扣是為了「吸引（attract）」更多顧客。" },
+      // 112–115 統測對話題 (Dialogue) 精選
+      { q: "115 對話題｜Clerk: That’ll be NT$ 350. ______  Customer: No, just the charger.", options: ["(A) Is that all?", "(B) Anything else?", "(C) Cash or credit card?", "(D) It works well, right?"], ans: 1, exp: "顧客回答「No, just the charger.（不，只要充電器就好）」，代表店員剛剛是在問「還需要別的東西嗎？（Anything else?）」。" },
+      { q: "114 對話題｜Dad: If you use the phone too much, you might hurt your eyes.  Son: ______  Dad: Yeah, let’s go jogging.", options: ["(A) Then I should use it less.", "(B) Should I use a new phone?", "(C) Do you like to watch videos?", "(D) So you should play online games."], ans: 0, exp: "爸爸提醒滑太多會傷眼，後面又接著說「好啊，我們去慢跑」，代表兒子是回應「那我應該少用一點（Then I should use it less.）」。" },
+      { q: "114 對話題｜Jack: Really? Edison didn’t invent the light bulb? ______  Paul: Humphry Davy created the first electric light.", options: ["(A) Who finally switched it off?", "(B) Then who came up with it first?", "(C) Who bought the first light bulb?", "(D) Who did he invite home?"], ans: 1, exp: "保羅接著回答誰發明了第一個電燈，所以傑克是在問「那最初是誰想出來的？（Then who came up with it first?）」。" },
+      { q: "113 對話題｜Customer: I can’t use chopsticks. Can I have a fork, please?  Stall owner: ______  Customer: Thank you.", options: ["(A) You’re very welcome.", "(B) Of course, here you go.", "(C) Oyster is also delicious.", "(D) Sure, we have instant noodles."], ans: 1, exp: "客人要求拿叉子，老闆答應並遞上時要用「Of course, here you go.（當然，給你）」。" },
+      { q: "113 對話題｜Tina: An old friend is coming tomorrow.  Mike: ______  Tina: He wants to tell me about his girlfriend.", options: ["(A) How old is he?", "(B) Why is he coming?", "(C) When will you see him?", "(D) Who was he looking for?"], ans: 1, exp: "蒂娜回答「他想跟我講他女友的事（來訪原因）」，所以麥克問的是「他為什麼要來？（Why is he coming?）」。" },
+      { q: "112 對話題｜Roy: You mean da Vinci’s Mona Lisa?  Jane: ______ I saw it at the Louvre.", options: ["(A) No way!", "(B) That’s the one.", "(C) You’re lucky!", "(D) Don’t mention it."], ans: 1, exp: "羅伊確認是不是達文西的《蒙娜麗莎》，珍回答「沒錯，就是那幅（That’s the one.）」。" },
+      { q: "112 對話題｜Anita: I really want to try their Peking duck. ______  Sergio: Once in a long while.", options: ["(A) Is it far away from here?", "(B) Does it really taste good?", "(C) Have you ever been there?", "(D) Do you still go there often?"], ans: 3, exp: "賽吉歐回答「很久才去一次（Once in a long while.）」屬於頻率，因此問句要問「你現在還常去嗎？（Do you still go there often?）」。" },
+      { q: "111 字彙題｜To ease his pressure, Mr. Hung decided to listen to bedtime music for ______.", options: ["(A) presentation", "(B) publication", "(C) relaxation", "(D) reputation"], ans: 2, exp: "「為了舒緩壓力（ease his pressure）」，聽睡前音樂是為了「放鬆（relaxation）」。" }
     ],
 
   clozeSets: [
