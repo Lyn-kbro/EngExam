@@ -750,10 +750,14 @@
     .subject-nav {
       max-width: 680px;
       margin: 10px auto 0;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
       gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
     }
+    .subject-nav::-webkit-scrollbar { display: none; }
+    .subject-nav .subject-btn { flex: 0 0 auto; white-space: nowrap; }
     .subject-btn {
       padding: 8px 10px;
       border-radius: 14px;
@@ -788,6 +792,21 @@
     .subject-btn.active-math {
       background: #8b5cf6;
       border-color: #7c3aed;
+      color: white;
+    }
+    .subject-btn.active-bus {
+      background: #ec4899;
+      border-color: #db2777;
+      color: white;
+    }
+    .subject-btn.active-dtech {
+      background: #0ea5e9;
+      border-color: #0284c7;
+      color: white;
+    }
+    .subject-btn.active-dapp {
+      background: #14b8a6;
+      border-color: #0d9488;
       color: white;
     }
     .subject-view { display: none; }
@@ -893,6 +912,9 @@
       <button class="subject-btn" id="subj-btn-accounting" onclick="switchSubject('accounting')">📗 會計學</button>
       <button class="subject-btn" id="subj-btn-economics" onclick="switchSubject('economics')">📙 經濟學</button>
       <button class="subject-btn" id="subj-btn-math" onclick="switchSubject('math')">🧮 數學</button>
+      <button class="subject-btn" id="subj-btn-bus" onclick="switchSubject('bus')">🏪 商業概論</button>
+      <button class="subject-btn" id="subj-btn-dtech" onclick="switchSubject('dtech')">💻 數位科技概論</button>
+      <button class="subject-btn" id="subj-btn-dapp" onclick="switchSubject('dapp')">🛠️ 數位科技應用</button>
     </div>
     <div class="voice-bar">
       <span style="color:#0284c7; font-weight:800;">🎙️ 語速：<span id="voice-name" style="font-weight:600; color:#64748b;">偵測真人語音中</span></span>
@@ -1010,6 +1032,9 @@
         <button class="filter-pill" id="mk-filter-accounting" onclick="setMistakeFilter('accounting')">會計</button>
         <button class="filter-pill" id="mk-filter-economics" onclick="setMistakeFilter('economics')">經濟</button>
         <button class="filter-pill" id="mk-filter-math" onclick="setMistakeFilter('math')">數學</button>
+        <button class="filter-pill" id="mk-filter-bus" onclick="setMistakeFilter('bus')">商概</button>
+        <button class="filter-pill" id="mk-filter-dtech" onclick="setMistakeFilter('dtech')">數科概</button>
+        <button class="filter-pill" id="mk-filter-dapp" onclick="setMistakeFilter('dapp')">數科應</button>
       </div>
 
       <div id="mistakes-list"></div>
@@ -1208,6 +1233,174 @@
     </div>
   </div><!-- /#subject-math -->
 
+  <!-- ============================
+       商業概論科目頁面（比照經濟架構：歷屆真題 / 觀念陷阱破案 / 商概錯題本）
+       ============================ -->
+  <div id="subject-bus" class="subject-view">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchBusTab('bus-past', this)">📝 歷屆真題 (111–115)</button>
+      <button class="tab-btn" onclick="switchBusTab('bus-traps', this)">🔍 觀念陷阱破案</button>
+      <button class="tab-btn" onclick="switchBusTab('bus-mistakes', this); renderBusMistakes();">❌ 商概錯題本 (<span id="bus-mistake-count">0</span>)</button>
+    </div>
+    <div class="container">
+      <div id="bus-past" class="bus-section">
+        <div class="progress-dashboard" style="border-color:#f9a8d4;">
+          <div style="font-weight:900; color:#db2777; font-size:1rem;">📝 商業概論歷屆真題精選（111–115）</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">資料來源：111–115 年統測商管群專業科目(一) 商業概論歷屆試題</div>
+        </div>
+        <div id="bus-past-list"></div>
+      </div>
+
+      <div id="bus-traps" class="bus-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fde68a;">
+          <div style="font-weight:900; color:#d97706; font-size:1rem;">🔍 統測商業概論最愛考的觀念陷阱</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">先把「容易搞混」的商業模式與法律年限記起來，考試秒殺選擇題！</div>
+        </div>
+        <div id="bus-traps-list"></div>
+      </div>
+
+      <div id="bus-mistakes" class="bus-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fda4af;">
+          <div class="stat-row">
+            <div class="stat-box" style="background:#ffe4e6;">
+              <div class="stat-num" id="bmk-stat-pending" style="color:#e11d48;">0</div>
+              <div class="stat-label">待校正錯題</div>
+            </div>
+            <div class="stat-box" style="background:#dcfce7;">
+              <div class="stat-num" id="bmk-stat-corrected" style="color:#059669;">0</div>
+              <div class="stat-label">已校正學會</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="bmk-stat-total">0</div>
+              <div class="stat-label">累計商概錯題</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="bmk-progress-fill"></div></div>
+        </div>
+
+        <div class="filter-pill-row">
+          <button class="filter-pill active" id="bmk-filter-all" onclick="setBusMistakeFilter('all')">全部</button>
+          <button class="filter-pill" id="bmk-filter-pending" onclick="setBusMistakeFilter('pending')">待校正</button>
+          <button class="filter-pill" id="bmk-filter-corrected" onclick="setBusMistakeFilter('corrected')">已校正</button>
+        </div>
+
+        <div id="bus-mistakes-list"></div>
+      </div>
+    </div>
+  </div><!-- /#subject-bus -->
+
+  <!-- ============================
+       數位科技概論科目頁面（比照經濟架構：歷屆真題 / 觀念陷阱破案 / 數科概錯題本）
+       ============================ -->
+  <div id="subject-dtech" class="subject-view">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchDtechTab('dtech-past', this)">📝 歷屆真題 (111–115)</button>
+      <button class="tab-btn" onclick="switchDtechTab('dtech-traps', this)">🔍 觀念陷阱破案</button>
+      <button class="tab-btn" onclick="switchDtechTab('dtech-mistakes', this); renderDtechMistakes();">❌ 數科概錯題本 (<span id="dtech-mistake-count">0</span>)</button>
+    </div>
+    <div class="container">
+      <div id="dtech-past" class="dtech-section">
+        <div class="progress-dashboard" style="border-color:#7dd3fc;">
+          <div style="font-weight:900; color:#0284c7; font-size:1rem;">📝 數位科技概論歷屆真題精選（111–115）</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">資料來源：111–115 年統測商管群專業科目(一) 數位科技概論歷屆試題</div>
+        </div>
+        <div id="dtech-past-list"></div>
+      </div>
+
+      <div id="dtech-traps" class="dtech-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fde68a;">
+          <div style="font-weight:900; color:#d97706; font-size:1rem;">🔍 統測數位科技概論最愛考的觀念陷阱</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">資安加解密、雲端模式與網路協定口訣，一次搞定！</div>
+        </div>
+        <div id="dtech-traps-list"></div>
+      </div>
+
+      <div id="dtech-mistakes" class="dtech-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fda4af;">
+          <div class="stat-row">
+            <div class="stat-box" style="background:#ffe4e6;">
+              <div class="stat-num" id="dtmk-stat-pending" style="color:#e11d48;">0</div>
+              <div class="stat-label">待校正錯題</div>
+            </div>
+            <div class="stat-box" style="background:#dcfce7;">
+              <div class="stat-num" id="dtmk-stat-corrected" style="color:#059669;">0</div>
+              <div class="stat-label">已校正學會</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="dtmk-stat-total">0</div>
+              <div class="stat-label">累計數科概錯題</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="dtmk-progress-fill"></div></div>
+        </div>
+
+        <div class="filter-pill-row">
+          <button class="filter-pill active" id="dtmk-filter-all" onclick="setDtechMistakeFilter('all')">全部</button>
+          <button class="filter-pill" id="dtmk-filter-pending" onclick="setDtechMistakeFilter('pending')">待校正</button>
+          <button class="filter-pill" id="dtmk-filter-corrected" onclick="setDtechMistakeFilter('corrected')">已校正</button>
+        </div>
+
+        <div id="dtech-mistakes-list"></div>
+      </div>
+    </div>
+  </div><!-- /#subject-dtech -->
+
+  <!-- ============================
+       數位科技應用科目頁面（比照經濟架構：歷屆真題 / 觀念陷阱破案 / 數科應錯題本）
+       ============================ -->
+  <div id="subject-dapp" class="subject-view">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchDappTab('dapp-past', this)">📝 歷屆真題 (111–115)</button>
+      <button class="tab-btn" onclick="switchDappTab('dapp-traps', this)">🔍 觀念陷阱破案</button>
+      <button class="tab-btn" onclick="switchDappTab('dapp-mistakes', this); renderDappMistakes();">❌ 數科應錯題本 (<span id="dapp-mistake-count">0</span>)</button>
+    </div>
+    <div class="container">
+      <div id="dapp-past" class="dapp-section">
+        <div class="progress-dashboard" style="border-color:#5eead4;">
+          <div style="font-weight:900; color:#0d9488; font-size:1rem;">📝 數位科技應用歷屆真題精選（111–115）</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">資料來源：111–115 年統測商管群專業科目(一) 數位科技應用歷屆試題</div>
+        </div>
+        <div id="dapp-past-list"></div>
+      </div>
+
+      <div id="dapp-traps" class="dapp-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fde68a;">
+          <div style="font-weight:900; color:#d97706; font-size:1rem;">🔍 統測數位科技應用最愛考的觀念陷阱</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">Word / Excel / PowerPoint 實作與影像格式重點速記！</div>
+        </div>
+        <div id="dapp-traps-list"></div>
+      </div>
+
+      <div id="dapp-mistakes" class="dapp-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fda4af;">
+          <div class="stat-row">
+            <div class="stat-box" style="background:#ffe4e6;">
+              <div class="stat-num" id="damk-stat-pending" style="color:#e11d48;">0</div>
+              <div class="stat-label">待校正錯題</div>
+            </div>
+            <div class="stat-box" style="background:#dcfce7;">
+              <div class="stat-num" id="damk-stat-corrected" style="color:#059669;">0</div>
+              <div class="stat-label">已校正學會</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="damk-stat-total">0</div>
+              <div class="stat-label">累計數科應錯題</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="damk-progress-fill"></div></div>
+        </div>
+
+        <div class="filter-pill-row">
+          <button class="filter-pill active" id="damk-filter-all" onclick="setDappMistakeFilter('all')">全部</button>
+          <button class="filter-pill" id="damk-filter-pending" onclick="setDappMistakeFilter('pending')">待校正</button>
+          <button class="filter-pill" id="damk-filter-corrected" onclick="setDappMistakeFilter('corrected')">已校正</button>
+        </div>
+
+        <div id="dapp-mistakes-list"></div>
+      </div>
+    </div>
+  </div><!-- /#subject-dapp -->
+
   <div class="modal-overlay" id="modal"  onclick="closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 id="modal-title" style="margin:0 0 8px; color:#0284c7;"></h3>
@@ -1221,6 +1414,9 @@
   <script src="acct_data.js"></script>
   <script src="econ_data.js"></script>
   <script src="math_data.js"></script>
+  <script src="bus_data.js"></script>
+  <script src="digi_tech_data.js"></script>
+  <script src="digi_app_data.js"></script>
   <script>
     let currentRate = 0.68;
     let selectedVoice = null;
@@ -1892,6 +2088,9 @@
       renderQuiz();
     updateEconMistakeCount();
     updateMathMistakeCount();
+    updateBusMistakeCount();
+    updateDtechMistakeCount();
+    updateDappMistakeCount();
     updateAcctMistakeCount();
     renderMistakes();
       document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2199,7 +2398,7 @@
       let list = mistakeRecords;
       if (mistakeFilter === "pending") list = list.filter(m => !m.corrected);
       else if (mistakeFilter === "corrected") list = list.filter(m => m.corrected);
-      else if (["vocab", "cloze", "reading", "reorder", "quiz", "accounting", "economics", "math"].includes(mistakeFilter)) {
+      else if (["vocab", "cloze", "reading", "reorder", "quiz", "accounting", "economics", "math", "bus", "dtech", "dapp"].includes(mistakeFilter)) {
         list = list.filter(m => m.unit === mistakeFilter);
       }
 
@@ -2261,7 +2460,7 @@
     // ============================
     function switchSubject(subj) {
       document.querySelectorAll(".subject-view").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".subject-btn").forEach(b => b.classList.remove("active", "active-acct", "active-econ", "active-math"));
+      document.querySelectorAll(".subject-btn").forEach(b => b.classList.remove("active", "active-acct", "active-econ", "active-math", "active-bus", "active-dtech", "active-dapp"));
       const view = document.getElementById("subject-" + subj);
       const btn = document.getElementById("subj-btn-" + subj);
       if (view) view.classList.add("active");
@@ -2269,7 +2468,10 @@
         if (subj === "english") btn.classList.add("active");
         else if (subj === "accounting") btn.classList.add("active-acct");
         else if (subj === "economics") btn.classList.add("active-econ");
-        else btn.classList.add("active-math");
+        else if (subj === "math") btn.classList.add("active-math");
+        else if (subj === "bus") btn.classList.add("active-bus");
+        else if (subj === "dtech") btn.classList.add("active-dtech");
+        else btn.classList.add("active-dapp");
       }
       if (subj === "accounting") {
         renderAcctBasics();
@@ -2287,6 +2489,21 @@
         renderMathPast();
         renderMathTraps();
         renderMathMistakes();
+      }
+      if (subj === "bus") {
+        renderBusPast();
+        renderBusTraps();
+        renderBusMistakes();
+      }
+      if (subj === "dtech") {
+        renderDtechPast();
+        renderDtechTraps();
+        renderDtechMistakes();
+      }
+      if (subj === "dapp") {
+        renderDappPast();
+        renderDappTraps();
+        renderDappMistakes();
       }
     }
 
@@ -3080,6 +3297,259 @@
           </div>
         `;
       }).join("");
+    }
+
+
+    // ============================
+    // 商業概論模組（比照經濟架構）
+    // ============================
+    function switchBusTab(id, btn) {
+      document.querySelectorAll(".bus-section").forEach(s => s.style.display = "none");
+      document.querySelectorAll("#subject-bus .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).style.display = "block";
+      btn.classList.add("active");
+    }
+    const busPastData = (window.BUS_DATA && window.BUS_DATA.busPastData) || [];
+    const busTrapsData = (window.BUS_DATA && window.BUS_DATA.busTrapsData) || [];
+    let busMistakeRecords = JSON.parse(localStorage.getItem("bus_mistake_records") || "[]");
+    let busMistakeFilter = "all";
+    function saveBusMistakes() { localStorage.setItem("bus_mistake_records", JSON.stringify(busMistakeRecords)); updateBusMistakeCount(); }
+    function updateBusMistakeCount() { const b = document.getElementById("bus-mistake-count"); if (b) b.textContent = busMistakeRecords.filter(m => !m.corrected).length; }
+    function recordBusMistake(entry) {
+      const ex = busMistakeRecords.find(m => m.id === entry.id);
+      if (ex) { ex.corrected = false; ex.timestamp = Date.now(); }
+      else { busMistakeRecords.unshift({ ...entry, corrected: false, timestamp: Date.now() }); }
+      saveBusMistakes();
+    }
+    function setBusMistakeFilter(f) {
+      busMistakeFilter = f;
+      document.querySelectorAll("#bus-mistakes .filter-pill").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("bmk-filter-" + f); if (btn) btn.classList.add("active");
+      renderBusMistakes();
+    }
+    function toggleBusMistakeCorrected(id) { const m = busMistakeRecords.find(x => x.id === id); if (!m) return; m.corrected = !m.corrected; saveBusMistakes(); renderBusMistakes(); }
+    function renderBusPast() {
+      const wrap = document.getElementById("bus-past-list"); if (!wrap) return;
+      wrap.innerHTML = busPastData.map((item, qi) => `
+        <div class="card">
+          <strong style="color:#db2777;">${item.title}</strong>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; line-height:1.6;">${item.q}</p>
+          ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerBusPast(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+          <div id="bus-past-exp-${qi}" style="display:none; margin-top:8px;"></div>
+        </div>
+      `).join("");
+    }
+    function answerBusPast(btn, qi, oi) {
+      const q = busPastData[qi]; const exp = document.getElementById(`bus-past-exp-${qi}`);
+      const steps = [`<strong>正確選項：</strong>${q.options[q.ans]}`, `<strong>白話判斷步驟：</strong>${q.exp}`];
+      if (oi === q.ans) { btn.classList.add("correct"); renderExplainBox(exp, true, "這題商業概論觀念非常穩喔！", steps); }
+      else {
+        btn.classList.add("wrong"); renderExplainBox(exp, false, "用最白話的方式把這題拆解一遍：", steps, "（已自動收錄至「❌ 商概錯題本」與「錯題總覽」）");
+        recordMistake({ id: `bus_past_${qi}`, unit: "bus", unitLabel: "🏪 商概", title: q.title, question: q.q, options: q.options, ans: q.ans, exp: q.exp, type: "choice" });
+        recordBusMistake({ id: `bus_past_${qi}`, category: "choice", categoryLabel: "📝 歷屆真題", title: q.title, question: q.q, options: q.options, ans: q.ans, exp: q.exp, type: "choice" });
+      }
+    }
+    function renderBusTraps() {
+      const wrap = document.getElementById("bus-traps-list"); if (!wrap) return;
+      wrap.innerHTML = busTrapsData.map(t => `<div class="card" style="background:#fffbeb; border-color:#fde68a;"><strong style="color:#b45309;">⚠️ ${t.title}</strong><p style="font-size:0.9rem; color:#78350f; line-height:1.6; margin:8px 0 0;">${t.rule}</p></div>`).join("");
+    }
+    function retryBusMistakeChoice(btn, id, oi) {
+      const m = busMistakeRecords.find(x => x.id === id); if (!m) return;
+      const fb = document.getElementById(`bmk-fb-${id}`);
+      if (oi === m.ans) { btn.classList.add("correct"); m.corrected = true; saveBusMistakes(); renderExplainBox(fb, true, "驗證通過！已自動標記為「✓ 已校正」", [`<strong>正確選項：</strong>${m.options[m.ans]}`, `<strong>白話判斷步驟：</strong>${m.exp || ""}`]); setTimeout(() => renderBusMistakes(), 750); }
+      else { btn.classList.add("wrong"); m.corrected = false; saveBusMistakes(); renderExplainBox(fb, false, "還是錯的喔，再看一次白話步驟：", [`<strong>正確選項：</strong>${m.options[m.ans]}`, `<strong>白話判斷步驟：</strong>${m.exp || ""}`]); }
+    }
+    function renderBusMistakes() {
+      const total = busMistakeRecords.length, corrected = busMistakeRecords.filter(m => m.corrected).length, pending = total - corrected;
+      const pEl = document.getElementById("bmk-stat-pending"); if (pEl) pEl.textContent = pending;
+      const cEl = document.getElementById("bmk-stat-corrected"); if (cEl) cEl.textContent = corrected;
+      const tEl = document.getElementById("bmk-stat-total"); if (tEl) tEl.textContent = total;
+      const bar = document.getElementById("bmk-progress-fill"); if (bar) bar.style.width = total === 0 ? "0%" : `${Math.round((corrected / total) * 100)}%`;
+      updateBusMistakeCount();
+      let list = busMistakeRecords;
+      if (busMistakeFilter === "pending") list = list.filter(m => !m.corrected);
+      else if (busMistakeFilter === "corrected") list = list.filter(m => m.corrected);
+      const wrap = document.getElementById("bus-mistakes-list"); if (!wrap) return;
+      if (!list.length) { wrap.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">🎉 目前這個分類沒有商業概論錯題喔！</div>`; return; }
+      wrap.innerHTML = list.map(m => `
+        <div class="card mistake-card ${m.corrected ? "corrected" : ""}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div><span class="unit-tag" style="background:#db2777;">${m.categoryLabel}</span><strong style="color:#0f172a; font-size:0.92rem;">${m.title}</strong>${m.corrected ? '<span class="corrected-pill-tag">✓ 已校正</span>' : '<span class="wrong-pill-tag">待校正</span>'}</div>
+            <button class="btn-3d" style="padding:4px 10px; font-size:0.74rem; background:${m.corrected ? '#f1f5f9' : '#34d399'}; border-color:${m.corrected ? '#cbd5e1' : '#059669'}; color:${m.corrected ? '#475569' : 'white'};" onclick="toggleBusMistakeCorrected('${m.id}')">${m.corrected ? "改回待校正" : "手動標記已校正"}</button>
+          </div>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; margin:8px 0; line-height:1.55;">${m.question}</p>
+          ${(m.options || []).map((opt, oi) => `<button class="quiz-option" style="margin:5px 0; padding:8px 12px; font-size:0.86rem;" onclick="retryBusMistakeChoice(this, '${m.id}', ${oi})">${opt}</button>`).join("")}
+          <div id="bmk-fb-${m.id}" style="display:none; margin-top:8px;"></div>
+        </div>
+      `).join("");
+    }
+
+    // ============================
+    // 數位科技概論模組（比照經濟架構）
+    // ============================
+    function switchDtechTab(id, btn) {
+      document.querySelectorAll(".dtech-section").forEach(s => s.style.display = "none");
+      document.querySelectorAll("#subject-dtech .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).style.display = "block";
+      btn.classList.add("active");
+    }
+    const digiTechPastData = (window.DIGI_TECH_DATA && window.DIGI_TECH_DATA.digiTechPastData) || [];
+    const digiTechTrapsData = (window.DIGI_TECH_DATA && window.DIGI_TECH_DATA.digiTechTrapsData) || [];
+    let dtechMistakeRecords = JSON.parse(localStorage.getItem("dtech_mistake_records") || "[]");
+    let dtechMistakeFilter = "all";
+    function saveDtechMistakes() { localStorage.setItem("dtech_mistake_records", JSON.stringify(dtechMistakeRecords)); updateDtechMistakeCount(); }
+    function updateDtechMistakeCount() { const b = document.getElementById("dtech-mistake-count"); if (b) b.textContent = dtechMistakeRecords.filter(m => !m.corrected).length; }
+    function recordDtechMistake(entry) {
+      const ex = dtechMistakeRecords.find(m => m.id === entry.id);
+      if (ex) { ex.corrected = false; ex.timestamp = Date.now(); }
+      else { dtechMistakeRecords.unshift({ ...entry, corrected: false, timestamp: Date.now() }); }
+      saveDtechMistakes();
+    }
+    function setDtechMistakeFilter(f) {
+      dtechMistakeFilter = f;
+      document.querySelectorAll("#dtech-mistakes .filter-pill").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("dtmk-filter-" + f); if (btn) btn.classList.add("active");
+      renderDtechMistakes();
+    }
+    function toggleDtechMistakeCorrected(id) { const m = dtechMistakeRecords.find(x => x.id === id); if (!m) return; m.corrected = !m.corrected; saveDtechMistakes(); renderDtechMistakes(); }
+    function renderDtechPast() {
+      const wrap = document.getElementById("dtech-past-list"); if (!wrap) return;
+      wrap.innerHTML = digiTechPastData.map((item, qi) => `
+        <div class="card">
+          <strong style="color:#0284c7;">${item.title}</strong>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; line-height:1.6;">${item.q}</p>
+          ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerDtechPast(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+          <div id="dtech-past-exp-${qi}" style="display:none; margin-top:8px;"></div>
+        </div>
+      `).join("");
+    }
+    function answerDtechPast(btn, qi, oi) {
+      const q = digiTechPastData[qi]; const exp = document.getElementById(`dtech-past-exp-${qi}`);
+      const steps = [`<strong>正確選項：</strong>${q.options[q.ans]}`, `<strong>白話判斷步驟：</strong>${q.exp}`];
+      if (oi === q.ans) { btn.classList.add("correct"); renderExplainBox(exp, true, "這題數位科技概論觀念非常穩喔！", steps); }
+      else {
+        btn.classList.add("wrong"); renderExplainBox(exp, false, "用最白話的方式把這題拆解一遍：", steps, "（已自動收錄至「❌ 數科概錯題本」與「錯題總覽」）");
+        recordMistake({ id: `dtech_past_${qi}`, unit: "dtech", unitLabel: "💻 數科概", title: q.title, question: q.q, options: q.options, ans: q.ans, exp: q.exp, type: "choice" });
+        recordDtechMistake({ id: `dtech_past_${qi}`, category: "choice", categoryLabel: "📝 歷屆真題", title: q.title, question: q.q, options: q.options, ans: q.ans, exp: q.exp, type: "choice" });
+      }
+    }
+    function renderDtechTraps() {
+      const wrap = document.getElementById("dtech-traps-list"); if (!wrap) return;
+      wrap.innerHTML = digiTechTrapsData.map(t => `<div class="card" style="background:#fffbeb; border-color:#fde68a;"><strong style="color:#b45309;">⚠️ ${t.title}</strong><p style="font-size:0.9rem; color:#78350f; line-height:1.6; margin:8px 0 0;">${t.rule}</p></div>`).join("");
+    }
+    function retryDtechMistakeChoice(btn, id, oi) {
+      const m = dtechMistakeRecords.find(x => x.id === id); if (!m) return;
+      const fb = document.getElementById(`dtmk-fb-${id}`);
+      if (oi === m.ans) { btn.classList.add("correct"); m.corrected = true; saveDtechMistakes(); renderExplainBox(fb, true, "驗證通過！已自動標記為「✓ 已校正」", [`<strong>正確選項：</strong>${m.options[m.ans]}`, `<strong>白話判斷步驟：</strong>${m.exp || ""}`]); setTimeout(() => renderDtechMistakes(), 750); }
+      else { btn.classList.add("wrong"); m.corrected = false; saveDtechMistakes(); renderExplainBox(fb, false, "還是錯的喔，再看一次白話步驟：", [`<strong>正確選項：</strong>${m.options[m.ans]}`, `<strong>白話判斷步驟：</strong>${m.exp || ""}`]); }
+    }
+    function renderDtechMistakes() {
+      const total = dtechMistakeRecords.length, corrected = dtechMistakeRecords.filter(m => m.corrected).length, pending = total - corrected;
+      const pEl = document.getElementById("dtmk-stat-pending"); if (pEl) pEl.textContent = pending;
+      const cEl = document.getElementById("dtmk-stat-corrected"); if (cEl) cEl.textContent = corrected;
+      const tEl = document.getElementById("dtmk-stat-total"); if (tEl) tEl.textContent = total;
+      const bar = document.getElementById("dtmk-progress-fill"); if (bar) bar.style.width = total === 0 ? "0%" : `${Math.round((corrected / total) * 100)}%`;
+      updateDtechMistakeCount();
+      let list = dtechMistakeRecords;
+      if (dtechMistakeFilter === "pending") list = list.filter(m => !m.corrected);
+      else if (dtechMistakeFilter === "corrected") list = list.filter(m => m.corrected);
+      const wrap = document.getElementById("dtech-mistakes-list"); if (!wrap) return;
+      if (!list.length) { wrap.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">🎉 目前這個分類沒有數科概錯題喔！</div>`; return; }
+      wrap.innerHTML = list.map(m => `
+        <div class="card mistake-card ${m.corrected ? "corrected" : ""}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div><span class="unit-tag" style="background:#0284c7;">${m.categoryLabel}</span><strong style="color:#0f172a; font-size:0.92rem;">${m.title}</strong>${m.corrected ? '<span class="corrected-pill-tag">✓ 已校正</span>' : '<span class="wrong-pill-tag">待校正</span>'}</div>
+            <button class="btn-3d" style="padding:4px 10px; font-size:0.74rem; background:${m.corrected ? '#f1f5f9' : '#34d399'}; border-color:${m.corrected ? '#cbd5e1' : '#059669'}; color:${m.corrected ? '#475569' : 'white'};" onclick="toggleDtechMistakeCorrected('${m.id}')">${m.corrected ? "改回待校正" : "手動標記已校正"}</button>
+          </div>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; margin:8px 0; line-height:1.55;">${m.question}</p>
+          ${(m.options || []).map((opt, oi) => `<button class="quiz-option" style="margin:5px 0; padding:8px 12px; font-size:0.86rem;" onclick="retryDtechMistakeChoice(this, '${m.id}', ${oi})">${opt}</button>`).join("")}
+          <div id="dtmk-fb-${m.id}" style="display:none; margin-top:8px;"></div>
+        </div>
+      `).join("");
+    }
+
+    // ============================
+    // 數位科技應用模組（比照經濟架構）
+    // ============================
+    function switchDappTab(id, btn) {
+      document.querySelectorAll(".dapp-section").forEach(s => s.style.display = "none");
+      document.querySelectorAll("#subject-dapp .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).style.display = "block";
+      btn.classList.add("active");
+    }
+    const digiAppPastData = (window.DIGI_APP_DATA && window.DIGI_APP_DATA.digiAppPastData) || [];
+    const digiAppTrapsData = (window.DIGI_APP_DATA && window.DIGI_APP_DATA.digiAppTrapsData) || [];
+    let dappMistakeRecords = JSON.parse(localStorage.getItem("dapp_mistake_records") || "[]");
+    let dappMistakeFilter = "all";
+    function saveDappMistakes() { localStorage.setItem("dapp_mistake_records", JSON.stringify(dappMistakeRecords)); updateDappMistakeCount(); }
+    function updateDappMistakeCount() { const b = document.getElementById("dapp-mistake-count"); if (b) b.textContent = dappMistakeRecords.filter(m => !m.corrected).length; }
+    function recordDappMistake(entry) {
+      const ex = dappMistakeRecords.find(m => m.id === entry.id);
+      if (ex) { ex.corrected = false; ex.timestamp = Date.now(); }
+      else { dappMistakeRecords.unshift({ ...entry, corrected: false, timestamp: Date.now() }); }
+      saveDappMistakes();
+    }
+    function setDappMistakeFilter(f) {
+      dappMistakeFilter = f;
+      document.querySelectorAll("#dapp-mistakes .filter-pill").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("damk-filter-" + f); if (btn) btn.classList.add("active");
+      renderDappMistakes();
+    }
+    function toggleDappMistakeCorrected(id) { const m = dappMistakeRecords.find(x => x.id === id); if (!m) return; m.corrected = !m.corrected; saveDappMistakes(); renderDappMistakes(); }
+    function renderDappPast() {
+      const wrap = document.getElementById("dapp-past-list"); if (!wrap) return;
+      wrap.innerHTML = digiAppPastData.map((item, qi) => `
+        <div class="card">
+          <strong style="color:#0d9488;">${item.title}</strong>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; line-height:1.6;">${item.q}</p>
+          ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerDappPast(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+          <div id="dapp-past-exp-${qi}" style="display:none; margin-top:8px;"></div>
+        </div>
+      `).join("");
+    }
+    function answerDappPast(btn, qi, oi) {
+      const q = digiAppPastData[qi]; const exp = document.getElementById(`dapp-past-exp-${qi}`);
+      const steps = [`<strong>正確選項：</strong>${q.options[q.ans]}`, `<strong>白話判斷步驟：</strong>${q.exp}`];
+      if (oi === q.ans) { btn.classList.add("correct"); renderExplainBox(exp, true, "這題數位科技應用觀念非常穩喔！", steps); }
+      else {
+        btn.classList.add("wrong"); renderExplainBox(exp, false, "用最白話的方式把這題拆解一遍：", steps, "（已自動收錄至「❌ 數科應錯題本」與「錯題總覽」）");
+        recordMistake({ id: `dapp_past_${qi}`, unit: "dapp", unitLabel: "🛠️ 數科應", title: q.title, question: q.q, options: q.options, ans: q.ans, exp: q.exp, type: "choice" });
+        recordDappMistake({ id: `dapp_past_${qi}`, category: "choice", categoryLabel: "📝 歷屆真題", title: q.title, question: q.q, options: q.options, ans: q.ans, exp: q.exp, type: "choice" });
+      }
+    }
+    function renderDappTraps() {
+      const wrap = document.getElementById("dapp-traps-list"); if (!wrap) return;
+      wrap.innerHTML = digiAppTrapsData.map(t => `<div class="card" style="background:#fffbeb; border-color:#fde68a;"><strong style="color:#b45309;">⚠️ ${t.title}</strong><p style="font-size:0.9rem; color:#78350f; line-height:1.6; margin:8px 0 0;">${t.rule}</p></div>`).join("");
+    }
+    function retryDappMistakeChoice(btn, id, oi) {
+      const m = dappMistakeRecords.find(x => x.id === id); if (!m) return;
+      const fb = document.getElementById(`damk-fb-${id}`);
+      if (oi === m.ans) { btn.classList.add("correct"); m.corrected = true; saveDappMistakes(); renderExplainBox(fb, true, "驗證通過！已自動標記為「✓ 已校正」", [`<strong>正確選項：</strong>${m.options[m.ans]}`, `<strong>白話判斷步驟：</strong>${m.exp || ""}`]); setTimeout(() => renderDappMistakes(), 750); }
+      else { btn.classList.add("wrong"); m.corrected = false; saveDappMistakes(); renderExplainBox(fb, false, "還是錯的喔，再看一次白話步驟：", [`<strong>正確選項：</strong>${m.options[m.ans]}`, `<strong>白話判斷步驟：</strong>${m.exp || ""}`]); }
+    }
+    function renderDappMistakes() {
+      const total = dappMistakeRecords.length, corrected = dappMistakeRecords.filter(m => m.corrected).length, pending = total - corrected;
+      const pEl = document.getElementById("damk-stat-pending"); if (pEl) pEl.textContent = pending;
+      const cEl = document.getElementById("damk-stat-corrected"); if (cEl) cEl.textContent = corrected;
+      const tEl = document.getElementById("damk-stat-total"); if (tEl) tEl.textContent = total;
+      const bar = document.getElementById("damk-progress-fill"); if (bar) bar.style.width = total === 0 ? "0%" : `${Math.round((corrected / total) * 100)}%`;
+      updateDappMistakeCount();
+      let list = dappMistakeRecords;
+      if (dappMistakeFilter === "pending") list = list.filter(m => !m.corrected);
+      else if (dappMistakeFilter === "corrected") list = list.filter(m => m.corrected);
+      const wrap = document.getElementById("dapp-mistakes-list"); if (!wrap) return;
+      if (!list.length) { wrap.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">🎉 目前這個分類沒有數科應錯題喔！</div>`; return; }
+      wrap.innerHTML = list.map(m => `
+        <div class="card mistake-card ${m.corrected ? "corrected" : ""}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div><span class="unit-tag" style="background:#0d9488;">${m.categoryLabel}</span><strong style="color:#0f172a; font-size:0.92rem;">${m.title}</strong>${m.corrected ? '<span class="corrected-pill-tag">✓ 已校正</span>' : '<span class="wrong-pill-tag">待校正</span>'}</div>
+            <button class="btn-3d" style="padding:4px 10px; font-size:0.74rem; background:${m.corrected ? '#f1f5f9' : '#34d399'}; border-color:${m.corrected ? '#cbd5e1' : '#059669'}; color:${m.corrected ? '#475569' : 'white'};" onclick="toggleDappMistakeCorrected('${m.id}')">${m.corrected ? "改回待校正" : "手動標記已校正"}</button>
+          </div>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; margin:8px 0; line-height:1.55;">${m.question}</p>
+          ${(m.options || []).map((opt, oi) => `<button class="quiz-option" style="margin:5px 0; padding:8px 12px; font-size:0.86rem;" onclick="retryDappMistakeChoice(this, '${m.id}', ${oi})">${opt}</button>`).join("")}
+          <div id="damk-fb-${m.id}" style="display:none; margin-top:8px;"></div>
+        </div>
+      `).join("");
     }
 
     // 密碼鎖定驗證（已移至全域範圍修復）
