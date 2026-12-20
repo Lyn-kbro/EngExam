@@ -1002,6 +1002,7 @@
         <button class="filter-pill" id="mk-filter-reorder" onclick="setMistakeFilter('reorder')">重組</button>
         <button class="filter-pill" id="mk-filter-quiz" onclick="setMistakeFilter('quiz')">闖關</button>
         <button class="filter-pill" id="mk-filter-accounting" onclick="setMistakeFilter('accounting')">會計</button>
+        <button class="filter-pill" id="mk-filter-economics" onclick="setMistakeFilter('economics')">經濟</button>
       </div>
 
       <div id="mistakes-list"></div>
@@ -1081,13 +1082,54 @@
        經濟學科目頁面（預留骨架）
        ============================ -->
   <div id="subject-economics" class="subject-view">
-    <div class="container" style="margin-top:14px;">
-      <div class="card" style="text-align:center; padding:32px 20px; border-color:#fde68a;">
-        <div style="font-size:2.4rem; margin-bottom:8px;">📙</div>
-        <h3 style="margin:0 0 8px; color:#d97706;">經濟學單元準備中</h3>
-        <p style="font-size:0.9rem; color:#64748b; line-height:1.6;">
-          之後把經濟學歷屆試題或講義加入到 NotebookLM 後，<br>就可以比照英文與會計，在這裡新增「供需彈性、國民所得、貨幣銀行」等互動單元囉！
-        </p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchEconTab('econ-past', this)">📝 歷屆真題 (111–115)</button>
+      <button class="tab-btn" onclick="switchEconTab('econ-traps', this)">🔍 觀念陷阱破案</button>
+      <button class="tab-btn" onclick="switchEconTab('econ-mistakes', this); renderEconMistakes();">❌ 經濟錯題本 (<span id="econ-mistake-count">0</span>)</button>
+    </div>
+    <div class="container">
+      <div id="econ-past" class="econ-section">
+        <div class="progress-dashboard" style="border-color:#fde68a;">
+          <div style="font-weight:900; color:#d97706; font-size:1rem;">📝 經濟學歷屆真題精選（111–115）</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">資料來源：111–115 年統測商管群專業科目(二) 經濟學歷屆試題</div>
+        </div>
+        <div id="econ-past-list"></div>
+      </div>
+
+      <div id="econ-traps" class="econ-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fde68a;">
+          <div style="font-weight:900; color:#d97706; font-size:1rem;">🔍 統測經濟最愛考的觀念陷阱</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">把「容易搞混」的經濟方向與口訣記起來，考試秒殺選擇題！</div>
+        </div>
+        <div id="econ-traps-list"></div>
+      </div>
+
+      <div id="econ-mistakes" class="econ-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#fda4af;">
+          <div class="stat-row">
+            <div class="stat-box" style="background:#ffe4e6;">
+              <div class="stat-num" id="emk-stat-pending" style="color:#e11d48;">0</div>
+              <div class="stat-label">待校正錯題</div>
+            </div>
+            <div class="stat-box" style="background:#dcfce7;">
+              <div class="stat-num" id="emk-stat-corrected" style="color:#059669;">0</div>
+              <div class="stat-label">已校正學會</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="emk-stat-total">0</div>
+              <div class="stat-label">累計經濟錯題</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="emk-progress-fill"></div></div>
+        </div>
+
+        <div class="filter-pill-row">
+          <button class="filter-pill active" id="emk-filter-all" onclick="setEconMistakeFilter('all')">全部</button>
+          <button class="filter-pill" id="emk-filter-pending" onclick="setEconMistakeFilter('pending')">待校正</button>
+          <button class="filter-pill" id="emk-filter-corrected" onclick="setEconMistakeFilter('corrected')">已校正</button>
+        </div>
+
+        <div id="econ-mistakes-list"></div>
       </div>
     </div>
   </div><!-- /#subject-economics -->
@@ -1103,6 +1145,7 @@
 
   <script src="eng_data.js"></script>
   <script src="acct_data.js"></script>
+  <script src="econ_data.js"></script>
   <script>
     let currentRate = 0.68;
     let selectedVoice = null;
@@ -1772,6 +1815,7 @@
     function changeQuizPage(delta) {
       quizPage += delta;
       renderQuiz();
+    updateEconMistakeCount();
     updateAcctMistakeCount();
     renderMistakes();
       document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2079,7 +2123,7 @@
       let list = mistakeRecords;
       if (mistakeFilter === "pending") list = list.filter(m => !m.corrected);
       else if (mistakeFilter === "corrected") list = list.filter(m => m.corrected);
-      else if (["vocab", "cloze", "reading", "reorder", "quiz", "accounting"].includes(mistakeFilter)) {
+      else if (["vocab", "cloze", "reading", "reorder", "quiz", "accounting", "economics"].includes(mistakeFilter)) {
         list = list.filter(m => m.unit === mistakeFilter);
       }
 
@@ -2155,6 +2199,11 @@
         renderAcctPast();
         renderAcctTraps();
         renderAcctMistakes();
+      }
+      if (subj === "economics") {
+        renderEconPast();
+        renderEconTraps();
+        renderEconMistakes();
       }
     }
 
@@ -2452,6 +2501,201 @@
               </button>
             </div>
             ${bodyHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+
+    // ============================
+    // 經濟學模組（比照會計架構，不含基本功教學）
+    // ============================
+    function switchEconTab(id, btn) {
+      document.querySelectorAll(".econ-section").forEach(s => s.style.display = "none");
+      document.querySelectorAll("#subject-economics .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).style.display = "block";
+      btn.classList.add("active");
+    }
+
+    const econPastData = (window.ECON_DATA && window.ECON_DATA.econPastData) || [];
+    const econTrapsData = (window.ECON_DATA && window.ECON_DATA.econTrapsData) || [];
+
+    function renderEconPast() {
+      const wrap = document.getElementById("econ-past-list");
+      if (!wrap) return;
+      wrap.innerHTML = econPastData.map((item, qi) => `
+        <div class="card">
+          <strong style="color:#d97706;">${item.title}</strong>
+          <p style="font-size:0.95rem; font-weight:700; color:#334155; line-height:1.6;">${item.q}</p>
+          ${item.options.map((opt, oi) => `<button class="quiz-option" onclick="answerEconPast(this, ${qi}, ${oi})">${opt}</button>`).join("")}
+          <div id="econ-past-exp-${qi}" style="display:none; margin-top:8px;"></div>
+        </div>
+      `).join("");
+    }
+
+    function answerEconPast(btn, qi, oi) {
+      const q = econPastData[qi];
+      const exp = document.getElementById(`econ-past-exp-${qi}`);
+      const steps = [
+        `<strong>正確選項：</strong>${q.options[q.ans]}`,
+        `<strong>白話判斷步驟：</strong>${q.exp}`
+      ];
+      if (oi === q.ans) {
+        btn.classList.add("correct");
+        renderExplainBox(exp, true, "這題經濟觀念非常穩喔！", steps);
+      } else {
+        btn.classList.add("wrong");
+        renderExplainBox(exp, false, "用最白話的方式把這題拆解一遍：", steps, "（已自動收錄至「❌ 經濟錯題本」與「錯題總覽」）");
+        recordMistake({
+          id: `econ_past_${qi}`,
+          unit: "economics",
+          unitLabel: "📙 經濟",
+          title: q.title,
+          question: q.q,
+          options: q.options,
+          ans: q.ans,
+          exp: q.exp,
+          type: "choice"
+        });
+        recordEconMistake({
+          id: `econ_past_${qi}`,
+          category: "choice",
+          categoryLabel: "📝 歷屆真題",
+          title: q.title,
+          question: q.q,
+          options: q.options,
+          ans: q.ans,
+          exp: q.exp,
+          type: "choice"
+        });
+      }
+    }
+
+    function renderEconTraps() {
+      const wrap = document.getElementById("econ-traps-list");
+      if (!wrap) return;
+      wrap.innerHTML = econTrapsData.map(t => `
+        <div class="card" style="background:#fffbeb; border-color:#fde68a;">
+          <strong style="color:#b45309;">⚠️ ${t.title}</strong>
+          <p style="font-size:0.9rem; color:#78350f; line-height:1.6; margin:8px 0 0;">${t.rule}</p>
+        </div>
+      `).join("");
+    }
+
+    // 經濟學專屬錯題本（獨立 localStorage: econ_mistake_records）
+    let econMistakeRecords = JSON.parse(localStorage.getItem("econ_mistake_records") || "[]");
+    let econMistakeFilter = "all";
+
+    function saveEconMistakes() {
+      localStorage.setItem("econ_mistake_records", JSON.stringify(econMistakeRecords));
+      updateEconMistakeCount();
+    }
+
+    function updateEconMistakeCount() {
+      const pending = econMistakeRecords.filter(m => !m.corrected).length;
+      const badge = document.getElementById("econ-mistake-count");
+      if (badge) badge.textContent = pending;
+    }
+
+    function recordEconMistake(entry) {
+      const existing = econMistakeRecords.find(m => m.id === entry.id);
+      if (existing) {
+        existing.corrected = false;
+        existing.timestamp = Date.now();
+      } else {
+        econMistakeRecords.unshift({
+          ...entry,
+          corrected: false,
+          timestamp: Date.now()
+        });
+      }
+      saveEconMistakes();
+    }
+
+    function setEconMistakeFilter(f) {
+      econMistakeFilter = f;
+      document.querySelectorAll("#econ-mistakes .filter-pill").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("emk-filter-" + f);
+      if (btn) btn.classList.add("active");
+      renderEconMistakes();
+    }
+
+    function toggleEconMistakeCorrected(id) {
+      const m = econMistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      m.corrected = !m.corrected;
+      saveEconMistakes();
+      renderEconMistakes();
+    }
+
+    function retryEconMistakeChoice(btn, id, oi) {
+      const m = econMistakeRecords.find(x => x.id === id);
+      if (!m) return;
+      const fb = document.getElementById(`emk-fb-${id}`);
+      if (oi === m.ans) {
+        btn.classList.add("correct");
+        m.corrected = true;
+        saveEconMistakes();
+        renderExplainBox(fb, true, "驗證通過！已自動標記為「✓ 已校正」", [
+          `<strong>正確選項：</strong>${m.options[m.ans]}`,
+          `<strong>白話判斷步驟：</strong>${m.exp || ""}`
+        ]);
+        setTimeout(() => renderEconMistakes(), 750);
+      } else {
+        btn.classList.add("wrong");
+        m.corrected = false;
+        saveEconMistakes();
+        renderExplainBox(fb, false, "還是錯的喔，再看一次白話步驟：", [
+          `<strong>正確選項：</strong>${m.options[m.ans]}`,
+          `<strong>白話判斷步驟：</strong>${m.exp || ""}`
+        ]);
+      }
+    }
+
+    function renderEconMistakes() {
+      const total = econMistakeRecords.length;
+      const corrected = econMistakeRecords.filter(m => m.corrected).length;
+      const pending = total - corrected;
+      const pEl = document.getElementById("emk-stat-pending");
+      if (pEl) pEl.textContent = pending;
+      const cEl = document.getElementById("emk-stat-corrected");
+      if (cEl) cEl.textContent = corrected;
+      const tEl = document.getElementById("emk-stat-total");
+      if (tEl) tEl.textContent = total;
+      const bar = document.getElementById("emk-progress-fill");
+      if (bar) bar.style.width = total === 0 ? "0%" : `${Math.round((corrected / total) * 100)}%`;
+      updateEconMistakeCount();
+
+      let list = econMistakeRecords;
+      if (econMistakeFilter === "pending") list = list.filter(m => !m.corrected);
+      else if (econMistakeFilter === "corrected") list = list.filter(m => m.corrected);
+
+      const wrap = document.getElementById("econ-mistakes-list");
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card" style="text-align:center; padding:28px; color:#64748b;">🎉 目前這個分類沒有經濟錯題喔！<br><span style="font-size:0.84rem;">在「歷屆真題」答錯時，系統會自動收錄到這裡供你再次驗證。</span></div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(m => {
+        const statusBadge = m.corrected
+          ? `<span class="corrected-pill-tag">✓ 已校正</span>`
+          : `<span class="wrong-pill-tag">待校正</span>`;
+        return `
+          <div class="card mistake-card ${m.corrected ? "corrected" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div>
+                <span class="unit-tag" style="background:#d97706;">${m.categoryLabel}</span>
+                <strong style="color:#0f172a; font-size:0.92rem;">${m.title}</strong>
+                ${statusBadge}
+              </div>
+              <button class="btn-3d" style="padding:4px 10px; font-size:0.74rem; background:${m.corrected ? '#f1f5f9' : '#34d399'}; border-color:${m.corrected ? '#cbd5e1' : '#059669'}; color:${m.corrected ? '#475569' : 'white'};" onclick="toggleEconMistakeCorrected('${m.id}')">
+                ${m.corrected ? "改回待校正" : "手動標記已校正"}
+              </button>
+            </div>
+            <p style="font-size:0.95rem; font-weight:700; color:#334155; margin:8px 0; line-height:1.55;">${m.question}</p>
+            ${(m.options || []).map((opt, oi) => `<button class="quiz-option" style="margin:5px 0; padding:8px 12px; font-size:0.86rem;" onclick="retryEconMistakeChoice(this, '${m.id}', ${oi})">${opt}</button>`).join("")}
+            <div id="emk-fb-${m.id}" style="display:none; margin-top:8px;"></div>
           </div>
         `;
       }).join("");
