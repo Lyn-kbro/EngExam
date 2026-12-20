@@ -823,6 +823,46 @@
       margin-top: 8px;
       align-items: center;
     }
+
+    .exp-card {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      border: 2px solid #bae6fd;
+      background: #f0f9ff;
+      color: #1e293b;
+      text-align: left;
+    }
+    .exp-card.show { display: block; }
+    .exp-card.correct {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+    .exp-card.wrong {
+      background: #fff1f2;
+      border-color: #fda4af;
+      color: #881337;
+    }
+    .exp-title {
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .exp-steps {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .exp-steps li {
+      margin-bottom: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1105,6 +1145,20 @@
       currentRate = rate;
       document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+    }
+
+
+    // 共用：產生「白話詳解＋步驟」HTML（不論答對或答錯都顯示）
+    function renderExplainBox(el, isCorrect, mainText, steps = [], extraNote = "") {
+      if (!el) return;
+      el.className = "exp-card show " + (isCorrect ? "correct" : "wrong");
+      el.style.display = "block";
+      const badge = isCorrect ? "🎉 答對了！來看看為什麼對：" : "💡 答錯沒關係！白話詳解看這裡：";
+      const stepsHtml = steps && steps.length
+        ? `<ol class="exp-steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>`
+        : "";
+      const noteHtml = extraNote ? `<div style="margin-top:6px; font-size:0.8rem; opacity:0.85;">${extraNote}</div>` : "";
+      el.innerHTML = `<div class="exp-title"><span>${badge}</span></div><div>${mainText}</div>${stepsHtml}${noteHtml}`;
     }
 
     function speak(text, customRate = null) {
@@ -1567,15 +1621,21 @@
     }
 
     function answerReadingQuestion(btn, si, qi, oi) {
-      const q = readingSets[si].questions[qi];
+      const set = readingSets[si];
+      const q = set.questions[qi];
       const exp = document.getElementById(`reading-exp-${si}-${qi}`);
-      if (oi === q.ans) {
+      const isOk = (oi === q.ans);
+      const steps = [
+        `<strong>正確選項：</strong>${q.options[q.ans]}`,
+        `<strong>白話定位與原因：</strong>${q.exp}`,
+        "<strong>找答案小撇步：</strong>先看題目關鍵字，回文章找同義詞或數字就能確定答案。"
+      ];
+      if (isOk) {
         btn.classList.add("correct");
-        exp.textContent = "🎉 答對了！" + q.exp;
+        renderExplainBox(exp, true, "文章讀得很仔細喔！", steps);
       } else {
         btn.classList.add("wrong");
-        exp.textContent = "💡 解析：" + q.exp + "（已加入「錯題總覽」）";
-        const set = readingSets[si];
+        renderExplainBox(exp, false, "不用慌，用這個步驟回文章找：", steps, "（已自動收錄至「❌ 錯題總覽」）");
         recordMistake({
           id: `reading_${si}_${qi}`,
           unit: "reading",
@@ -1588,7 +1648,6 @@
           type: "choice"
         });
       }
-      exp.style.display = "block";
     }
 
     function renderReading() {
@@ -1742,12 +1801,18 @@
     function answerQuiz(btn, qi, oi) {
       const q = quizQuestions[qi];
       const exp = document.getElementById(`quiz-exp-${qi}`);
-      if (oi === q.ans) {
+      const isOk = (oi === q.ans);
+      const ansText = q.options[q.ans];
+      const steps = [
+        `<strong>先找正確答案：</strong>${ansText}`,
+        `<strong>白話說明：</strong>${q.exp}`
+      ];
+      if (isOk) {
         btn.classList.add("correct");
-        exp.textContent = "🎉 答對了！" + q.exp;
+        renderExplainBox(exp, true, "觀念很清楚喔！", steps);
       } else {
         btn.classList.add("wrong");
-        exp.textContent = "💡 再看一下：" + q.exp + "（已加入「錯題總覽」）";
+        renderExplainBox(exp, false, "再記一次這個重點就不會再錯了：", steps, "（已自動收錄至「❌ 錯題總覽」方便之後重測）");
         recordMistake({
           id: `quiz_${qi}`,
           unit: "quiz",
@@ -1760,7 +1825,6 @@
           type: "choice"
         });
       }
-      exp.style.display = "block";
     }
 
     function switchTab(id, btn) {
@@ -1871,12 +1935,18 @@
       const set = clozeSets[si];
       const q = set.questions[qi];
       const exp = document.getElementById(`cloze-exp-${si}-${qi}`);
-      if (oi === q.ans) {
+      const isOk = (oi === q.ans);
+      const steps = [
+        `<strong>正確選項：</strong>${q.options[q.ans]}`,
+        `<strong>白話原因：</strong>${q.exp}`,
+        q.skill ? `<strong>解題步驟：</strong>${q.skill.explain}` : ""
+      ].filter(Boolean);
+      if (isOk) {
         btn.classList.add("correct");
-        exp.textContent = "🎉 答對了！" + q.exp;
+        renderExplainBox(exp, true, "抓到關鍵線索囉！", steps);
       } else {
         btn.classList.add("wrong");
-        exp.textContent = "💡 解析：" + q.exp + "（已加入「錯題總覽」）";
+        renderExplainBox(exp, false, "跟著這 3 步把這題弄懂：", steps, "（已自動收錄至「❌ 錯題總覽」）");
         recordMistake({
           id: `cloze_${si}_${qi}`,
           unit: "cloze",
@@ -1889,7 +1959,6 @@
           type: "choice"
         });
       }
-      exp.style.display = "block";
     }
 
 
@@ -2132,16 +2201,16 @@
       const fb = document.getElementById(`acct-fb-${ui}-${ei}`);
       const val = Number(inp.value.replace(/[,$\s]/g, ""));
       if (!inp.value.trim()) return;
-      fb.style.display = "block";
+      const u = acctBasicsData[ui];
+      const steps = [
+        `<strong>第一步（套用公式）：</strong>${u.formula.replace(/<br>/g, ' ； ')}`,
+        `<strong>第二步（代入數字計算）：</strong>${ex.hint}`,
+        `<strong>第三步（確認答案）：</strong>$${ex.ans.toLocaleString()}`
+      ];
       if (val === ex.ans) {
-        fb.style.background = "#dcfce7";
-        fb.style.color = "#065f46";
-        fb.textContent = `🎉 答對了！正確答案就是 $${ex.ans.toLocaleString()}（${ex.hint}）`;
+        renderExplainBox(fb, true, "算式觀念完全正確！", steps);
       } else {
-        fb.style.background = "#ffe4e6";
-        fb.style.color = "#9f1239";
-        fb.textContent = `💡 再算一次看看！提示：${ex.hint}（已加入「❌ 會計錯題本」）`;
-        const u = acctBasicsData[ui];
+        renderExplainBox(fb, false, "一步一步代入公式就會囉：", steps, "（已自動收錄至「❌ 會計錯題本」）");
         recordAcctMistake({
           id: `acct_basic_${ui}_${ei}`,
           category: "calc",
@@ -2173,12 +2242,16 @@
     function answerAcctPast(btn, qi, oi) {
       const q = acctPastData[qi];
       const exp = document.getElementById(`acct-past-exp-${qi}`);
+      const steps = [
+        `<strong>正確選項：</strong>${q.options[q.ans]}`,
+        `<strong>白話判斷步驟：</strong>${q.exp}`
+      ];
       if (oi === q.ans) {
         btn.classList.add("correct");
-        exp.textContent = "🎉 答對了！" + q.exp;
+        renderExplainBox(exp, true, "這題觀念非常穩喔！", steps);
       } else {
         btn.classList.add("wrong");
-        exp.textContent = "💡 解析：" + q.exp + "（已加入「錯題總覽」）";
+        renderExplainBox(exp, false, "用最白話的方式把這題拆解一遍：", steps, "（已自動收錄至「❌ 會計錯題本」與「錯題總覽」）");
         recordMistake({
           id: `acct_past_${qi}`,
           unit: "accounting",
@@ -2202,7 +2275,6 @@
           type: "choice"
         });
       }
-      exp.style.display = "block";
     }
 
     const acctTrapsData = (window.ACCT_DATA && window.ACCT_DATA.acctTrapsData) || [];
