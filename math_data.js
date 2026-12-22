@@ -217,6 +217,45 @@ window.MATH_DATA = {
         }
     ]
 }
+  ,
+{
+    "id": "mb15",
+    "title": "單元 15：對數律與常用對數換算",
+    "years": "112 / 113 / 115 高頻",
+    "plainTerm": "<strong>白話解釋：</strong><br>• <strong>對數拆解口訣</strong>：真數「相乘」變 log「相加」；真數「相除」變 log「相減」；真數的「次方」可以搬到前面當倍數！<br>• <strong>必背近似值</strong>：log₁₀2 ≈ 0.3010、log₁₀3 ≈ 0.4771。",
+    "formula": "log(AB) ＝ logA ＋ logB ； log(A/B) ＝ logA － logB<br>log(Aⁿ) ＝ n × logA",
+    "examples": [
+        {
+            "q": "範例 1（對數相加）：請問 log₁₀(4) + log₁₀(25) 的值是多少？",
+            "ans": 2,
+            "hint": "真數相乘：log₁₀(4 × 25) = log₁₀(100) = 2"
+        },
+        {
+            "q": "範例 2（次方搬前面）：請問 log₁₀(100³) 的值是多少？",
+            "ans": 6,
+            "hint": "3 × log₁₀(100) = 3 × 2 = 6"
+        }
+    ]
+},
+{
+    "id": "mb16",
+    "title": "單元 16：同界角與三角函數四象限正負",
+    "years": "113 / 114 / 115 必考",
+    "plainTerm": "<strong>白話解釋：</strong><br>• <strong>同界角</strong>：角度相差 360° 的整數倍，轉完一圈停在同一個位置，三角函數值完全一樣！<br>• <strong>四象限正負口訣（才 sin tan cos）</strong>：一全正、二 sin 正、三 tan 正、四 cos 正。",
+    "formula": "同界角：θ ± 360° × k（k 為整數）<br>象限正負：I 全正、II sin 正、III tan 正、IV cos 正",
+    "examples": [
+        {
+            "q": "範例 1（最小正同界角，115 統測同型）：請問 -115° 的最小正同界角是多少度？",
+            "ans": 245,
+            "hint": "-115° + 360° = 245°"
+        },
+        {
+            "q": "範例 2（最大負同界角）：請問 400° 的最大負同界角是幾度？",
+            "ans": -320,
+            "hint": "400° - 360° = 40°；40° - 360° = -320°"
+        }
+    ]
+}
   ],
 
   mathPastData: [
@@ -956,6 +995,19 @@ window.MATH_DATA = {
 {
     "title": "直線斜率垂直：相乘等於 -1（負倒數）",
     "rule": "兩條不鉛直的直線互相垂直，斜率 <strong>m₁ × m₂ = -1</strong>（例如斜率 -2，垂直線斜率就是 +1/2，要「顛倒再變號」）。"
+}
+  ,
+{
+    "title": "對數律：真數加減不能拆開！",
+    "rule": "<strong>log(A × B) = logA + logB</strong>（相乘才變相加），但 <strong>log(A + B) 不能拆成 logA + logB</strong>！這是最常騙到人的選項。"
+},
+{
+    "title": "三角函數四象限正負口訣",
+    "rule": "記住<strong>「一全正、二 sin 正、三 tan 正、四 cos 正」</strong>，看到大角度先加減 360° 化成 0°～360° 的同界角再判斷正負。"
+},
+{
+    "title": "向量減法口訣：終點減起點",
+    "rule": "<strong>OS － OT ＝ TS</strong>（後面減前面 → 從 T 指向 S），千萬別把箭頭方向寫反成 ST！"
 }
   ]
 };
