@@ -1330,6 +1330,7 @@
       <button class="tab-btn active" onclick="switchMathTab('math-basics', this)">📘 基本功教學</button>
       <button class="tab-btn" onclick="switchMathTab('math-past', this)">📝 歷屆真題 (111–115)</button>
       <button class="tab-btn" onclick="switchMathTab('math-traps', this)">🔍 觀念陷阱破案</button>
+      <button class="tab-btn" onclick="switchMathTab('math-quick', this)">⚡ 搶分卡</button>
       <button class="tab-btn" onclick="switchMathTab('math-mistakes', this); renderMathMistakes();">❌ 數學錯題本 (<span id="math-mistake-count">0</span>)</button>
     </div>
     <div class="container">
@@ -1361,6 +1362,16 @@
         <div id="math-traps-pag-top" class="pagination-bar"></div>
         <div id="math-traps-list"></div>
         <div id="math-traps-pag-bottom" class="pagination-bar"></div>
+      </div>
+
+      <div id="math-quick" class="math-section" style="display:none;">
+        <div class="progress-dashboard" style="border-color:#c4b5fd;">
+          <div style="font-weight:900; color:#7c3aed; font-size:1rem;">⚡ 數學(B) 搶分卡（高投報率必拿分單元）</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:4px;">依據 111–115 年命題趨勢整理：公式固定、計算短、先穩穩把分數拿到手！</div>
+        </div>
+        <div id="math-quick-pag-top" class="pagination-bar"></div>
+        <div id="math-quick-list"></div>
+        <div id="math-quick-pag-bottom" class="pagination-bar"></div>
       </div>
 
       <div id="math-mistakes" class="math-section" style="display:none;">
@@ -2841,6 +2852,7 @@
         renderMathBasics();
         renderMathPast();
         renderMathTraps();
+        renderMathQuickCards();
         renderMathMistakes();
       }
       if (subj === "bus") {
@@ -3393,6 +3405,7 @@
     const mathBasicsData = (window.MATH_DATA && window.MATH_DATA.mathBasicsData) || [];
     const mathPastData = (window.MATH_DATA && window.MATH_DATA.mathPastData) || [];
     const mathTrapsData = (window.MATH_DATA && window.MATH_DATA.mathTrapsData) || [];
+    const mathQuickCardsData = (window.MATH_DATA && window.MATH_DATA.mathQuickCardsData) || [];
 
     function renderMathBasics() {
       const wrap = document.getElementById("math-basics-list");
@@ -3507,6 +3520,31 @@
           type: "choice"
         });
       }
+    }
+
+
+    function renderMathQuickCards() {
+      const wrap = document.getElementById("math-quick-list");
+      if (!wrap) return;
+      const _pg = paginateSlice(mathQuickCardsData, "math-quick", "math-quick-pag-top", "math-quick-pag-bottom", "renderMathQuickCards", "math-quick", "張");
+      wrap.innerHTML = _pg.items.map(c => `
+        <div class="card" style="border-color:#c4b5fd; border-bottom-color:#a78bfa;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong style="color:#7c3aed; font-size:1.02rem;">⚡ ${c.title}</strong>
+            <span class="badge badge-year" style="margin:0; background:#ede9fe; color:#6d28d9;">${c.tag}</span>
+          </div>
+          <div class="formula-box" style="background:#f5f3ff; border-color:#c4b5fd; color:#5b21b6; margin:8px 0;">
+            📐 核心公式：<br>${c.formula}
+          </div>
+          <div style="background:#fffbeb; border:1.5px solid #fde68a; border-radius:12px; padding:9px 12px; font-size:0.86rem; color:#78350f; line-height:1.55; margin-bottom:8px;">
+            <strong>⚠️ 常見陷阱：</strong>${c.trap}
+          </div>
+          <div style="background:#f0f9ff; border-left:4px solid #38bdf8; border-radius:10px; padding:9px 12px; font-size:0.86rem; color:#0c4a6e; line-height:1.55;">
+            <div><strong>🔍 陷阱題：</strong>${c.exampleQ}</div>
+            <div style="margin-top:4px; color:#0369a1;"><strong>✅ 破案：</strong>${c.exampleSol}</div>
+          </div>
+        </div>
+      `).join("");
     }
 
     function renderMathTraps() {
